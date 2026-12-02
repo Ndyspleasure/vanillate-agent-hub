@@ -97,6 +97,8 @@ def main(argv=None) -> int:
     sub.add_parser("backup")
     sub.add_parser("attention")
     sub.add_parser("preflight")
+    drafts = sub.add_parser("drafts")
+    drafts.add_argument("--limit", type=int, default=10)
     sub.add_parser("setup")
     sub.add_parser("ack").add_argument("customer_id")
     sub.add_parser("restore").add_argument("file")
@@ -150,6 +152,21 @@ def main(argv=None) -> int:
         for level, msg in results:
             print(f"[{level}] {msg}")
         return 1 if any(level == "FAIL" for level, _ in results) else 0
+    elif a.cmd == "drafts":
+        # Hanya untuk dilihat Founder di PC ini: memuat teks pesan pelanggan. Jangan dibagikan.
+        with db.connect() as c:
+            rows = c.execute(
+                "SELECT j.id, j.status, j.reason, j.attempts, j.llm_ms, j.draft, m.content "
+                "FROM jobs j JOIN messages m USING(message_id) ORDER BY j.id DESC LIMIT ?",
+                (max(1, a.limit),),
+            ).fetchall()
+        for r in rows:
+            print(
+                f"--- job {r['id']} [{r['status']}] alasan={r['reason'] or '-'} percobaan={r['attempts']} llm_ms={r['llm_ms'] or '-'}"
+            )
+            print("Pertanyaan:", (r["content"] or "(tanpa teks)")[:300])
+            print("Draf      :", r["draft"] or "(belum ada draf)")
+        print(f"{len(rows)} job. Isi ini memuat pesan pelanggan: jangan dibagikan.")
     elif a.cmd == "attention":
         with db.connect() as c:
             rows = c.execute(

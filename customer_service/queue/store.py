@@ -6,7 +6,7 @@ from ..conversations import handover, manager
 from ..sambungan.schemas import Event
 from ..storage.database import Database, now
 
-LEASE_SECONDS = 180
+LEASE_SECONDS = 720  # harus lebih besar dari CS_OLLAMA_TIMEOUT bawaan (600)
 
 
 def ingest_event(db: Database, event: Event) -> str:
