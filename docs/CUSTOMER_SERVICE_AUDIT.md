@@ -149,6 +149,12 @@ Tangkapan tersanitasi dari `message.received` nyata (2026-12-02) menunjukkan ben
 - Hash isi pesan untuk rekonsiliasi dan handover dihitung dari teks LENGKAP yang terkirim. Pesan admin yang kebetulan sama dengan jawaban AI tanpa label tidak lagi dikira pesan AI. Riwayat untuk model dibersihkan dari label agar tidak disalin ke jawaban.
 - Belum diuji dengan WhatsApp nyata: format miring `_..._` dan panjang pesan perlu dilihat di ponsel saat uji allowlist.
 
+### 5.13 Konteks percakapan
+
+- AI membaca `CS_HISTORY_MESSAGES` pesan terakhir (bawaan 6: pesan terbaru + 5 sebelumnya, termasuk balasan AI dan admin, 2 sampai 21).
+- Pertanyaan lanjutan tanpa kata kunci sendiri mencari sumber bersama pertanyaan pelanggan tepat sebelumnya. Pertanyaan tak terkait ("cuaca besok") tidak meminjam konteks lama dan tetap dialihkan ke admin.
+- Batas: hanya satu pertanyaan sebelumnya yang dipinjam untuk pencarian; riwayat lebih jauh hanya dibaca model, tidak dipakai mencari sumber. Belum diuji pada percakapan nyata.
+
 ## 6. Risiko yang belum selesai
 
 1. **Integrasi belum terbukti pada payload nyata.** Seluruh bukti handover memakai fixture sintetis. Jika webhook nyata tidak memuat `sender_type` (sesuai dokumentasi), semua pesan keluar non-AI menjeda AI, yang aman tetapi bisa menjeda terlalu sering (mis. pesan lewat API pihak lain, broadcast).

@@ -103,6 +103,10 @@ class Settings:
             )
         if not self.ai_disclaimer.strip() or len(self.ai_disclaimer) > 200:
             raise ValueError("CS_AI_DISCLAIMER wajib terisi dan maksimal 200 karakter")
+        if not 2 <= self.history_messages <= 21:
+            raise ValueError(
+                "CS_HISTORY_MESSAGES harus 2 sampai 21 (pesan terbaru + riwayat sebelumnya)"
+            )
         if self.ollama_timeout < 30:
             raise ValueError("CS_OLLAMA_TIMEOUT minimal 30 detik")
         if (
@@ -165,6 +169,7 @@ class Settings:
                 "CS_RATE_LIMIT_PER_MINUTE", cls.rate_limit_per_minute
             ),
             retrieval_limit=_int("CS_RETRIEVAL_LIMIT", 5),
+            history_messages=_int("CS_HISTORY_MESSAGES", 6),
             max_answer_chars=_int("CS_MAX_ANSWER_CHARS", 1000),
             ai_disclaimer=os.environ.get("CS_AI_DISCLAIMER", "").strip()
             or cls.ai_disclaimer,

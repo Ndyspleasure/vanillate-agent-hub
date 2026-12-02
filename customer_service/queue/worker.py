@@ -100,6 +100,25 @@ class Processor:
             self.s.knowledge_max_age_days,
         )
         if not hits:
+            # Pertanyaan lanjutan ("kalau yang itu berapa lama?") tidak punya kata kunci sendiri:
+            # coba lagi bersama pertanyaan pelanggan sebelumnya dalam riwayat percakapan yang sama.
+            previous = next(
+                (
+                    m["content"]
+                    for m in reversed(history[:-1])
+                    if m["direction"] == "inbound" and (m["content"] or "").strip()
+                ),
+                None,
+            )
+            if previous:
+                hits = await asyncio.to_thread(
+                    retriever.search,
+                    self.db,
+                    f"{previous} {text}",
+                    self.s.retrieval_limit,
+                    self.s.knowledge_max_age_days,
+                )
+        if not hits:
             return await self._deliver(
                 job, rules.HANDOFF_TEXT, pause="needs_human:no_source"
             )

@@ -643,3 +643,48 @@ class AiDisclaimer(ProcessorBase):
             "Buka https://vanillate.id/invite", joined
         )  # jawaban lama ada di riwayat
         self.assertNotIn("dapat menyebabkan kesalahan", joined)  # tetapi tanpa label
+
+
+class ConversationContext(ProcessorBase):
+    def test_follow_up_without_keywords_uses_previous_question_for_retrieval(self):
+        self.inbound("Bagaimana cara mengundang bot?")
+        self.run_one(FakeOllama(self.reply), FakeSender())
+        self.inbound("kalau yang itu gimana?")  # tidak punya kata kunci sendiri
+        ollama, sender = FakeOllama(self.reply), FakeSender()
+        self.run_one(ollama, sender)
+        self.assertEqual(ollama.calls, 1)  # model dipanggil, bukan langsung dialihkan
+        self.assertEqual(self.job(2)["status"], "sent")
+
+    def test_follow_up_with_no_earlier_context_is_still_handed_over(self):
+        self.inbound("kalau yang itu gimana?")
+        ollama = FakeOllama(self.reply)
+        self.run_one(ollama, FakeSender())
+        self.assertEqual(ollama.calls, 0)
+        with self.db.connect() as c:
+            conv = c.execute("SELECT needs_attention FROM conversations").fetchone()
+        self.assertEqual(conv["needs_attention"], 1)
+
+    def test_unrelated_follow_up_does_not_borrow_old_context(self):
+        self.inbound("Bagaimana cara mengundang bot?")
+        self.run_one(FakeOllama(self.reply), FakeSender())
+        self.inbound("kalo cuaca besok gimana")
+        ollama = FakeOllama(self.reply)
+        self.run_one(ollama, FakeSender())
+        self.assertEqual(
+            ollama.calls, 0
+        )  # tidak ada sumber: dialihkan, bukan dijawab asal
+        with self.db.connect() as c:
+            self.assertEqual(
+                c.execute("SELECT needs_attention FROM conversations").fetchone()[0], 1
+            )
+
+    def test_history_window_is_limited_by_setting(self):
+        for i in range(8):
+            self.inbound(f"Bagaimana cara mengundang bot nomor {i}?")
+        ollama = FakeOllama(self.reply)
+        for _ in range(8):
+            self.run_one(ollama, FakeSender(), history_messages=3)
+        prompt_text = " ".join(m["content"] for m in ollama.last)
+        self.assertEqual(
+            prompt_text.count("Pelanggan:"), 2
+        )  # pesan terbaru + 2 sebelumnya, tanpa pesan terbaru
