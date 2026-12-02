@@ -107,6 +107,12 @@ FTS5 tetap, tanpa vector database atau API embedding. Peningkatan: pengakar kata
 - **Idempotensi outbound:** satu baris `outbound` per job (UNIQUE) dibuat sebelum API dipanggil; 429 menghapus baris itu (tidak ada pesan terkirim) lalu mencoba lagi; ambigu tidak pernah dikirim ulang.
 - Nomor Coexistence dan konfigurasi Sambungan tidak diubah. Outbound tetap `off`.
 
+### 5.6 Koreksi terakhir sebelum staging
+- **Status pengiriman.** Worker kini memeriksa `SendResult.status`. Hanya `sent`, `delivered`, `read` dicatat `sent`. `failed` (dan sejenisnya) dicatat gagal. Status lain atau kosong **tidak** dianggap terkirim: pengiriman ditandai ambigu dengan `message_id` yang diketahui, AI tidak membalas lagi untuk pelanggan itu, dan rekonsiliasi memutuskan lewat id di Message History (status FAILED menjadi gagal dan admin ditandai). `message.failed` yang tiba **sebelum** respons API disimpan di `failed_messages` dan dicocokkan saat respons tercatat, sehingga tidak tertimpa menjadi `sent`. Yang tiba **sesudah** respons mengoreksi job dan outbound menjadi gagal dan menandai admin. Event `delivered`, `read`, atau `sent` yang terlambat tidak lagi menimpa status gagal.
+- **Penghapusan data.** `webhook_events` kini punya `customer_id` (NOT NULL, berindeks). `delete_customer()` menghapus semua event pelanggan, termasuk yang diabaikan (channel lain), event gagal, dan event tanpa pesan terkait, serta `failed_messages`; event pelanggan lain tidak tersentuh. Skema awal (versi 1) diubah di tempat karena belum ada database produksi; database apa pun yang dibuat dari commit sebelumnya harus dibuang dan dibuat ulang (tidak ada migrasi data lama).
+- **Sanitizer.** Nilai enum (`event_type`, `channel`, `direction`, `message_type`, `sender_type`, `status`) hanya dipertahankan bila ada di allowlist; nilai lain menjadi `<enum-tidak-dikenal>` dan kuncinya dilaporkan di `redacted_enum_keys` serta oleh CLI (PERIKSA). Nama kunci non-snake_case (mis. nomor sebagai kunci) diganti, header selain `x-sambungan-event` dan `content-type` yang dikenal disamarkan, dan `assert_clean` kini menandai nilai atau kunci asli yang masih tersisa.
+- Setiap koreksi diuji, dan tiap tes diverifikasi dengan merusak kodenya sementara (5 mutasi, semuanya terdeteksi).
+
 ## 6. Risiko yang belum selesai
 
 1. **Integrasi belum terbukti pada payload nyata.** Seluruh bukti handover memakai fixture sintetis. Jika webhook nyata tidak memuat `sender_type` (sesuai dokumentasi), semua pesan keluar non-AI menjeda AI, yang aman tetapi bisa menjeda terlalu sering (mis. pesan lewat API pihak lain, broadcast).
@@ -117,7 +123,9 @@ FTS5 tetap, tanpa vector database atau API embedding. Peningkatan: pengakar kata
 6. **Kualitas jawaban model belum diukur:** belum ada benchmark Ollama (latensi, RAM, kualitas) di komputer Founder. Penjaga struktur dan klaim ada, tetapi jawaban benar secara semantik tidak dapat dijamin oleh validator.
 7. **Belum diuji di Windows Founder:** restart PC, autostart PM2, tunnel sungguhan, restore backup, ACL berkas. Izin berkas 0600 hanya berlaku di POSIX.
 8. **Retensi:** periode lokal belum disetujui (otomatis mati). Kebijakan penghapusan di Sambungan belum diverifikasi (paket menunjukkan 30 hari).
-9. **Skema database tahap awal (versi 1) diubah di tempat** selama iterasi ini karena belum ada database produksi. Setelah dipakai, perubahan berikutnya wajib lewat migrasi.
+9. **Skema database tahap awal (versi 1) diubah di tempat** selama iterasi ini (terakhir menambah `webhook_events.customer_id` dan `failed_messages`) karena belum ada database produksi. Setelah dipakai, perubahan berikutnya wajib lewat migrasi.
+12. **Daftar status API pengiriman diasumsikan** (`sent`/`delivered`/`read` terkirim; `failed`/`error`/`rejected`/`undelivered` gagal). Hanya `sent` yang terdokumentasi; nilai lain akan diperlakukan tidak terkonfirmasi (aman) sampai dibandingkan dengan respons nyata.
+13. **Allowlist enum sanitizer** disusun dari dokumentasi; nilai nyata yang sah tetapi belum terdaftar akan disamarkan dan dilaporkan (aman, tetapi fixture kurang informatif sampai allowlist diperluas).
 10. Template untuk pesan di luar jendela 24 jam tetap di luar MVP.
 11. Satu proses dan satu worker; tidak ada failover.
 

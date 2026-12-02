@@ -16,6 +16,22 @@ from . import store
 
 log = logging.getLogger("cs.worker")
 BACKOFF = (30, 120, 600)
+SENT_STATUSES = {
+    "sent",
+    "delivered",
+    "read",
+}  # status API yang membuktikan pesan diterima kanal
+FAILED_STATUSES = {"failed", "error", "rejected", "undelivered"}
+
+
+def classify_send(status) -> str:
+    """'sent' hanya untuk status yang terdokumentasi sebagai terkirim. Status lain tidak boleh dianggap terkirim."""
+    value = str(status or "").strip().lower()
+    if value in SENT_STATUSES:
+        return "sent"
+    if value in FAILED_STATUSES:
+        return "failed"
+    return "unconfirmed"
 
 
 class Processor:
@@ -159,7 +175,21 @@ class Processor:
             # Hasil tidak pasti: JANGAN kirim ulang. Rekonsiliasi lewat riwayat.
             await asyncio.to_thread(self._mark_ambiguous, jid)
             return store.finish(self.db, jid, "failed", "send_ambiguous", **extra)
-        await asyncio.to_thread(self._record_sent, job, result.message_id, text, pause)
+        verdict = classify_send(result.status)
+        if verdict == "failed":  # API sendiri menyatakan gagal
+            await asyncio.to_thread(self._end_unsent, jid, cid, "failed")
+            await asyncio.to_thread(self._flag, cid, "delivery_failed")
+            return store.finish(self.db, jid, "failed", "send_status_failed", **extra)
+        if (
+            verdict == "unconfirmed"
+        ):  # status belum membuktikan pengiriman: jangan dicatat 'sent'
+            await asyncio.to_thread(self._record_unconfirmed, job, result, text)
+            return store.finish(self.db, jid, "failed", "send_unconfirmed", **extra)
+        outcome = await asyncio.to_thread(
+            self._record_sent, job, result.message_id, text, pause
+        )
+        if outcome == "failed":  # message.failed tiba lebih dulu daripada respons API
+            return store.finish(self.db, jid, "failed", "delivery_failed", **extra)
         store.finish(self.db, jid, "sent", None, **extra)
 
     def _gate(self, conn, conv, jid: int, text: str) -> str | None:
@@ -217,9 +247,40 @@ class Processor:
                 (now(), jid),
             )
 
-    def _record_sent(self, job, message_id: str, text: str, pause: str | None):
+    def _record_unconfirmed(self, job, result, text: str):
+        """API menjawab dengan status selain terkirim. Simpan id, tandai ambigu, biarkan rekonsiliasi memutuskan."""
         cid = job["customer_id"]
         with self.db.transaction() as c:
+            c.execute(
+                "UPDATE outbound SET message_id=?, status='ambiguous', updated_at=? WHERE job_id=?",
+                (result.message_id, now(), job["id"]),
+            )
+            c.execute(
+                "INSERT OR IGNORE INTO messages(message_id, customer_id, direction, sender_type, message_type, content, status, ts, origin) "
+                "VALUES (?,?, 'outbound','ai','text',?, 'unconfirmed',?, 'ai')",
+                (result.message_id, cid, text, now()),
+            )
+            handover.settle_pending(self.db, c, cid, {result.message_id})
+
+    def _record_sent(self, job, message_id: str, text: str, pause: str | None) -> str:
+        cid = job["customer_id"]
+        with self.db.transaction() as c:
+            if c.execute(
+                "SELECT 1 FROM failed_messages WHERE message_id=?", (message_id,)
+            ).fetchone():
+                # message.failed sudah tiba sebelum respons API: jangan pernah menimpa menjadi 'sent'
+                c.execute(
+                    "UPDATE outbound SET message_id=?, status='failed', updated_at=? WHERE job_id=?",
+                    (message_id, now(), job["id"]),
+                )
+                c.execute(
+                    "INSERT OR IGNORE INTO messages(message_id, customer_id, direction, sender_type, message_type, content, status, ts, origin) "
+                    "VALUES (?,?, 'outbound','ai','text',?, 'failed',?, 'ai')",
+                    (message_id, cid, text, now()),
+                )
+                handover.settle_pending(self.db, c, cid, {message_id})
+                manager.set_attention(c, cid, "delivery_failed")
+                return "failed"
             c.execute(
                 "UPDATE outbound SET message_id=?, status='sent', updated_at=? WHERE job_id=?",
                 (message_id, now(), job["id"]),
@@ -235,6 +296,7 @@ class Processor:
             if pause and conv["mode"] == "ai":
                 manager.set_mode(self.db, c, cid, "paused", pause, "system:ai")
             self.db.checkpoint_set(c, "last_reply_at", str(now()))
+            return "sent"
 
 
 async def run_forever(

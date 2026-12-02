@@ -4,9 +4,11 @@ CREATE TABLE webhook_events (
   idempotency_key TEXT UNIQUE,
   event_type TEXT NOT NULL,
   message_id TEXT,
+  customer_id TEXT NOT NULL,       -- agar penghapusan per pelanggan mencakup semua event, termasuk yang diabaikan
   received_at INTEGER NOT NULL,
   outcome TEXT NOT NULL            -- queued | recorded | ignored | takeover
 );
+CREATE INDEX webhook_events_customer ON webhook_events(customer_id);
 CREATE TABLE conversations (
   customer_id TEXT PRIMARY KEY,
   channel TEXT NOT NULL DEFAULT 'whatsapp',
@@ -63,6 +65,12 @@ CREATE TABLE outbound (
   updated_at INTEGER NOT NULL
 );
 CREATE INDEX outbound_customer ON outbound(customer_id, created_at);
+-- message.failed yang tiba sebelum respons API kita tercatat (id belum dikenal). Dicocokkan saat respons tiba.
+CREATE TABLE failed_messages (
+  message_id TEXT PRIMARY KEY,
+  customer_id TEXT NOT NULL,
+  created_at INTEGER NOT NULL
+);
 -- Pesan keluar yang webhooknya tiba saat pengiriman AI sedang berlangsung. Asalnya belum terbukti.
 CREATE TABLE pending_outbound (
   message_id TEXT PRIMARY KEY,

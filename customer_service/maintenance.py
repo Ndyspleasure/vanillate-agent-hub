@@ -16,10 +16,11 @@ def delete_customer(db: Database, customer_id: str, actor: str) -> dict:
         n = c.execute(
             "SELECT COUNT(*) n FROM messages WHERE customer_id=?", (customer_id,)
         ).fetchone()["n"]
-        c.execute(
-            "DELETE FROM webhook_events WHERE message_id IN (SELECT message_id FROM messages WHERE customer_id=?)",
-            (customer_id,),
-        )
+        # semua event milik pelanggan, termasuk yang diabaikan atau tidak punya pesan terkait
+        events = c.execute(
+            "DELETE FROM webhook_events WHERE customer_id=?", (customer_id,)
+        ).rowcount
+        c.execute("DELETE FROM failed_messages WHERE customer_id=?", (customer_id,))
         c.execute("DELETE FROM outbound WHERE customer_id=?", (customer_id,))
         c.execute("DELETE FROM pending_outbound WHERE customer_id=?", (customer_id,))
         # lepaskan pengenal pelanggan dari jejak audit; aksinya tetap tercatat
@@ -30,9 +31,9 @@ def delete_customer(db: Database, customer_id: str, actor: str) -> dict:
             "DELETE FROM conversations WHERE customer_id=?", (customer_id,)
         )  # CASCADE pesan dan job
         db.audit(
-            c, actor, "customer_deleted", None, f"messages={n}"
+            c, actor, "customer_deleted", None, f"messages={n} events={events}"
         )  # ID pelanggan tidak disimpan di audit
-    return {"deleted_messages": n}
+    return {"deleted_messages": n, "deleted_events": events}
 
 
 def export_customer(db: Database, customer_id: str, actor: str) -> dict | None:
@@ -69,6 +70,7 @@ def purge_expired(db: Database, retention_days: int) -> dict:
             "DELETE FROM webhook_events WHERE received_at<?", (cutoff,)
         ).rowcount
         c.execute("DELETE FROM audit_log WHERE at<?", (cutoff,))
+        c.execute("DELETE FROM failed_messages WHERE created_at<?", (cutoff,))
         c.execute(
             "DELETE FROM conversations WHERE customer_id NOT IN (SELECT customer_id FROM messages) AND created_at<?",
             (cutoff,),

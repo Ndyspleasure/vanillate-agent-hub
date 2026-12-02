@@ -120,16 +120,54 @@ def reconcile_ambiguous(db: Database, client, give_up_after: int = 900) -> dict:
                     "SELECT message_id FROM outbound WHERE message_id IS NOT NULL"
                 )
             }
-            match = next(
-                (
-                    i
-                    for i in items
-                    if str(i.get("direction", "")).lower() == "outbound"
-                    and str(i.get("sender_type", "")).lower() == handover.API_SENDER
-                    and handover.content_hash(i.get("content")) == row["content_hash"]
-                    and str(i.get("id")) not in claimed
-                ),
-                None,
+            known = row["message_id"]
+            if (
+                known
+            ):  # id sudah diketahui dari respons API: cocokkan lewat id, bukan isi
+                found = next((i for i in items if str(i.get("id")) == known), None)
+                state = str((found or {}).get("status", "")).lower()
+                if found and state == "failed":
+                    conn.execute(
+                        "UPDATE outbound SET status='failed', updated_at=? WHERE id=?",
+                        (now(), row["id"]),
+                    )
+                    if row["job_id"]:
+                        conn.execute(
+                            "UPDATE jobs SET status='failed', reason='delivery_failed', updated_at=? WHERE id=?",
+                            (now(), row["job_id"]),
+                        )
+                    manager.set_attention(conn, row["customer_id"], "delivery_failed")
+                    handover.settle_pending(db, conn, row["customer_id"], set())
+                    out["failed"] += 1
+                    continue
+                if found and state in ("sent", "delivered", "read"):
+                    conn.execute(
+                        "UPDATE outbound SET status='sent', updated_at=? WHERE id=?",
+                        (now(), row["id"]),
+                    )
+                    if row["job_id"]:
+                        conn.execute(
+                            "UPDATE jobs SET status='sent', reason='reconciled', updated_at=? WHERE id=?",
+                            (now(), row["job_id"]),
+                        )
+                    handover.settle_pending(db, conn, row["customer_id"], {known})
+                    out["sent"] += 1
+                    continue
+            match = (
+                None
+                if known
+                else next(
+                    (
+                        i
+                        for i in items
+                        if str(i.get("direction", "")).lower() == "outbound"
+                        and str(i.get("sender_type", "")).lower() == handover.API_SENDER
+                        and handover.content_hash(i.get("content"))
+                        == row["content_hash"]
+                        and str(i.get("id")) not in claimed
+                    ),
+                    None,
+                )
             )
             if match:
                 mid = str(match["id"])

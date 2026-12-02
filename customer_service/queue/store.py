@@ -20,12 +20,13 @@ def ingest_event(db: Database, event: Event) -> str:
             return "duplicate"
         outcome = _apply(db, conn, event)
         conn.execute(
-            "INSERT INTO webhook_events(delivery_id, idempotency_key, event_type, message_id, received_at, outcome) VALUES (?,?,?,?,?,?)",
+            "INSERT INTO webhook_events(delivery_id, idempotency_key, event_type, message_id, customer_id, received_at, outcome) VALUES (?,?,?,?,?,?,?)",
             (
                 event.event_id,
                 event.idempotency_key,
                 event.event_type,
                 event.message_id,
+                event.customer_id,
                 now(),
                 outcome,
             ),
@@ -42,18 +43,38 @@ def _apply(db: Database, conn, e: Event) -> str:
     if e.event_type == "message.sent":
         return _outbound(db, conn, e)
     if e.event_type == "message.failed":
-        conn.execute(
-            "UPDATE outbound SET status='failed', updated_at=? WHERE message_id=?",
-            (now(), e.message_id),
-        )
-        conn.execute(
-            "UPDATE messages SET status='failed' WHERE message_id=?", (e.message_id,)
-        )
-        return "recorded"
+        return _failed(db, conn, e)
     status = "delivered" if e.event_type == "message.delivered" else "read"
-    conn.execute(
-        "UPDATE messages SET status=? WHERE message_id=?", (status, e.message_id)
+    conn.execute(  # status gagal tidak boleh tertimpa event yang terlambat atau tidak berurutan
+        "UPDATE messages SET status=? WHERE message_id=? AND status<>'failed'",
+        (status, e.message_id),
     )
+    return "recorded"
+
+
+def _failed(db: Database, conn, e: Event) -> str:
+    """Pesan gagal terkirim. Bisa tiba sebelum atau sesudah respons API; hasilnya sama: tidak pernah 'sent'."""
+    conn.execute(
+        "INSERT OR IGNORE INTO failed_messages(message_id, customer_id, created_at) VALUES (?,?,?)",
+        (e.message_id, e.customer_id, now()),
+    )
+    conn.execute(
+        "UPDATE messages SET status='failed' WHERE message_id=?", (e.message_id,)
+    )
+    row = conn.execute(
+        "SELECT id, job_id FROM outbound WHERE message_id=?", (e.message_id,)
+    ).fetchone()
+    if row:  # respons API sudah tercatat: koreksi hasilnya
+        conn.execute(
+            "UPDATE outbound SET status='failed', updated_at=? WHERE id=?",
+            (now(), row["id"]),
+        )
+        if row["job_id"]:
+            conn.execute(
+                "UPDATE jobs SET status='failed', reason='delivery_failed', updated_at=? WHERE id=?",
+                (now(), row["job_id"]),
+            )
+        manager.set_attention(conn, e.customer_id, "delivery_failed")
     return "recorded"
 
 
@@ -133,6 +154,12 @@ def _outbound(db, conn, e: Event) -> str:
             e.ts,
         ),
     )
+    if conn.execute(
+        "SELECT 1 FROM failed_messages WHERE message_id=?", (e.message_id,)
+    ).fetchone():
+        conn.execute(
+            "UPDATE messages SET status='failed' WHERE message_id=?", (e.message_id,)
+        )
     manager.touch_outbound(conn, e.customer_id, e.ts)
     return "recorded" if verdict in ("own", "pending") else "takeover"
 

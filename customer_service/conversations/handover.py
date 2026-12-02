@@ -25,10 +25,10 @@ def content_hash(content: str | None) -> str:
 
 
 def in_flight(conn, customer_id: str) -> bool:
-    """Ada pengiriman AI yang belum punya message_id (sedang dikirim atau hasilnya ambigu)."""
+    """Ada pengiriman AI yang sedang berlangsung atau hasilnya belum terbukti (ambigu atau tidak terkonfirmasi)."""
     return (
         conn.execute(
-            "SELECT 1 FROM outbound WHERE customer_id=? AND message_id IS NULL AND status IN ('sending','ambiguous') LIMIT 1",
+            "SELECT 1 FROM outbound WHERE customer_id=? AND (status='ambiguous' OR (status='sending' AND message_id IS NULL)) LIMIT 1",
             (customer_id,),
         ).fetchone()
         is not None
