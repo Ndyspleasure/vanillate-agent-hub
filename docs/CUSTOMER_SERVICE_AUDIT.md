@@ -136,6 +136,13 @@ Tangkapan tersanitasi dari `message.received` nyata (2026-12-02) menunjukkan ben
 - Latensi: permintaan pertama setelah model menganggur melewati batas lama 120 detik (model dimuat ke memori), permintaan berikutnya 34,7 detik. Keputusan Founder: pesan masuk jarang, maka AI diberi waktu panjang. `CS_OLLAMA_TIMEOUT` bawaan 600 detik, `CS_OLLAMA_KEEP_ALIVE` 30 menit, lease job 720 detik (harus lebih besar dari timeout agar job lambat tidak diambil ulang).
 - Belum ada payload nyata untuk `message.sent` (Business App dan API) dan `message.failed`; asumsi handover tetap belum terbukti.
 
+### 5.11 Staging keempat: pertanyaan sehari-hari tidak ditemukan
+
+- Pertanyaan nyata "berapa lama kalo narik VP?" tidak memanggil AI (draf eskalasi bawaan), padahal dokumen wallet memuat jawabannya. Penyebab: "narik" tidak dikenali sebagai "tarik", ditambah kata penyerta ("berapa", "kalo") menurunkan cakupan istilah.
+- Perbaikan: kamus bahasa percakapan (`COLLOQUIAL`), sinonim penarikan/pencairan, kata penyerta tambahan sebagai stop word. Kata dua huruf (mis. "wd") tetap diabaikan. Diuji pada dokumen wallet asli yang disetujui dan dengan tes baru.
+- Pelajaran: kegagalan pencarian terlihat sebagai eskalasi, bukan error. Pantau lewat `cli drafts` (`llm_ms=-`) dan perluas kamus dari pertanyaan nyata.
+- Latensi nyata: 87,6 detik pada permintaan dingin tanpa timeout (batas baru 600 detik).
+
 ## 6. Risiko yang belum selesai
 
 1. **Integrasi belum terbukti pada payload nyata.** Seluruh bukti handover memakai fixture sintetis. Jika webhook nyata tidak memuat `sender_type` (sesuai dokumentasi), semua pesan keluar non-AI menjeda AI, yang aman tetapi bisa menjeda terlalu sering (mis. pesan lewat API pihak lain, broadcast).

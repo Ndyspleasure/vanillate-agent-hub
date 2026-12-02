@@ -139,3 +139,33 @@ class RepositoryKnowledgeIsDraft(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ColloquialQuestions(TempCase):
+    def test_everyday_wording_finds_the_same_document_as_formal_wording(self):
+        today = datetime.date.today().isoformat()
+        self.write_doc(
+            "wallet",
+            verified=today,
+            body="# Penarikan VP\nPenarikan tunai lewat tombol Tarik di /dompet. Target proses 24 jam kerja.\n",
+        )
+        retriever.reindex(self.db, self.settings.knowledge_dir)
+        for question in (
+            "berapa lama kalo narik VP?",
+            "cara narik vp",
+            "berapa lama kalau tarik VP?",
+        ):
+            hits = retriever.search(self.db, question, 5, 90)
+            self.assertTrue(hits, question)
+            self.assertEqual(hits[0].doc_id, "wallet", question)
+
+    def test_unrelated_colloquial_question_still_returns_nothing(self):
+        self.write_doc(
+            "wallet",
+            verified=datetime.date.today().isoformat(),
+            body="# Penarikan VP\nTombol Tarik di /dompet.\n",
+        )
+        retriever.reindex(self.db, self.settings.knowledge_dir)
+        self.assertEqual(
+            retriever.search(self.db, "kalo cuaca besok gimana", 5, 90), []
+        )
