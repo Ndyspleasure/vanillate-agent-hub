@@ -644,3 +644,39 @@ class LocalSetup(unittest.TestCase):
                 self.assertEqual(cli.main(["setup"]), 0)
             self.assertIn(".env dibuat", out.getvalue())
             self.assertNotRegex(out.getvalue(), r"[A-Za-z0-9_-]{40,}")
+
+
+class Pm2Config(unittest.TestCase):
+    def test_ecosystem_runs_service_and_tunnel_as_separate_processes(self):
+        import shutil
+        import subprocess
+
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("Node.js tidak tersedia")
+        out = subprocess.run(
+            [
+                node,
+                "-e",
+                "console.log(JSON.stringify(require('./ecosystem.customer-service.config.js')))",
+            ],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout
+        apps = {a["name"]: a for a in json.loads(out)["apps"]}
+        self.assertEqual(
+            set(apps), {"vanillate-customer-service", "vanillate-cs-tunnel"}
+        )
+        self.assertEqual(
+            apps["vanillate-customer-service"]["args"], ["-m", "customer_service"]
+        )
+        self.assertEqual(apps["vanillate-cs-tunnel"]["args"][:2], ["tunnel", "run"])
+        for app in apps.values():
+            self.assertEqual(
+                (app["instances"], app["exec_mode"], app["interpreter"]),
+                (1, "fork", "none"),
+            )
+        # tidak boleh bergabung dengan proses Agent Hub
+        self.assertNotIn("vanillate-agent-hub", apps)
