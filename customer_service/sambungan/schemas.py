@@ -33,6 +33,8 @@ class Event:
         str | None
     )  # tidak didokumentasikan di payload webhook; hanya dipakai bila ada
     idempotency_key: str | None
+    # Perbandingan header X-Sambungan-Delivery dengan event_id: match, differs, atau absent.
+    delivery_header: str = "match"
 
 
 def parse_ts(value) -> int:
@@ -70,8 +72,16 @@ def parse_event(
         raise InvalidEvent("event_type")
     if event_header != event_type:
         raise InvalidEvent("header event tidak cocok")
-    if not isinstance(event_id, str) or not event_id or delivery_header != event_id:
-        raise InvalidEvent("header delivery tidak cocok")
+    if not isinstance(event_id, str) or not event_id:
+        raise InvalidEvent("event_id")
+    # Header delivery bukan bukti keaslian (tanda tangan HMAC yang menjaga itu). event_id di isi payload
+    # adalah kunci dedup, jadi header yang hilang atau berbeda dicatat, tidak lagi menolak event.
+    if not delivery_header:
+        delivery_status = "absent"
+    elif delivery_header == event_id:
+        delivery_status = "match"
+    else:
+        delivery_status = "differs"
     data = payload["data"]
     message_id = _text(data, "message_id", True)
     customer_id = _text(data, "customer_id", True)
@@ -92,4 +102,5 @@ def parse_event(
         has_media=bool(media_url) or message_type != "text",
         sender_type=(_text(data, "sender_type") or None),
         idempotency_key=idempotency_key,
+        delivery_header=delivery_status,
     )

@@ -119,6 +119,12 @@ async def receive(request: Request):
             except OSError:
                 log.warning("gagal menyimpan tangkapan tersanitasi")
         return Response(status_code=202)
+    if event.delivery_header != "match":
+        log.warning(
+            "header X-Sambungan-Delivery %s; event diproses memakai event_id payload",
+            event.delivery_header,
+        )
+        await run_in_threadpool(_count, app.db, "delivery_header_anomalies")
     if app.settings.capture_dir:
         try:
             await run_in_threadpool(_capture, app.settings, request.headers, parsed)

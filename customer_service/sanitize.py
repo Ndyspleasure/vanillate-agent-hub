@@ -117,6 +117,9 @@ KNOWN_HEADERS = {
     "host",
     "connection",
 }
+SAMBUNGAN_HEADER = re.compile(
+    r"x-sambungan-[a-z0-9-]{1,40}"
+)  # awalan milik penyedia: aman dipertahankan namanya
 ID_KEYS = re.compile(r"(^id$|_id$)")
 PHONE_KEYS = {"customer_phone", "phone_number", "phone"}
 CONTENT_KEYS = {"content", "caption", "text", "body"}
@@ -196,10 +199,14 @@ class Sanitizer:
         return self.value(key, node)
 
     def header_name(self, name: str) -> str:
-        if name in KNOWN_HEADERS:
+        if is_known_header(name):
             return name
         self.pseudonymized_keys += 1
         return "x-redacted-" + self._hash(name, 8)
+
+
+def is_known_header(name: str) -> bool:
+    return name in KNOWN_HEADERS or bool(SAMBUNGAN_HEADER.fullmatch(name))
 
 
 def sanitize_payload(payload, headers: dict | None = None, extra_keys=()) -> dict:
@@ -220,16 +227,27 @@ def sanitize_payload(payload, headers: dict | None = None, extra_keys=()) -> dic
             out_headers[out_name] = val
         else:
             out_headers[out_name] = "<disamarkan>"
-    if isinstance(clean, dict) and isinstance(clean.get("event_id"), str):
-        out_headers["x-sambungan-delivery"] = clean[
-            "event_id"
-        ]  # tetap cocok dengan event_id
+    # Jangan mengarang header: catat apa adanya (hilang, sama dengan event_id, atau berbeda).
+    lowered = {str(k).lower(): v for k, v in (headers or {}).items()}
+    original_id = payload.get("event_id") if isinstance(payload, dict) else None
+    sent = lowered.get("x-sambungan-delivery")
+    if sent in (None, ""):
+        delivery = "absent"
+    elif sent == original_id:
+        delivery = "match"
+        if isinstance(clean, dict) and isinstance(clean.get("event_id"), str):
+            out_headers["x-sambungan-delivery"] = clean[
+                "event_id"
+            ]  # pasangan tetap konsisten
+    else:
+        delivery = "differs"
     return {
         "provenance": "sanitized-real-capture",
         "redacted_enum_keys": sorted(
             s.redacted_enum_keys
         ),  # periksa manual: nilainya tidak dikenal
         "pseudonymized_key_count": s.pseudonymized_keys,  # nama field/header tak dikenal yang disamarkan
+        "delivery_header": delivery,
         "headers": out_headers,
         "payload": clean,
     }
@@ -267,7 +285,7 @@ def assert_clean(
     for raw_name, val in (headers or {}).items():
         name = str(raw_name).lower()
         if (
-            name not in KNOWN_HEADERS
+            not is_known_header(name)
             and name not in DROP_HEADERS
             and json.dumps(name) in sanitized_text
         ):
