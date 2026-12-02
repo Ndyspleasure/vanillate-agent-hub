@@ -1,0 +1,18 @@
+{
+  "event_type": "message.failed",
+  "event_id": "11111111-0000-4000-8000-000000000003",
+  "timestamp": "2026-12-02T10:30:00.000Z",
+  "data": {
+    "message_id": "msg_out_ai_1",
+    "customer_id": "cust_synthetic_1",
+    "customer_phone": "628000000001",
+    "whatsapp_user_id": null,
+    "whatsapp_username": null,
+    "customer_username": null,
+    "channel": "whatsapp",
+    "direction": "outbound",
+    "message_type": "text",
+    "content": "Jawaban",
+    "media_url": null
+  }
+}

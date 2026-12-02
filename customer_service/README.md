@@ -1,0 +1,71 @@
+# Vanillate AI Customer Service
+
+Layanan terpisah dari Agent Hub (`hub/`). Spesifikasi: [`docs/CUSTOMER_SERVICE_SPEC.md`](../docs/CUSTOMER_SERVICE_SPEC.md).
+Status dan temuan audit: [`docs/CUSTOMER_SERVICE_AUDIT.md`](../docs/CUSTOMER_SERVICE_AUDIT.md).
+
+**Bawaan aman:** `CS_OUTBOUND_MODE=off`. Layanan menerima webhook, menyusun draf jawaban, dan menyimpannya,
+tetapi TIDAK mengirim apa pun ke pelanggan sampai Founder menyetujui staging.
+
+## Menjalankan (Windows PowerShell atau Linux)
+
+```sh
+python3.12 -m venv .venv-cs
+. .venv-cs/bin/activate            # Windows: .venv-cs\Scripts\Activate.ps1
+pip install -r customer_service/requirements.txt
+mkdir -p data/customer-service/knowledge
+cp customer_service/.env.example data/customer-service/.env   # lalu isi di sana
+cp customer_service/knowledge_templates/*.md data/customer-service/knowledge/  # semua draft
+python -m customer_service            # 127.0.0.1:8090
+```
+
+Supervisor: `pm2 start ecosystem.customer-service.config.js` (terpisah dari `vanillate-agent-hub`).
+Untuk autostart Windows ikuti pola `scripts/enable-pm2-login.cmd` dengan nama aplikasi ini.
+
+## Knowledge base
+
+Berkas Markdown di `data/customer-service/knowledge/` dengan front matter `title`, `status`, `last_verified_at`, `source`, `owner`.
+Hanya `status: approved` (wajib `last_verified_at`) yang diindeks. Indeks ulang otomatis saat start, atau
+`python -m customer_service.cli reindex`.
+
+## Operasi
+
+| Tugas | Perintah |
+|---|---|
+| Daftar percakapan | `python -m customer_service.cli list` |
+| Jeda atau lanjutkan AI | `python -m customer_service.cli pause\|resume <customer_id>` |
+| Hapus data satu pelanggan | `python -m customer_service.cli delete <customer_id>` |
+| Ekspor satu pelanggan | `python -m customer_service.cli export <customer_id>` |
+| Backup online (diverifikasi, izin pemilik, dirotasi `CS_BACKUP_KEEP`) | `python -m customer_service.cli backup` |
+| Pulihkan backup (layanan harus berhenti) | `python -m customer_service.cli restore <berkas>` |
+| Antrean butuh admin | `python -m customer_service.cli attention` |
+| Retensi manual | `python -m customer_service.cli purge --days N` |
+| Kesehatan | `GET http://127.0.0.1:8090/health/ready` |
+
+API admin (`/admin/*`) memakai `Authorization: Bearer $CS_ADMIN_TOKEN` dan tidak boleh diekspos tunnel.
+Middleware tambahan menolak (404) setiap permintaan berheader Cloudflare ke jalur selain `/webhooks/sambungan`.
+
+## Indikator admin (butuh bantuan)
+
+Setiap percakapan yang diserahkan ke admin (permintaan manusia, pembayaran, sumber tidak cukup, keluaran model ditolak,
+job gagal, balasan tidak terkirim, atau pesan keluar yang asalnya tidak terbukti) ditandai `needs_attention`
+SEBELUM pelanggan diberi tahu. Lihat lewat `python -m customer_service.cli attention`, `GET /admin/attention`,
+dan `GET /health/ready` (`attention_waiting`, alarm `attention_waiting` bila lebih dari 15 menit).
+Tandai sudah dilihat dengan `cli ack <id>` atau lanjutkan AI dengan `cli resume <id>`.
+**Tidak ada notifikasi push**: admin harus membuka salah satu indikator itu. Teks ke pelanggan hanya menyatakan
+pertanyaan "dicatat untuk ditinjau admin", tanpa janji waktu.
+
+## Evaluasi retrieval
+
+`python -m customer_service.eval --kb data/customer-service/knowledge --cases kasus.json` (format di `eval.py`).
+Dataset uji sintetis ada di `customer_service/tests/eval/`. Dokumen yang terakhir diverifikasi lebih dari
+`CS_KNOWLEDGE_MAX_AGE_DAYS` hari tidak dipakai menjawab dan muncul di `/health/ready` (`stale_documents`).
+
+## Mengambil payload nyata
+
+Lihat [`docs/CUSTOMER_SERVICE_CAPTURE.md`](../docs/CUSTOMER_SERVICE_CAPTURE.md).
+
+## Rollback
+
+Hentikan proses (`pm2 stop vanillate-customer-service`) lalu nonaktifkan endpoint webhook di dashboard Sambungan.
+Tidak ada perubahan pada Agent Hub, VPS, atau nomor WhatsApp yang perlu dibatalkan. Pulihkan DB dengan menyalin
+berkas backup ke `data/customer-service/support.sqlite3` saat layanan berhenti.
