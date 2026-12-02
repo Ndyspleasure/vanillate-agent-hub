@@ -38,7 +38,8 @@ class Settings:
     admin_token: str = field(default="", repr=False)
     ollama_url: str = "http://127.0.0.1:11434"
     ollama_model: str = ""
-    ollama_timeout: float = 120.0
+    ollama_timeout: float = 600.0
+    ollama_keep_alive: str = "30m"
     ollama_concurrency: int = 1
     max_body_bytes: int = 64 * 1024
     rate_limit_per_minute: int = 300
@@ -99,6 +100,8 @@ class Settings:
             raise ValueError(
                 "CS_HOST harus loopback; jangan membuka layanan ke jaringan"
             )
+        if self.ollama_timeout < 30:
+            raise ValueError("CS_OLLAMA_TIMEOUT minimal 30 detik")
         if (
             self.ollama_concurrency < 1
             or self.job_max_attempts < 1
@@ -151,7 +154,8 @@ class Settings:
             admin_token=os.environ.get("CS_ADMIN_TOKEN", ""),
             ollama_url=os.environ.get("CS_OLLAMA_URL", cls.ollama_url),
             ollama_model=os.environ.get("CS_OLLAMA_MODEL", ""),
-            ollama_timeout=float(os.environ.get("CS_OLLAMA_TIMEOUT", "120")),
+            ollama_timeout=float(os.environ.get("CS_OLLAMA_TIMEOUT", "600")),
+            ollama_keep_alive=os.environ.get("CS_OLLAMA_KEEP_ALIVE", "30m"),
             ollama_concurrency=_int("CS_OLLAMA_CONCURRENCY", 1),
             max_body_bytes=_int("CS_MAX_BODY_BYTES", cls.max_body_bytes),
             rate_limit_per_minute=_int(

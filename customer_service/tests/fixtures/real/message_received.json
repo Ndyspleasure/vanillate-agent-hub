@@ -1,0 +1,42 @@
+{
+  "provenance": "sanitized-real-capture",
+  "redacted_enum_keys": [],
+  "pseudonymized_key_count": 8,
+  "delivery_header": "differs",
+  "headers": {
+    "host": "<disamarkan>",
+    "user-agent": "<disamarkan>",
+    "content-length": "<disamarkan>",
+    "accept": "<disamarkan>",
+    "accept-encoding": "<disamarkan>",
+    "x-redacted-04586940": "<disamarkan>",
+    "x-redacted-6233e7c9": "<disamarkan>",
+    "x-redacted-4ce6597a": "<disamarkan>",
+    "x-redacted-d9f8ec11": "<disamarkan>",
+    "x-redacted-753a1af3": "<disamarkan>",
+    "x-redacted-d9568d19": "<disamarkan>",
+    "connection": "<disamarkan>",
+    "content-type": "application/json",
+    "x-redacted-5ad73dfb": "<disamarkan>",
+    "x-redacted-57fd31ad": "<disamarkan>",
+    "x-sambungan-delivery": "<disamarkan>",
+    "x-sambungan-event": "message.received",
+    "x-sambungan-idempotency-key": "<disamarkan>"
+  },
+  "payload": {
+    "event_type": "message.received",
+    "event_id": "id_741c373a36c9",
+    "timestamp": "2000-01-01T00:00:00.000Z",
+    "data": {
+      "message_id": "id_4e56a7fdf5c9",
+      "customer_id": "id_29230a84a045",
+      "customer_phone": "6200000000000",
+      "whatsapp_user_id": "id_a2d35445bcfb",
+      "whatsapp_username": null,
+      "direction": "inbound",
+      "message_type": "text",
+      "content": "<isi 48 karakter>",
+      "channel": "whatsapp"
+    }
+  }
+}

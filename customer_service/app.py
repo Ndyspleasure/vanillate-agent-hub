@@ -50,7 +50,10 @@ def create_app(
         if stats["errors"]:
             log.warning("dokumen knowledge bermasalah: %d", len(stats["errors"]))
         oc = ollama or OllamaClient(
-            settings.ollama_url, settings.ollama_model, settings.ollama_timeout
+            settings.ollama_url,
+            settings.ollama_model,
+            settings.ollama_timeout,
+            keep_alive=settings.ollama_keep_alive,
         )
         sc = sender or SambunganClient(
             settings.api_base, settings.api_key, settings.whatsapp_phone_number_id

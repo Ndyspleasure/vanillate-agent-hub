@@ -11,9 +11,15 @@ class OllamaUnavailable(Exception):
 
 class OllamaClient:
     def __init__(
-        self, base_url: str, model: str, timeout: float = 120.0, transport=None
+        self,
+        base_url: str,
+        model: str,
+        timeout: float = 600.0,
+        transport=None,
+        keep_alive: str = "30m",
     ):
         self.model = model
+        self.keep_alive = keep_alive
         self._http = httpx.AsyncClient(
             base_url=base_url.rstrip("/"), timeout=timeout, transport=transport
         )
@@ -38,6 +44,7 @@ class OllamaClient:
             "model": self.model,
             "messages": messages,
             "stream": False,
+            "keep_alive": self.keep_alive,
             "format": JSON_SCHEMA,
             "options": {"temperature": 0.2, "num_predict": 600},
         }

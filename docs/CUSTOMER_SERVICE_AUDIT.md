@@ -129,6 +129,13 @@ Tangkapan tersanitasi dari `message.received` nyata (2026-12-02) menunjukkan ben
 - **Perubahan parser (keputusan, bukan tebakan murni):** header delivery tidak lagi menolak event. Keaslian dijaga tanda tangan HMAC atas isi, dan dedup memakai `event_id` di payload, jadi header itu hanya informasi. Perbedaan atau ketiadaannya dicatat di log dan dihitung (`delivery_header_anomalies`). Header event (`X-Sambungan-Event`) tetap wajib cocok dengan `event_type`, dan `event_id` kosong tetap ditolak.
 - **Belum diketahui:** apakah header delivery hilang atau hanya berbeda nilai dari `event_id`. Tangkapan berikutnya (kini dengan penanda `delivery_header`) menjawabnya. Dokumentasi Sambungan menyatakan keduanya sama; kenyataan menunjukkan tidak, sehingga dokumentasi tidak boleh dijadikan satu-satunya sumber.
 
+### 5.10 Staging ketiga: fixture nyata pertama dan latensi AI
+
+- Fixture nyata tersanitasi pertama: `tests/fixtures/real/message_received.json`. Bentuknya sesuai dokumentasi; header `X-Sambungan-Delivery` ada tetapi nilainya berbeda dari `event_id` (diterima, dicatat sebagai `differs`).
+- Pipeline ujung ke ujung berjalan dengan outbound off: draf tersusun dan disimpan (`skipped/outbound_disabled`). Perintah `cli drafts` menampilkannya secara lokal.
+- Latensi: permintaan pertama setelah model menganggur melewati batas lama 120 detik (model dimuat ke memori), permintaan berikutnya 34,7 detik. Keputusan Founder: pesan masuk jarang, maka AI diberi waktu panjang. `CS_OLLAMA_TIMEOUT` bawaan 600 detik, `CS_OLLAMA_KEEP_ALIVE` 30 menit, lease job 720 detik (harus lebih besar dari timeout agar job lambat tidak diambil ulang).
+- Belum ada payload nyata untuk `message.sent` (Business App dan API) dan `message.failed`; asumsi handover tetap belum terbukti.
+
 ## 6. Risiko yang belum selesai
 
 1. **Integrasi belum terbukti pada payload nyata.** Seluruh bukti handover memakai fixture sintetis. Jika webhook nyata tidak memuat `sender_type` (sesuai dokumentasi), semua pesan keluar non-AI menjeda AI, yang aman tetapi bisa menjeda terlalu sering (mis. pesan lewat API pihak lain, broadcast).

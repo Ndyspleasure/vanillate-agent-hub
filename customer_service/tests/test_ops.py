@@ -936,3 +936,73 @@ class Pm2Config(unittest.TestCase):
             )
         # tidak boleh bergabung dengan proses Agent Hub
         self.assertNotIn("vanillate-agent-hub", apps)
+
+
+class DraftsCommand(TempCase):
+    def test_drafts_shows_question_and_draft_locally(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from customer_service import cli
+        from customer_service.queue import store
+
+        store.ingest_event(
+            self.db,
+            to_event(
+                make_payload(
+                    "message_received.json",
+                    "dr1",
+                    "drm1",
+                    content="Bagaimana cara mengundang bot?",
+                )
+            ),
+        )
+        with self.db.transaction() as c:
+            c.execute(
+                "UPDATE jobs SET status='skipped', reason='outbound_disabled', attempts=2, llm_ms=34687, draft='Buka halaman undangan resmi.'"
+            )
+        buf = io.StringIO()
+        with (
+            mock.patch.dict("os.environ", {"CS_DATA_DIR": str(self.settings.data_dir)}),
+            redirect_stdout(buf),
+        ):
+            self.assertEqual(cli.main(["drafts"]), 0)
+        out = buf.getvalue()
+        for expected in (
+            "outbound_disabled",
+            "Bagaimana cara mengundang bot?",
+            "Buka halaman undangan resmi.",
+            "llm_ms=34687",
+            "jangan dibagikan",
+        ):
+            self.assertIn(expected, out)
+
+
+class OllamaPatience(unittest.TestCase):
+    def test_defaults_give_ai_long_time_and_lease_covers_it(self):
+        from customer_service.config import Settings
+        from customer_service.queue import store
+
+        s = Settings()
+        self.assertGreaterEqual(s.ollama_timeout, 600)
+        self.assertGreater(store.LEASE_SECONDS, s.ollama_timeout)
+
+    def test_keep_alive_sent_to_ollama(self):
+        import asyncio
+        import json
+
+        import httpx
+
+        from customer_service.ai.ollama_client import OllamaClient
+
+        seen = {}
+
+        def handler(request):
+            seen.update(json.loads(request.content))
+            return httpx.Response(200, json={"message": {"content": "{}"}})
+
+        c = OllamaClient(
+            "http://x", "m", transport=httpx.MockTransport(handler), keep_alive="30m"
+        )
+        asyncio.run(c.chat([{"role": "user", "content": "hi"}]))
+        self.assertEqual(seen["keep_alive"], "30m")
