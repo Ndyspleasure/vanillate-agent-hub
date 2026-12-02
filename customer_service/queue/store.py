@@ -164,7 +164,7 @@ def _outbound(db, conn, e: Event) -> str:
     return "recorded" if verdict in ("own", "pending") else "takeover"
 
 
-def claim_next(db: Database, max_attempts: int):
+def claim_next(db: Database, max_attempts: int, lease: int = LEASE_SECONDS):
     """Klaim satu job. Job lebih lama milik pelanggan yang sama diganti oleh yang terbaru."""
     t = now()
     with db.transaction() as conn:
@@ -193,14 +193,14 @@ def claim_next(db: Database, max_attempts: int):
                 "UPDATE jobs SET status='skipped', reason='superseded', updated_at=? WHERE id=?",
                 (t, job["id"]),
             )
-            return claim_next_inner(conn, newer["id"], t)
-        return claim_next_inner(conn, job["id"], t)
+            return claim_next_inner(conn, newer["id"], t, lease)
+        return claim_next_inner(conn, job["id"], t, lease)
 
 
-def claim_next_inner(conn, job_id: int, t: int):
+def claim_next_inner(conn, job_id: int, t: int, lease: int = LEASE_SECONDS):
     conn.execute(
         "UPDATE jobs SET status='processing', attempts=attempts+1, lease_until=?, updated_at=? WHERE id=?",
-        (t + LEASE_SECONDS, t, job_id),
+        (t + lease, t, job_id),
     )
     # semua job lebih lama pelanggan yang sama sudah tidak relevan
     cust = conn.execute(
