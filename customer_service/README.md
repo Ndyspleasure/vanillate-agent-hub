@@ -25,8 +25,11 @@ cp customer_service/knowledge_templates/*.md data/customer-service/knowledge/  #
 python -m customer_service            # 127.0.0.1:8090
 ```
 
-Supervisor: `pm2 start ecosystem.customer-service.config.js` (terpisah dari `vanillate-agent-hub`).
-Untuk autostart Windows ikuti pola `scripts/enable-pm2-login.cmd` dengan nama aplikasi ini.
+Supervisor: `pm2 start ecosystem.customer-service.config.js` menjalankan dua proses terpisah dari Agent Hub:
+`vanillate-customer-service` dan `vanillate-cs-tunnel` (tunnel Cloudflare `cs-webhook`).
+Autostart saat login Windows: `scripts\enable-cs-pm2-login.cmd` (shortcut di folder Startup, sama seperti Agent Hub).
+Perintah harian: `pm2.cmd status`, `pm2.cmd logs vanillate-customer-service --lines 30`, `pm2.cmd restart vanillate-customer-service`.
+Batas: PM2 memulihkan proses yang mati dan menyala lagi saat login, bukan sebelum login. PC harus menyala dan Ollama berjalan.
 
 ## Knowledge base
 
