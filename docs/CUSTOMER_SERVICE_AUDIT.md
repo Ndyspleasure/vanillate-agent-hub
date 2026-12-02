@@ -2,7 +2,7 @@
 
 **Tanggal:** 2 Desember 2026. **Spesifikasi:** [CUSTOMER_SERVICE_SPEC.md](CUSTOMER_SERVICE_SPEC.md).
 **Cakupan:** Tahap 0 sampai 5 selesai di kode dan tes, lalu diaudit ulang dan diperkuat (bagian 5). Tahap 6 (staging, produksi terbatas) **belum dimulai** dan menunggu Founder.
-**Status teknis:** layak ditinjau dan siap masuk uji staging terbatas. **Belum** layak produksi (lihat bagian 6 dan 7).
+**Status teknis:** layak ditinjau dan siap masuk uji staging terbatas. **Belum** layak produksi (lihat bagian 6 dan 7; persiapan uji: [CUSTOMER_SERVICE_STAGING.md](CUSTOMER_SERVICE_STAGING.md)).
 Tidak ada pesan terkirim ke pelanggan, tidak ada onboarding ulang WhatsApp, tidak ada perubahan pada VPS Discord bot, Vercel, atau DNS.
 
 ## 1. Temuan audit Tahap 0
@@ -113,6 +113,12 @@ FTS5 tetap, tanpa vector database atau API embedding. Peningkatan: pengakar kata
 - **Sanitizer.** Nilai enum (`event_type`, `channel`, `direction`, `message_type`, `sender_type`, `status`) hanya dipertahankan bila ada di allowlist; nilai lain menjadi `<enum-tidak-dikenal>` dan kuncinya dilaporkan di `redacted_enum_keys` serta oleh CLI (PERIKSA). Nama kunci non-snake_case (mis. nomor sebagai kunci) diganti, header selain `x-sambungan-event` dan `content-type` yang dikenal disamarkan, dan `assert_clean` kini menandai nilai atau kunci asli yang masih tersisa.
 - Setiap koreksi diuji, dan tiap tes diverifikasi dengan merusak kodenya sementara (5 mutasi, semuanya terdeteksi).
 
+### 5.7 Dua koreksi terakhir (kontrak SendResult dan sanitizer)
+- **SendResult.** Klien tidak lagi memberi nilai bawaan `"sent"`: status yang tidak ada, null, kosong, atau bukan string disimpan apa adanya (None). Pada respons awal `POST /messages/send` **hanya `sent`** yang langsung dianggap berhasil; `delivered` dan `read` tidak dianggap bukti pada respons awal (tidak ada kontrak yang menjaminnya). Status kosong atau tidak dikenal menjadi tidak terkonfirmasi, outbound ditandai ambigu dengan `message_id`, AI berhenti membalas pelanggan itu, dan rekonsiliasi memutuskan. Pada Message History, `sent`, `delivered`, atau `read` hanya menyelesaikan pengiriman bila **message ID cocok** (atau, pada jalur tanpa id, asal `business`, isi cocok, dan status terbukti); `failed` menjadikan gagal dan admin ditandai. `message.failed` yang tiba lebih dulu daripada respons awal (juga pada respons tidak terkonfirmasi) atau lebih dulu daripada rekonsiliasi tidak pernah berubah menjadi berhasil, dan event `delivered`, `read`, `sent` yang terlambat atau tidak berurutan tidak menimpanya.
+- **Sanitizer.** Validasi nama kunci snake_case generik diganti **allowlist nama field** yang dikenal dari dokumentasi Sambungan. Nama lain (termasuk snake_case seperti `budi_santoso`, nomor, atau email sebagai kunci, di objek maupun array bersarang) dipseudonimkan. Nama header yang tidak dikenal dipseudonimkan (`x-redacted-...`) dan nilai semua header disamarkan kecuali event dan content-type yang sah. `assert_clean()` memeriksa nilai, **nama kunci asli**, dan **seluruh header** (nama dan nilai); pengambil payload di webhook membatalkan penulisan bila hasilnya tidak bersih. Struktur (kedalaman, jumlah elemen) dan field penting tetap sehingga hasilnya dapat di-parse. Nama field tak dikenal dilaporkan (`pseudonymized_key_count`); `--allow-key` hanya menerima nama huruf kecil/angka/garis bawah dan dipakai setelah Founder memeriksa namanya.
+- **Mutation check:** 11 mutasi (nilai bawaan status, delivered/read pada respons awal, status history tidak diperiksa di kedua jalur, kunci generik, header tidak dipseudonimkan, `assert_clean` mengabaikan kunci/nama header/nilai header, `message.failed` dini diabaikan) semuanya terdeteksi tes.
+- **Persiapan staging baca-saja:** `docs/CUSTOMER_SERVICE_STAGING.md` dan `python -m customer_service.cli preflight` (menolak lanjut bila outbound tidak OFF, secret hilang, atau knowledge bermasalah).
+
 ## 6. Risiko yang belum selesai
 
 1. **Integrasi belum terbukti pada payload nyata.** Seluruh bukti handover memakai fixture sintetis. Jika webhook nyata tidak memuat `sender_type` (sesuai dokumentasi), semua pesan keluar non-AI menjeda AI, yang aman tetapi bisa menjeda terlalu sering (mis. pesan lewat API pihak lain, broadcast).
@@ -124,8 +130,8 @@ FTS5 tetap, tanpa vector database atau API embedding. Peningkatan: pengakar kata
 7. **Belum diuji di Windows Founder:** restart PC, autostart PM2, tunnel sungguhan, restore backup, ACL berkas. Izin berkas 0600 hanya berlaku di POSIX.
 8. **Retensi:** periode lokal belum disetujui (otomatis mati). Kebijakan penghapusan di Sambungan belum diverifikasi (paket menunjukkan 30 hari).
 9. **Skema database tahap awal (versi 1) diubah di tempat** selama iterasi ini (terakhir menambah `webhook_events.customer_id` dan `failed_messages`) karena belum ada database produksi. Setelah dipakai, perubahan berikutnya wajib lewat migrasi.
-12. **Daftar status API pengiriman diasumsikan** (`sent`/`delivered`/`read` terkirim; `failed`/`error`/`rejected`/`undelivered` gagal). Hanya `sent` yang terdokumentasi; nilai lain akan diperlakukan tidak terkonfirmasi (aman) sampai dibandingkan dengan respons nyata.
-13. **Allowlist enum sanitizer** disusun dari dokumentasi; nilai nyata yang sah tetapi belum terdaftar akan disamarkan dan dilaporkan (aman, tetapi fixture kurang informatif sampai allowlist diperluas).
+12. **Kontrak status API belum diverifikasi pada respons nyata.** Hanya `sent` yang terdokumentasi pada respons awal; kode memperlakukan selain itu sebagai tidak terkonfirmasi (aman). Nilai status gagal (`failed`, `error`, `rejected`, `undelivered`) dan nilai status pada Message History (`SENT`, `DELIVERED`, `READ`, `FAILED`) adalah asumsi sampai dibandingkan dengan respons nyata.
+13. **Allowlist enum dan nama field sanitizer** disusun dari dokumentasi. Nilai atau nama field nyata yang sah tetapi belum terdaftar akan disamarkan dan dilaporkan (aman, tetapi fixture kurang informatif sampai allowlist diperluas lewat tinjauan manual).
 10. Template untuk pesan di luar jendela 24 jam tetap di luar MVP.
 11. Satu proses dan satu worker; tidak ada failover.
 

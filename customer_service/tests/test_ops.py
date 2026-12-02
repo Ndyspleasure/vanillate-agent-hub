@@ -179,7 +179,11 @@ class Sanitizer(unittest.TestCase):
             (p["event_type"], p["data"]["direction"], p["data"]["sender_type"]),
             ("message.received", "inbound", "business_app"),
         )
-        self.assertEqual(set(p["data"]), set(self.RAW["data"]))
+        known = set(self.RAW["data"]) & sanitize.KNOWN_KEYS
+        self.assertTrue(known <= set(p["data"]))  # field yang dikenal tetap ada
+        self.assertEqual(
+            len(p["data"]), len(self.RAW["data"])
+        )  # struktur sama: field asing dipseudonimkan
         self.assertEqual(out["headers"]["x-sambungan-delivery"], p["event_id"])
 
     def test_sanitized_payload_still_parses(self):
@@ -429,3 +433,32 @@ class RetentionAndBackup(TempCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class StagingPreflight(TempCase):
+    def test_default_settings_fail_for_missing_secrets_but_outbound_is_off(self):
+        from customer_service.cli import preflight
+
+        results = dict((m, lvl) for lvl, m in preflight(self.settings, self.db))
+        self.assertEqual(results["outbound OFF"], "OK")
+
+    def test_any_outbound_mode_fails_preflight(self):
+        from customer_service.cli import preflight
+
+        s = replace(self.settings, outbound_mode="allowlist")
+        fails = [m for lvl, m in preflight(s, self.db) if lvl == "FAIL"]
+        self.assertIn("CS_OUTBOUND_MODE harus off untuk staging baca-saja", fails)
+
+    def test_missing_secrets_fail_and_complete_config_passes(self):
+        from customer_service.cli import preflight
+
+        bad = replace(self.settings, webhook_secret="", admin_token="")
+        self.assertGreaterEqual(
+            len([1 for lvl, _ in preflight(bad, self.db) if lvl == "FAIL"]), 2
+        )
+        good = replace(
+            self.settings, api_key="", capture_dir=self.settings.data_dir / "captures"
+        )
+        self.assertEqual(
+            [m for lvl, m in preflight(good, self.db) if lvl == "FAIL"], []
+        )

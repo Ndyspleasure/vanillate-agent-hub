@@ -25,7 +25,7 @@ class DeliveryStatus(HandoverBase):
         return self.table("outbound")[0]
 
     def test_documented_sent_statuses_are_recorded_as_sent(self):
-        for i, status in enumerate(("sent", "delivered", "read", "SENT")):
+        for i, status in enumerate(("sent", "SENT", " sent ")):
             self.setUp()
             self.inbound()
             self.run_one(

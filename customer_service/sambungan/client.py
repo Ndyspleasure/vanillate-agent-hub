@@ -31,7 +31,9 @@ class Ambiguous(SambunganError):
 @dataclass(frozen=True)
 class SendResult:
     message_id: str
-    status: str
+    status: (
+        str | None
+    )  # apa adanya dari API; None bila field tidak ada (tidak ada nilai bawaan)
 
 
 class SambunganClient:
@@ -87,7 +89,10 @@ class SambunganClient:
             raise Ambiguous(f"http {response.status_code}")
         try:
             data = response.json()["data"]
-            return SendResult(str(data["message_id"]), str(data.get("status", "sent")))
+            raw = data.get("status")  # JANGAN beri nilai bawaan "sent"
+            return SendResult(
+                str(data["message_id"]), raw if isinstance(raw, str) else None
+            )
         except (ValueError, KeyError, TypeError) as exc:
             raise Ambiguous("respons tidak dikenali") from exc
 

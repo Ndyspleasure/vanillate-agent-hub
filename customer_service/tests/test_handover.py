@@ -98,6 +98,7 @@ class OriginProof(HandoverBase):
                             "customer_id": "cust_synthetic_1",
                             "direction": "OUTBOUND",
                             "sender_type": "business",
+                            "status": "SENT",
                             "content": draft,
                             "timestamp": iso(),
                         }

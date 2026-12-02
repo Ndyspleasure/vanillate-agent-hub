@@ -14,6 +14,77 @@ from .knowledge import retriever
 from .storage.database import Database
 
 
+def preflight(s: Settings, db: Database) -> list[tuple[str, str]]:
+    """Pemeriksaan sebelum staging BACA-SAJA. Tidak memakai jaringan dan tidak mengirim apa pun."""
+    out: list[tuple[str, str]] = []
+
+    def check(ok: bool, good: str, bad: str, level: str = "FAIL") -> None:
+        out.append(("OK" if ok else level, good if ok else bad))
+
+    check(
+        s.outbound_mode == "off",
+        "outbound OFF",
+        "CS_OUTBOUND_MODE harus off untuk staging baca-saja",
+    )
+    check(
+        bool(s.webhook_secret),
+        "webhook secret terisi",
+        "CS_SAMBUNGAN_WEBHOOK_SECRET kosong",
+    )
+    check(
+        len(s.admin_token) >= 16,
+        "token admin cukup panjang",
+        "CS_ADMIN_TOKEN kosong atau kurang dari 16 karakter",
+    )
+    check(
+        s.host in ("127.0.0.1", "localhost", "::1"),
+        "bind loopback",
+        "host bukan loopback",
+    )
+    check(bool(s.ollama_model), "model Ollama diatur", "CS_OLLAMA_MODEL kosong", "WARN")
+    check(
+        not s.api_key,
+        "API key kosong (tidak diperlukan saat baca-saja)",
+        "API key terisi: tidak dipakai selama outbound OFF",
+        "WARN",
+    )
+    check(
+        s.capture_dir is not None,
+        "capture payload aktif",
+        "CS_CAPTURE_DIR belum diatur (perlu untuk fixture nyata)",
+        "WARN",
+    )
+    check(
+        s.retention_days is None or s.retention_days >= 1,
+        "retensi valid atau mati",
+        "retensi tidak valid",
+    )
+    from .knowledge import loader
+
+    docs, errors = loader.load_all(s.knowledge_dir)
+    approved = [d for d in docs if d.status == "approved"]
+    check(
+        not errors,
+        "dokumen knowledge valid",
+        f"{len(errors)} dokumen knowledge bermasalah",
+    )
+    check(
+        bool(approved),
+        f"{len(approved)} dokumen approved",
+        "belum ada dokumen approved (semua jawaban akan dieskalasikan)",
+        "WARN",
+    )
+    with db.connect() as c:
+        n = c.execute("SELECT COUNT(*) n FROM outbound").fetchone()["n"]
+    check(
+        n == 0,
+        "belum ada catatan pengiriman",
+        f"{n} catatan pengiriman sudah ada: bukan database staging baca-saja",
+        "WARN",
+    )
+    return out
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="python -m customer_service.cli")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -24,6 +95,7 @@ def main(argv=None) -> int:
         sub.add_parser(name).add_argument("customer_id")
     sub.add_parser("backup")
     sub.add_parser("attention")
+    sub.add_parser("preflight")
     sub.add_parser("ack").add_argument("customer_id")
     sub.add_parser("restore").add_argument("file")
     purge = sub.add_parser("purge")
@@ -64,6 +136,11 @@ def main(argv=None) -> int:
         )
     elif a.cmd == "backup":
         print(maintenance.backup(db, s.backup_dir, s.backup_keep))
+    elif a.cmd == "preflight":
+        results = preflight(s, db)
+        for level, msg in results:
+            print(f"[{level}] {msg}")
+        return 1 if any(level == "FAIL" for level, _ in results) else 0
     elif a.cmd == "attention":
         with db.connect() as c:
             rows = c.execute(

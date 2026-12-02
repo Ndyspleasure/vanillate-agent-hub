@@ -12,6 +12,8 @@ from ..storage.database import Database, now
 from . import store
 
 log = logging.getLogger("cs.reconcile")
+# Pada Message History, status terkirim yang cocok dengan id pengiriman boleh menjadi bukti.
+HISTORY_SENT_STATUSES = {"sent", "delivered", "read"}
 OVERLAP = 300
 
 
@@ -140,7 +142,7 @@ def reconcile_ambiguous(db: Database, client, give_up_after: int = 900) -> dict:
                     handover.settle_pending(db, conn, row["customer_id"], set())
                     out["failed"] += 1
                     continue
-                if found and state in ("sent", "delivered", "read"):
+                if found and state in HISTORY_SENT_STATUSES:
                     conn.execute(
                         "UPDATE outbound SET status='sent', updated_at=? WHERE id=?",
                         (now(), row["id"]),
@@ -162,6 +164,7 @@ def reconcile_ambiguous(db: Database, client, give_up_after: int = 900) -> dict:
                         for i in items
                         if str(i.get("direction", "")).lower() == "outbound"
                         and str(i.get("sender_type", "")).lower() == handover.API_SENDER
+                        and str(i.get("status", "")).lower() in HISTORY_SENT_STATUSES
                         and handover.content_hash(i.get("content"))
                         == row["content_hash"]
                         and str(i.get("id")) not in claimed

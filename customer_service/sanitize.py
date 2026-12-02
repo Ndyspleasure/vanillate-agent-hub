@@ -62,7 +62,61 @@ ENUM_ALLOW = {
     },
 }
 ENUM_REDACTED = "<enum-tidak-dikenal>"
-KEY_OK = re.compile(r"^[a-z][a-z0-9_]{0,39}$")
+
+# Nama field yang DIKENAL dari dokumentasi Sambungan (payload webhook, Message History, pembungkus respons).
+# Nama lain, sekalipun berbentuk snake_case sederhana, dipseudonimkan karena bisa memuat identitas.
+KNOWN_KEYS = {
+    # pembungkus webhook
+    "event_type",
+    "event_id",
+    "timestamp",
+    "data",
+    # data pesan
+    "message_id",
+    "customer_id",
+    "customer_phone",
+    "whatsapp_user_id",
+    "whatsapp_username",
+    "customer_username",
+    "instagram_account_id",
+    "whatsapp_phone_number_id",
+    "channel",
+    "direction",
+    "message_type",
+    "content",
+    "caption",
+    "filename",
+    "media_url",
+    "sender_type",
+    "status",
+    # Message History
+    "id",
+    "conversation_id",
+    "contact",
+    "name",
+    "phone_number",
+    "instagram_username",
+    "agent",
+    "deleted_by_source",
+    "success",
+    "pagination",
+    "limit",
+    "has_more",
+    "next_cursor",
+}
+# Nama header yang dikenal. Nilainya tetap disamarkan kecuali event dan content-type yang valid.
+KNOWN_HEADERS = {
+    "x-sambungan-event",
+    "x-sambungan-delivery",
+    "x-sambungan-idempotency-key",
+    "content-type",
+    "content-length",
+    "user-agent",
+    "accept",
+    "accept-encoding",
+    "host",
+    "connection",
+}
 ID_KEYS = re.compile(r"(^id$|_id$)")
 PHONE_KEYS = {"customer_phone", "phone_number", "phone"}
 CONTENT_KEYS = {"content", "caption", "text", "body"}
@@ -77,21 +131,29 @@ DROP_HEADERS = {
     "x-real-ip",
 }
 CONTENT_TYPES = {"application/json"}
+SAFE_KEY = re.compile(
+    r"^[a-z][a-z0-9_]{0,39}$"
+)  # bentuk yang boleh dipakai untuk --allow-key
 
 
 class Sanitizer:
-    def __init__(self):
+    def __init__(self, extra_keys=()):
         self._salt = secrets.token_hex(
             8
         )  # acak per eksekusi: pseudonim tidak dapat dibalik
         self.redacted_enum_keys: set[str] = set()
+        self.known = KNOWN_KEYS | set(extra_keys)
+        self.pseudonymized_keys = 0
 
     def _hash(self, value: str, n: int = 12) -> str:
         return hashlib.sha256((self._salt + value).encode()).hexdigest()[:n]
 
     def key(self, name: str) -> str:
-        """Kunci yang bukan snake_case sederhana (mis. nomor telepon sebagai kunci) diganti."""
-        return name if KEY_OK.match(name) else "key_" + self._hash(name, 8)
+        """Hanya nama field yang dikenal yang dipertahankan. Selain itu dipseudonimkan."""
+        if name in self.known:
+            return name
+        self.pseudonymized_keys += 1
+        return "key_" + self._hash(name, 8)
 
     def value(self, key: str, v):
         if v is None or isinstance(v, bool):
@@ -126,31 +188,38 @@ class Sanitizer:
     def walk(self, key: str, node):
         if isinstance(node, dict):
             return {
-                self.key(k): self.walk(k if KEY_OK.match(k) else "", v)
+                self.key(k): self.walk(k if k in self.known else "", v)
                 for k, v in node.items()
             }
         if isinstance(node, list):
             return [self.walk(key, v) for v in node]
         return self.value(key, node)
 
+    def header_name(self, name: str) -> str:
+        if name in KNOWN_HEADERS:
+            return name
+        self.pseudonymized_keys += 1
+        return "x-redacted-" + self._hash(name, 8)
 
-def sanitize_payload(payload, headers: dict | None = None) -> dict:
-    s = Sanitizer()
+
+def sanitize_payload(payload, headers: dict | None = None, extra_keys=()) -> dict:
+    s = Sanitizer(extra_keys)
     clean = s.walk("", payload)
     out_headers = {}
-    for name, val in (headers or {}).items():
-        name = name.lower()
+    for raw_name, val in (headers or {}).items():
+        name = str(raw_name).lower()
         if name in DROP_HEADERS:
             continue
+        out_name = s.header_name(name)
         if name == "x-sambungan-event" and str(val).lower() in ENUM_ALLOW["event_type"]:
-            out_headers[name] = val
+            out_headers[out_name] = val
         elif (
             name == "content-type"
             and str(val).split(";")[0].strip().lower() in CONTENT_TYPES
         ):
-            out_headers[name] = val
+            out_headers[out_name] = val
         else:
-            out_headers[name] = "<disamarkan>"
+            out_headers[out_name] = "<disamarkan>"
     if isinstance(clean, dict) and isinstance(clean.get("event_id"), str):
         out_headers["x-sambungan-delivery"] = clean[
             "event_id"
@@ -160,24 +229,32 @@ def sanitize_payload(payload, headers: dict | None = None) -> dict:
         "redacted_enum_keys": sorted(
             s.redacted_enum_keys
         ),  # periksa manual: nilainya tidak dikenal
+        "pseudonymized_key_count": s.pseudonymized_keys,  # nama field/header tak dikenal yang disamarkan
         "headers": out_headers,
         "payload": clean,
     }
 
 
-def assert_clean(original, sanitized_text: str) -> list[str]:
-    """Kembalikan kunci yang nilai aslinya (>= 4 karakter) masih muncul di hasil.
+def assert_clean(
+    original, sanitized_text: str, headers: dict | None = None, extra_keys=()
+) -> list[str]:
+    """Kembalikan temuan kebocoran: nilai asli (>= 4 karakter), nama kunci tak dikenal, atau header asli.
 
-    Hanya enum yang ada di allowlist dikecualikan.
+    Yang dikecualikan hanya enum dikenal, nama field yang ada di allowlist, dan nama atau nilai header yang
+    memang dipertahankan secara sah.
     """
     leaks: list[str] = []
+    known = KNOWN_KEYS | set(extra_keys)
 
     def visit(key, node):
         if isinstance(node, dict):
             for k, v in node.items():
-                visit(k, v)
-                if len(k) >= 4 and not KEY_OK.match(k) and k in sanitized_text:
+                if (
+                    k not in known
+                    and json.dumps(k, ensure_ascii=False) in sanitized_text
+                ):
                     leaks.append(f"key:{k}")
+                visit(k if k in known else "", v)
         elif isinstance(node, list):
             for v in node:
                 visit(key, v)
@@ -187,6 +264,22 @@ def assert_clean(original, sanitized_text: str) -> list[str]:
             leaks.append(key)
 
     visit("", original)
+    for raw_name, val in (headers or {}).items():
+        name = str(raw_name).lower()
+        if (
+            name not in KNOWN_HEADERS
+            and name not in DROP_HEADERS
+            and json.dumps(name) in sanitized_text
+        ):
+            leaks.append(f"header:{name}")
+        kept = (
+            name == "x-sambungan-event" and str(val).lower() in ENUM_ALLOW["event_type"]
+        ) or (
+            name == "content-type"
+            and str(val).split(";")[0].strip().lower() in CONTENT_TYPES
+        )
+        if not kept and len(str(val)) >= 4 and str(val) in sanitized_text:
+            leaks.append(f"header-value:{name}")
     return leaks
 
 
@@ -194,20 +287,32 @@ def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="python -m customer_service.sanitize")
     p.add_argument("source", type=Path)
     p.add_argument("target", type=Path)
+    p.add_argument(
+        "--allow-key",
+        action="append",
+        default=[],
+        help="nama field yang sudah diperiksa manual dan aman dipertahankan (hanya huruf kecil, angka, garis bawah)",
+    )
     a = p.parse_args(argv)
+    bad = [k for k in a.allow_key if not SAFE_KEY.match(k)]
+    if bad:
+        print(f"GAGAL: --allow-key tidak valid: {bad}", file=sys.stderr)
+        return 2
     raw = json.loads(a.source.read_text(encoding="utf-8"))
     headers = raw.get("headers") if isinstance(raw, dict) and "payload" in raw else None
     payload = raw["payload"] if headers is not None else raw
-    result = sanitize_payload(payload, headers)
+    result = sanitize_payload(payload, headers, a.allow_key)
     text = json.dumps(result, indent=2, ensure_ascii=False)
-    leaks = assert_clean(payload, text)
+    leaks = assert_clean(payload, text, headers, a.allow_key)
     if leaks:
-        print(f"GAGAL: nilai asli masih ada di kunci {leaks}", file=sys.stderr)
+        print(f"GAGAL: data asli masih ada di {leaks}", file=sys.stderr)
         return 1
     a.target.write_text(text + "\n", encoding="utf-8")
-    if result["redacted_enum_keys"]:
+    if result["redacted_enum_keys"] or result["pseudonymized_key_count"]:
         print(
-            f"PERIKSA: nilai enum tidak dikenal disamarkan pada {result['redacted_enum_keys']}"
+            f"PERIKSA: enum disamarkan pada {result['redacted_enum_keys']}; "
+            f"{result['pseudonymized_key_count']} nama field/header tak dikenal dipseudonimkan "
+            "(gunakan --allow-key hanya setelah memeriksa nama itu tidak memuat data pribadi)"
         )
     print(f"tersimpan: {a.target}")
     return 0

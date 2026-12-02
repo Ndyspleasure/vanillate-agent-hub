@@ -352,6 +352,7 @@ class SendFailures(ProcessorBase):
                             "id": "real_out",
                             "direction": "OUTBOUND",
                             "sender_type": "business",
+                            "status": "SENT",
                             "content": content,
                             "timestamp": iso(),
                         }

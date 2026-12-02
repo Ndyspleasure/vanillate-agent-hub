@@ -16,16 +16,14 @@ from . import store
 
 log = logging.getLogger("cs.worker")
 BACKOFF = (30, 120, 600)
-SENT_STATUSES = {
-    "sent",
-    "delivered",
-    "read",
-}  # status API yang membuktikan pesan diterima kanal
+# Respons awal POST /messages/send: hanya "sent" yang terdokumentasi sebagai keberhasilan langsung.
+# "delivered" dan "read" baru boleh dipakai sebagai bukti lewat Message History (lihat queue/reconcile.py).
+SENT_STATUSES = {"sent"}
 FAILED_STATUSES = {"failed", "error", "rejected", "undelivered"}
 
 
 def classify_send(status) -> str:
-    """'sent' hanya untuk status yang terdokumentasi sebagai terkirim. Status lain tidak boleh dianggap terkirim."""
+    """Hanya "sent" pada respons awal yang dianggap berhasil. Kosong, null, dan status lain = tidak terkonfirmasi."""
     value = str(status or "").strip().lower()
     if value in SENT_STATUSES:
         return "sent"
@@ -183,8 +181,11 @@ class Processor:
         if (
             verdict == "unconfirmed"
         ):  # status belum membuktikan pengiriman: jangan dicatat 'sent'
-            await asyncio.to_thread(self._record_unconfirmed, job, result, text)
-            return store.finish(self.db, jid, "failed", "send_unconfirmed", **extra)
+            outcome = await asyncio.to_thread(
+                self._record_unconfirmed, job, result, text
+            )
+            reason = "delivery_failed" if outcome == "failed" else "send_unconfirmed"
+            return store.finish(self.db, jid, "failed", reason, **extra)
         outcome = await asyncio.to_thread(
             self._record_sent, job, result.message_id, text, pause
         )
@@ -247,20 +248,40 @@ class Processor:
                 (now(), jid),
             )
 
-    def _record_unconfirmed(self, job, result, text: str):
+    def _record_unconfirmed(self, job, result, text: str) -> str:
         """API menjawab dengan status selain terkirim. Simpan id, tandai ambigu, biarkan rekonsiliasi memutuskan."""
         cid = job["customer_id"]
         with self.db.transaction() as c:
+            failed_early = c.execute(
+                "SELECT 1 FROM failed_messages WHERE message_id=?", (result.message_id,)
+            ).fetchone()
             c.execute(
-                "UPDATE outbound SET message_id=?, status='ambiguous', updated_at=? WHERE job_id=?",
-                (result.message_id, now(), job["id"]),
+                "UPDATE outbound SET message_id=?, status=?, updated_at=? WHERE job_id=?",
+                (
+                    result.message_id,
+                    "failed" if failed_early else "ambiguous",
+                    now(),
+                    job["id"],
+                ),
             )
             c.execute(
                 "INSERT OR IGNORE INTO messages(message_id, customer_id, direction, sender_type, message_type, content, status, ts, origin) "
-                "VALUES (?,?, 'outbound','ai','text',?, 'unconfirmed',?, 'ai')",
-                (result.message_id, cid, text, now()),
+                "VALUES (?,?, 'outbound','ai','text',?, ?,?, 'ai')",
+                (
+                    result.message_id,
+                    cid,
+                    text,
+                    "failed" if failed_early else "unconfirmed",
+                    now(),
+                ),
             )
             handover.settle_pending(self.db, c, cid, {result.message_id})
+            if (
+                failed_early
+            ):  # message.failed tiba lebih dulu: tidak pernah menjadi sent
+                manager.set_attention(c, cid, "delivery_failed")
+                return "failed"
+            return "unconfirmed"
 
     def _record_sent(self, job, message_id: str, text: str, pause: str | None) -> str:
         cid = job["customer_id"]

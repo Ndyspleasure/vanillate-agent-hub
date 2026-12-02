@@ -41,17 +41,22 @@ def _count(db, name: str):
 
 def _capture(settings, headers, payload) -> None:
     """Simpan bentuk payload TERSANITASI (tanpa nomor, nama, isi, atau ID asli) untuk fixture nyata."""
-    from ..sanitize import sanitize_payload
+    from ..sanitize import assert_clean, sanitize_payload
 
     directory = settings.capture_dir
     directory.mkdir(parents=True, exist_ok=True)
     if len(list(directory.glob("*.json"))) >= CAPTURE_LIMIT:
         return
-    result = sanitize_payload(payload, dict(headers))
+    raw_headers = dict(headers)
+    result = sanitize_payload(payload, raw_headers)
+    text = json.dumps(result, indent=2, ensure_ascii=False)
+    if assert_clean(
+        payload, text, raw_headers
+    ):  # pagar terakhir: jangan tulis bila ada yang bocor
+        log.warning("tangkapan dibatalkan: sanitasi tidak bersih")
+        return
     name = f"{int(time.time() * 1000)}-{str(payload.get('event_type', 'unknown')).replace('.', '_')}.json"
-    (directory / name).write_text(
-        json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
-    )
+    (directory / name).write_text(text + "\n", encoding="utf-8")
 
 
 @router.post("/webhooks/sambungan")
