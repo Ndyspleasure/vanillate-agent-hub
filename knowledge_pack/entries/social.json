@@ -1,0 +1,578 @@
+[
+  {
+    "id": "social-menu",
+    "title": "Membuka Social Hub dan memilih channel aktivitas",
+    "questions": [
+      "Bagaimana cara membuka menu sosial Vanillate.ID?",
+      "Kenapa /sosial tidak bisa dibuka lewat DM bot?"
+    ],
+    "answer": "Buka Discord di server tempat Vanillate.ID terpasang, lalu jalankan `/sosial`. Pilih Counting, Streak Harian, atau Anonymous Confession untuk melihat status dan tautan ke channel yang dipilih admin. Menu ini hanya bisa dibuka dari server dan tampil pribadi untuk pemanggil. Kalau menu ditutup setelah sekitar 10 menit tanpa aktivitas, jalankan `/sosial` lagi.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/social/hub/handler.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/social/hub/views.js"
+    ]
+  },
+  {
+    "id": "social-inactive",
+    "title": "Fitur sosial tampil Belum aktif atau channel hilang",
+    "questions": [
+      "Kenapa Counting tidak muncul di channel saya?",
+      "Streak di menu sosial tertulis belum aktif, apa yang harus dicek?"
+    ],
+    "answer": "Buka `/sosial` dan pilih fiturnya. Jika aktif, ikuti tautan ke channel khusus dan cek apakah role kamu bisa melihat serta mengirim pesan di channel itu. Jika tertulis **Belum aktif**, admin perlu membuka `/pengaturan` → Vanillate Dashboard → Social Hub, mengaktifkan fitur dan memilih channel teks yang masih ada. Counting, Streak Harian, dan Confession punya channel masing-masing. Jika channel lama sudah dihapus, pilih pengganti dan simpan sampai dashboard mengonfirmasi pengaturan diterapkan.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/sosial-hub.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/social/hub/views.js"
+    ]
+  },
+  {
+    "id": "social-activity-permissions",
+    "title": "Pesan sosial tidak diproses atau tanpa reaksi",
+    "questions": [
+      "Angka dan kata-kata saya masuk tapi bot tidak merespons, kenapa?",
+      "Izin bot apa yang diperlukan di channel counting dan streak?"
+    ],
+    "answer": "Cek channel yang ditautkan oleh `/sosial`, lalu coba satu pesan asli dari akun Discord biasa. Bot mengabaikan DM, pesan webhook, pesan sistem, dan pesan bot lain. Admin perlu mengecek izin efektif Vanillate.ID di channel dan kategori, terutama View Channel, Send Messages, Read Message History, serta Add Reactions untuk Counting dan Streak. Izin Add Reactions yang hilang dapat membuat tanda ✅ atau ⏳ tidak muncul. Cek status Counting atau Streak di menu untuk melihat apakah pesan tercatat.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/sosial-hub.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/social/index.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/social/registry.js"
+    ]
+  },
+  {
+    "id": "social-onboarding",
+    "title": "Channel konfigurasi dan sapaan admin Social Hub",
+    "questions": [
+      "Apa itu #konfigurasi-vanillate dan kenapa bot menyapa Hei ada waktu?",
+      "Apakah panduan konfigurasi mengunci fitur sampai admin menyelesaikannya?"
+    ],
+    "answer": "`#konfigurasi-vanillate` dan sapaan **Hei, ada waktu?** membantu owner atau admin meninjau status Counting dan Streak Harian. Kemunculannya bergantung pada pengaturan tim Vanillate. Gunakan **Mulai Setup** dari kartu atau ketik `/pengaturan` untuk membuka Dashboard. Status **Tidak dipakai** menunjukkan keputusan untuk tidak memakai fitur, sedangkan channel hilang memerlukan pemilihan channel pengganti bila ingin mengaktifkan lagi. Onboarding tidak mengunci fitur lain. Jika tombol **Nanti Saja** tersedia, tombol itu menunda sapaan tiga hari.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/sosial-hub.md"
+    ]
+  },
+  {
+    "id": "social-leaderboards",
+    "title": "Peringkat Counting dan Streak Harian",
+    "questions": [
+      "Cara melihat leaderboard kegiatan sosial di server?",
+      "Kenapa streak saya tidak ada di papan /rank?"
+    ],
+    "answer": "Buka `/rank` → **Sosial Hub** lalu pilih Counting atau Streak Harian. Papan menampilkan sepuluh teratas di server dan, jika ada, posisi kamu. Counting diurutkan dari jumlah angka benar. Streak Harian menampilkan streak yang masih aktif, dengan ✅ untuk yang sudah menulis hari ini dan ⏳ untuk yang belum. Jika posisi berubah setelah pesan terakhir, buka kembali setelah sekitar 30 detik karena daftar teratas disimpan sementara. Status pribadi Streak juga bisa dilihat dari `/sosial` → Streak Harian.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/sosial-hub.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/social/hub/views.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/rank/dashboard.js"
+    ]
+  },
+  {
+    "id": "social-counting-start",
+    "title": "Memulai Counting dan memahami tanda bot",
+    "questions": [
+      "Bagaimana cara main counting di Vanilla?",
+      "Apa arti centang dan piala di channel counting?"
+    ],
+    "answer": "Pilih `/sosial` → Counting → **Ikut Menghitung**. Halaman menampilkan hitungan saat ini, angka berikutnya, dan rekor server. Ketik angka berikutnya sebagai pesan di channel Counting. Setelah angka kamu diterima, tunggu anggota lain menghitung sebelum giliran berikutnya. ✅ berarti angka benar, 🏆 menandai rekor server terlampaui, dan ❌ berarti angka salah atau kamu menghitung dua kali berturut-turut.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/sosial-hub.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/social/hub/views.js"
+    ]
+  },
+  {
+    "id": "social-counting-calculation",
+    "title": "Format angka dan operasi yang diterima Counting",
+    "questions": [
+      "Boleh memakai rumus seperti 3x4 di counting?",
+      "Kenapa 24/7 atau 1.5 tidak ditanggapi bot?"
+    ],
+    "answer": "Counting menerima bilangan bulat langsung dan operasi yang hasilnya bilangan bulat, misalnya `2+2`, `10-3`, `3x4`, `8:2`, `(1+2)*3`, dan pemisah ribuan Indonesia seperti `1.000`. Masukkan ekspresi saja. Teks tambahan, format seperti `1.5`, ekspresi belum lengkap, pembagian nol, atau hasil seperti `24/7` dianggap obrolan dan tidak mereset hitungan. Batas ekspresi 100 karakter dan maksimal 10 tingkat kurung.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/sosial-hub.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/social/counting/expression.js"
+    ]
+  },
+  {
+    "id": "social-counting-reset",
+    "title": "Hitungan kembali ke 0 setelah angka salah",
+    "questions": [
+      "Kenapa hitungan reset padahal angkanya benar?",
+      "Setelah muncul Hitungan Kembali ke 0 harus mulai dari angka berapa?"
+    ],
+    "answer": "Counting menerima angka berikutnya dari anggota yang berbeda dengan penghitung terakhir. Angka yang salah atau dua kiriman sah berturut-turut dari orang yang sama membuat hitungan kembali ke 0, tetapi rekor server tetap tersimpan. Jika hitungan sudah 0, bot bisa hanya memberi ❌ tanpa kartu penjelasan. Periksa angka berikutnya di `/sosial` → Counting, atau mulai lagi dari 1. Bila kartu reset menawarkan **Pulihkan dengan Vote**, ikuti alur tombol sebelum hitungan baru melewati batas pemulihan.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/sosial-hub.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/social/counting/handler.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/social/hub/views.js"
+    ]
+  },
+  {
+    "id": "social-counting-deletion",
+    "title": "Angka Dihapus dan edit pesan Counting",
+    "questions": [
+      "Kenapa bot bilang Angka Dihapus saat pesan dihapus?",
+      "Kalau angka counting salah, apakah bisa diedit supaya diterima?"
+    ],
+    "answer": "Jika pesan angka sah terakhir dihapus, bot bisa memberi peringatan **Angka Dihapus** dan menunjukkan angka berikutnya. Ikuti angka pada kartu atau status `/sosial` → Counting. Mengedit pesan bukan cara untuk mengubah hitungan yang sudah diproses. Bila hitungan sudah reset, ikuti aturan putaran baru atau gunakan **Pulihkan dengan Vote** bila ditawarkan.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/sosial-hub.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/social/index.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/social/counting/handler.js"
+    ]
+  },
+  {
+    "id": "social-counting-after-restart",
+    "title": "Counting setelah bot kembali online atau pindah channel",
+    "questions": [
+      "Kenapa bot mengirim Bot Kembali Online dan angka berikutnya berubah?",
+      "Saya memindahkan channel Counting, apakah pesan lama di channel baru dipakai?"
+    ],
+    "answer": "Saat bot siap lagi, Counting mencoba memproses pesan terlewat secara berurutan. Pemulihan dibatasi hingga 300 pesan atau 20 detik per channel. Jika muncul **Bot Kembali Online**, gunakan angka berikutnya di kartu atau cek `/sosial` → Counting sebelum melanjutkan. Saat admin mengganti channel, bot memakai titik awal baru untuk pesan. Pesan lama di channel tujuan tidak diproses sebagai hitungan baru.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/sosial-hub.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/social/index.js"
+    ]
+  },
+  {
+    "id": "social-counting-recovery",
+    "title": "Memulihkan Counting dengan vote Top.gg",
+    "questions": [
+      "Bagaimana mengembalikan hitungan yang ke-reset di angka 50?",
+      "Kenapa tombol Pulihkan dengan Vote untuk Counting hilang atau gagal?"
+    ],
+    "answer": "Tekan **Pulihkan dengan Vote** di kartu reset jika tersedia. Satu vote Top.gg yang memenuhi syarat dari anggota mana pun di server bisa mengembalikan angka sebelum reset. Hitungan yang hilang minimal 20, reset paling lama 3 jam, dan hitungan baru belum melewati 5. Pemulihan dibatasi sekali per 24 jam per server. Vote harus lebih baru dari 12 jam dan belum dipakai untuk pemulihan. Jika tombol hilang, cek jendela waktu dan angka sekarang. Tim Vanillate juga dapat mematikan fitur secara global.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/sosial-hub.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/social/restore/rules.js"
+    ]
+  },
+  {
+    "id": "social-streak-start",
+    "title": "Mencatat Streak Harian sebelum tengah malam WIB",
+    "questions": [
+      "Minimal berapa kata untuk streak harian di Discord?",
+      "Saya sudah chat, bagaimana memastikan hari ini dihitung?"
+    ],
+    "answer": "Buka `/sosial` → **Streak Harian** lalu tulis kata-kata hari ini di channel yang ditunjukkan. Isi minimal lima kata berhuruf, dengan sedikitnya tiga kata berbeda, misalnya `Hari ini aku belajar menggambar bersama teman`. Hari berganti pukul 00.00 WIB. Penghitungan mengikuti waktu pembuatan pesan. Tunggu kartu **Streak Tercatat** atau cek status ✅ di `/sosial`. Satu hari hanya dicatat sekali, walau kamu mengirim beberapa pesan.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/sosial-hub.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/social/hub/views.js"
+    ]
+  },
+  {
+    "id": "social-streak-rejected",
+    "title": "Tulisan ditolak atau masih bertanda jam pasir",
+    "questions": [
+      "Kenapa streak belum tercatat padahal saya sudah menulis lima kata?",
+      "Bagaimana memperbaiki pesan Streak Belum Tercatat atau Kata-Kata Ditolak?"
+    ],
+    "answer": "⏳ berarti Streak Harian untuk hari ini belum tercatat. Gunakan minimal lima kata berhuruf, tanpa tautan atau undangan, spam pengulangan, dan kata kasar. Mention, URL, emoji kustom, dan timestamp tidak menambah jumlah kata. Ikuti alasan pada kartu bot, lalu edit pesan yang dibuat hari ini atau kirim tulisan baru sebelum 00.00 WIB. Edit pesan dari hari yang sudah lewat tidak dapat mencatat hari lama.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/sosial-hub.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/social/index.js"
+    ]
+  },
+  {
+    "id": "social-streak-timing",
+    "title": "Status terkini, rekor, dan tujuh hari terakhir Streak",
+    "questions": [
+      "Cara tahu berapa hari streak saya dan berapa pelindung yang tersisa?",
+      "Apa perbedaan Streak Harian sama Win Streak game?"
+    ],
+    "answer": "Buka `/sosial` → Streak Harian. Halaman pribadi menampilkan status hari ini, streak saat ini, rekor terbaik, total hari tercatat, tujuh hari terakhir, posisi, dan sisa pelindung. ✅ berarti sudah tercatat, ⏳ berarti belum tercatat hari ini, dan 💔 menandai streak putus. Streak Harian mengikuti kebiasaan menulis di channel. Win Streak Sambung Kata mengikuti kemenangan berturut-turut dan bisa dilihat pada statistik game.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/social/hub/views.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/sosial-hub.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/ai/answerKey.js"
+    ]
+  },
+  {
+    "id": "social-streak-shield",
+    "title": "Pelindung mingguan Streak Harian",
+    "questions": [
+      "Pelindung streak habis padahal hari Senin baru mulai, kenapa?",
+      "Apakah pelindung menambah jumlah hari streak dan bisa ditabung?"
+    ],
+    "answer": "Streak Harian memberi dua pelindung per pemain per minggu, Senin sampai Minggu WIB. Pelindung dipakai otomatis saat hari terlewat dan menjaga sambungan streak tanpa menambah jumlah hari. Jatah tidak menumpuk. Minggu yang terlewat baru diselesaikan Senin pukul 00.00 WIB sehingga menggunakan jatah minggu baru. Cek sisa dan waktu isi ulang dari `/sosial` → Streak Harian.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/sosial-hub.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/social/streak/progress.js"
+    ]
+  },
+  {
+    "id": "social-streak-purge",
+    "title": "Streak putus dan batas penyimpanan rekor",
+    "questions": [
+      "Kenapa rekor dan total streak saya hilang setelah putus?",
+      "Kalau streak putus, berapa lama sebelum data lama dibersihkan?"
+    ],
+    "answer": "Jika kamu melewatkan satu hari tanpa pelindung, Streak Harian putus dan keluar dari papan aktif. Data streak di server itu, termasuk rekor dan total hari, dijadwalkan dihapus tiga hari setelah putus bila kamu belum kembali menulis. Buka `/sosial` → Streak Harian untuk melihat status dan hitung mundurnya. Menulis lagi sebelum batas mempertahankan data lama dan dapat memulai streak baru, atau ikut alur pemulihan bila tombol vote tersedia.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/sosial-hub.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/social/streak/progress.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/social/hub/views.js"
+    ]
+  },
+  {
+    "id": "social-streak-vote",
+    "title": "Tulisan Streak Harian tertahan untuk pemulihan vote",
+    "questions": [
+      "Kenapa tulisan streak saya ditahan menunggu vote?",
+      "Jika streak putus, tombol Sudah vote atau Mulai dari awal fungsinya apa?"
+    ],
+    "answer": "Saat pemulihan global aktif, streak yang putus hingga tiga hari dengan rangkaian sebelumnya minimal dua hari dapat memakai satu vote Top.gg milik pemain. Tulisan sah pertama bisa ditahan sampai 12 jam. Tekan **Vote di Top.gg** lalu **Sudah vote, cek lagi** bila diperlukan. Vote segar yang belum terpakai dapat meneruskan streak dan mencatat tulisan itu. Jika memilih **Mulai dari awal** atau waktu tunggu habis, tulisan yang ditahan dicatat sebagai awal streak baru. Tombol **Pulihkan dengan Vote** juga bisa tampil di menu Streak selama data lama masih ada.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/sosial-hub.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/social/restore/rules.js"
+    ]
+  },
+  {
+    "id": "social-streak-notification",
+    "title": "Mention pengingat dan Ajakan Harian",
+    "questions": [
+      "Kenapa bot tag saya jam 8 dan jam 11 malam?",
+      "Bisa berhenti di-mention pengingat streak tanpa mematikan fitur?"
+    ],
+    "answer": "Pengingat Streak Harian berada di channel streak sekitar 20.00 dan 23.00 WIB. Bot me-mention anggota yang streak-nya masih hidup tetapi belum menulis hari ini, maksimal dua kali sehari. Pengingat ini wajib selama fitur aktif dan tidak memiliki tombol opt-out per anggota. **Ajakan Harian** sekitar 07.00 WIB ditujukan untuk seluruh channel tanpa mention. Jika sudah menulis tetapi tetap ditandai, pastikan `/sosial` → Streak Harian sudah menampilkan status ✅.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/sosial-hub.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/social/hub/views.js"
+    ]
+  },
+  {
+    "id": "social-streak-fire",
+    "title": "Tingkat api Streak Harian dan ambang tiap tier",
+    "questions": [
+      "Kapan api streak saya berubah warna?",
+      "Berapa hari untuk mendapat Crimson, Emerald, Azure, Phantom atau Eternal?"
+    ],
+    "answer": "Tingkat api mengikuti panjang streak efektif. Amber untuk 1–6 hari, Crimson 7–29, Emerald 30–89, Azure 90–179, Phantom 180–364, dan Eternal mulai 365 hari. Lihat progres di `/sosial` → Streak Harian atau tekan **Info Streak dan Api** pada kartu publik Streak Tercatat. Setelah streak putus dan mulai lagi dari hari pertama, tier kembali ke Amber.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/sosial-hub.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/social/streak/tiers.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/social/hub/views.js"
+    ]
+  },
+  {
+    "id": "social-streak-exchange",
+    "title": "Tukar Kata-Kata dan kendali atas tulisan",
+    "questions": [
+      "Kenapa saya menerima kutipan orang lain di kartu streak?",
+      "Apakah tulisan streak bisa terkirim ke server lain dan bagaimana membatalkannya?"
+    ],
+    "answer": "Saat Tukar Kata-Kata aktif, kartu Streak Tercatat dapat menyertakan satu kutipan anonim dari member lain. Konfigurasi kode memprioritaskan kutipan dari server lain lalu mencari di server sendiri jika perlu. Antrean kosong berarti belum ada kutipan yang memenuhi syarat saat itu. Edit atau hapus pesan sebelum kutipan terkirim untuk memperbarui atau menariknya. Hari streak tetap tercatat. Pesan yang sudah terkirim dapat memiliki arsip Discord, jadi jangan masukkan data pribadi atau rahasia ke tulisan.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/sosial-hub.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/social/streak/tukarKata.js"
+    ]
+  },
+  {
+    "id": "social-confession-send",
+    "title": "Mengirim Anonymous Confession",
+    "questions": [
+      "Cara bikin confess anonim di server Discord Vanillate?",
+      "Harus mengetik slash command apa untuk confess?"
+    ],
+    "answer": "Buka `/sosial` → Anonymous Confession dan tekan tautan ke channel yang ditunjukkan. Tekan **Confess Now**, isi modal, lalu kirim. Bot menerbitkan kartu bernomor atas namanya sendiri tanpa nama atau foto profil pengirim. Jika channel belum aktif, tanyakan ke admin. Gunakan Vanillate Match di DM bila kamu ingin percakapan acak satu lawan satu.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/anonymous-confession.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/social/hub/views.js",
+      "https://github.com/Ndyspleasure/AnonymousBotDiscord/blob/7aca8a95f9771d3d0b96b21a9bc3e25b514b0c24/README.md"
+    ]
+  },
+  {
+    "id": "social-confession-privacy",
+    "title": "Privasi Anonymous Confession dan balasan",
+    "questions": [
+      "Seberapa anonim confession, apakah admin bisa melihat siapa pengirimnya?",
+      "Apakah Reply anonim menyimpan nama saya?"
+    ],
+    "answer": "Kartu confession dan balasan publik tampil atas nama bot, tanpa nama atau ID pengguna. Tim moderasi pusat Vanillate menerima catatan Discord berisi identitas pengirim, server, channel, waktu, dan isi kiriman untuk menangani pelanggaran. Menurut dokumentasi, isi confession dan balasan berada di Discord dan bukan di penyimpanan database fitur. Jangan memasukkan identitas orang lain atau rincian yang bisa mengungkap siapa kamu di isi pesan.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/anonymous-confession.md"
+    ]
+  },
+  {
+    "id": "social-confession-limits",
+    "title": "Batas panjang, format gambar, dan jeda Confession",
+    "questions": [
+      "Kenapa gambar confession saya ditolak?",
+      "Apa batas karakter dan jeda Anonymous Confession?"
+    ],
+    "answer": "Confession menerima isi hingga 1.500 karakter dan Reply hingga 1.000. Gambar opsional dapat berupa PNG, JPEG, GIF, atau WebP hingga 8 MB. Jeda bawaan 60 detik antar-confession dan 20 detik antar-reply. Maksimal enam kiriman gabungan dalam sepuluh menit per pengguna per server. Pendekkan teks atau pakai gambar valid yang lebih kecil, lalu tunggu bila terkena jeda.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/anonymous-confession.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/social/confession/rules.js"
+    ]
+  },
+  {
+    "id": "social-confession-panel",
+    "title": "Confess Now tidak muncul setelah konfigurasi",
+    "questions": [
+      "Admin sudah aktifkan Anonymous Confession tapi panel Confess Now tidak ada, kenapa?",
+      "Izin apa yang kurang saat publish panel confess gagal?"
+    ],
+    "answer": "Admin membuka `/pengaturan` → Vanillate Dashboard → Social Hub → Anonymous Confession, memilih channel teks dan mengaktifkannya. Cek izin bot per channel untuk View Channel, Send Messages, Read Message History, dan Embed Links. Jika Reply dan Thread menyala, bot juga perlu Create Public Threads dan Send Messages in Threads. Attach Files diperlukan saat mengirim gambar. Setelah membetulkan izin, simpan pengaturan dan cek status dashboard. Bila panel lama tidak ikut pembaruan gaya, dokumentasi menyebut menghapus panel lama dan menyimpan ulang untuk membuat panel baru.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/anonymous-confession.md"
+    ]
+  },
+  {
+    "id": "social-confession-reply",
+    "title": "Reply anonim hilang, gagal, atau thread terkunci",
+    "questions": [
+      "Kenapa saya tidak bisa membalas confession lewat tombol Reply?",
+      "Reply confession masuk thread atau channel mana?"
+    ],
+    "answer": "Gunakan tombol **Reply** pada kartu confession di channel yang aktif. Admin bisa mematikan Reply atau memilih balasan di thread maupun sebagai reply di channel. Bila thread dipakai, cek thread masih ada dan bot punya View Channel serta Send Messages in Threads. Thread arsip dapat dibuka kembali jika izin cukup. Thread terkunci dapat menonaktifkan tombol atau menghalangi bot. Admin sebaiknya mengatur izin mengetik anggota di thread tanpa mengunci thread jika balasan anonim masih akan digunakan.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/anonymous-confession.md"
+    ]
+  },
+  {
+    "id": "social-confession-publish-failed",
+    "title": "Confession gagal terbit meski formulir valid",
+    "questions": [
+      "Modal Confess Now terkirim tapi postingan tidak muncul, harus bagaimana?",
+      "Bot bilang confession tidak bisa diproses, padahal izin channel sudah benar."
+    ],
+    "answer": "Baca pesan pribadi dari bot setelah mengirim. Cek batas isi atau gambar dan apakah fitur serta channel masih aktif. Admin dapat meninjau izin publikasi di channel. Bot hanya menerbitkan confession dan reply setelah catatan moderasi pusat berhasil dibuat. Bila izin lokal benar dan galat tetap muncul, kirim waktu kejadian, nama fitur, dan tangkapan layar pesan galat ke Tim Support. Hindari menyertakan ulang materi sensitif pada laporan umum.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/anonymous-confession.md"
+    ]
+  },
+  {
+    "id": "social-share-overview",
+    "title": "Perbedaan Share Server dengan Showcase website",
+    "questions": [
+      "Share Server ada di /sosial atau dashboard?",
+      "Kalau server muncul di website, apakah iklan Share Server juga otomatis aktif?"
+    ],
+    "answer": "**Share Server** menayangkan iklan ke channel promosi antarkomunitas peserta. Admin mengaturnya di Vanillate Dashboard → Share Server, dan anggota menggunakan panel vote yang disematkan. **Showcase** menampilkan kartu server di website dan diatur lewat kartu **Tampil di website** pada bagian tersebut. Status Showcase independen dari sakelar siaran Share Server. Penggunaan Showcase saja tidak memasukkan server ke antrean iklan.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/share-server.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/showcase-server.md"
+    ]
+  },
+  {
+    "id": "social-share-enable",
+    "title": "Aktivasi Share Server dan Pesan Uji",
+    "questions": [
+      "Bagaimana cara mengaktifkan Share Server dan mendapatkan panel vote?",
+      "Kenapa channel promosi dianggap tidak memenuhi syarat atau Pesan Uji gagal?",
+      "Apa syarat Share Server dan kenapa tombol Aktifkan gagal?",
+      "Cara setup panel vote, undangan, penerima, dan Pesan Uji Share Server"
+    ],
+    "answer": "Buka Vanillate Dashboard → Share Server. Pilih channel publik untuk panel vote dan penerimaan iklan, isi kategori dan deskripsi promosi 10–200 karakter tanpa tautan atau mention, lalu siapkan link undangan yang valid. Channel panel perlu izin bot untuk melihat, mengirim, Embed Links, Read Message History, dan menyematkan pesan. Channel penerima perlu izin melihat, mengirim, Embed Links, serta Read Message History. Aktivasi juga perlu Manage Channels untuk channel alert. Biarkan **Pesan Uji** bertahan 60 detik. Jika gagal, cek filter anti-link, AutoMod, izin, dan apakah Share Server tersedia secara global.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/share-server.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/social/share/rules.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/social/share/checks.js",
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/docs/DASHBOARD-SERVER.md"
+    ]
+  },
+  {
+    "id": "social-share-vote",
+    "title": "Member vote untuk satu server lewat Top.gg",
+    "questions": [
+      "Cara vote server saya di Share Server supaya masuk hitungan?",
+      "Kalau vote langsung di Top.gg, server mana yang mendapat dukungan?",
+      "Saya sudah vote tapi angka promosi server tidak naik",
+      "Usia akun atau lama jadi member minimum untuk vote Share Server?"
+    ],
+    "answer": "Temukan panel vote yang disematkan, tekan **Vote untuk Server Ini**, lalu selesaikan vote di Top.gg melalui tautan dari bot. Tujuan vote berlaku 60 menit dan satu vote dikaitkan dengan satu server. Vote langsung di Top.gg mengikuti server terakhir yang pernah dipilih lewat tombol, jika ada. Aturan bawaan mensyaratkan umur akun Discord minimal 30 hari dan sudah menjadi anggota server minimal tiga hari. Penyesuaian aturan bisa dilakukan oleh tim Vanillate.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/share-server.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/social/share/rules.js"
+    ]
+  },
+  {
+    "id": "social-share-vote-missing",
+    "title": "Vote Share Server belum bertambah atau tidak dihitung",
+    "questions": [
+      "Saya sudah vote di Top.gg tapi angka Share Server tidak bertambah, kenapa?",
+      "Apakah vote Top.gg akhir pekan menambah dua vote di Share Server?"
+    ],
+    "answer": "Pastikan vote selesai di Top.gg dan sebelumnya memilih **Vote untuk Server Ini** dari server yang dimaksud. Tunggu sinkronisasi, lalu cek panel atau minta admin melihat alasan vote pada dashboard. Akun terlalu baru atau belum cukup lama di server bisa membuat vote gagal dihitung. Bobot ganda akhir pekan Top.gg tetap dihitung satu vote untuk Share Server. Jika Share Server dimatikan secara global, vote Share Server tidak diproses. Hindari mengirim token atau kredensial saat meminta bantuan.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/share-server.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/social/share/rules.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/social/share/votes.js"
+    ]
+  },
+  {
+    "id": "social-share-broadcast",
+    "title": "Iklan Share Server belum tayang meski vote tersedia",
+    "questions": [
+      "Kapan iklan server saya tampil setelah orang vote?",
+      "Share Server antre tapi tidak tayang, apa yang harus dicek?",
+      "Kapan iklan komunitas Discord saya muncul di Share Server?",
+      "Apa pengaruh vote, cooldown, aging dan masa hangus?"
+    ],
+    "answer": "Secara bawaan ada satu slot global per jam dan server harus memenuhi masa tunggu serta syarat kelayakan. Prioritas dipengaruhi jumlah vote dan lama menunggu. Dashboard perlu menunjukkan promosi aktif, link dapat dipakai, dan channel siap menerima iklan. Harus ada sedikitnya satu server peserta lain sebagai penerima. Saat maintenance, siaran dijeda dan slot terlewat tidak dikirim sekaligus. Vote belum terpakai kedaluwarsa setelah tujuh hari menurut aturan bawaan. Bawaan jeda antarpenayangan server adalah 24 jam. Jeda berkurang 30 menit tiap 5 vote sampai batas minimum 12 jam.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/share-server.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/social/share/rules.js"
+    ]
+  },
+  {
+    "id": "social-share-slowdown",
+    "title": "Status Terhambat dan pemulihan Share Server",
+    "questions": [
+      "Apa arti Terhambat di dashboard Share Server?",
+      "Bagaimana mengaktifkan lagi promosi yang ditahan setelah iklan terhapus?",
+      "Kenapa server jadi Terhambat dan berhenti menerima iklan?",
+      "Bagaimana Pesan Uji memulihkan sanksi Share Server?"
+    ],
+    "answer": "Iklan penerima wajib bertahan selama 24 jam menurut aturan bawaan. Penghapusan terlalu cepat atau pemblokiran AutoMod dapat menjadi pelanggaran. Pelanggaran keenam dalam satu minggu membuat server **Terhambat**, sehingga server berhenti menerima iklan dan promosinya tertahan. Periksa siapa atau filter apa yang menghapus pesan, perbaiki channel penerima, lalu jalankan **Pesan Uji** di dashboard. Batas bawaan tiga uji per minggu. Jika tombol tidak tersedia atau uji tetap gagal, hubungi Tim Support.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/share-server.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/social/share/rules.js",
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/docs/DASHBOARD-SERVER.md"
+    ]
+  },
+  {
+    "id": "social-share-alert",
+    "title": "Channel privat Share Server Alerts",
+    "questions": [
+      "Kenapa bot membuat #share-server-alerts sendiri?",
+      "Kenapa owner di-tag dan promosi akhirnya nonaktif?"
+    ],
+    "answer": "Share Server membuat channel alert privat untuk bot, owner, dan peran admin. Baca kartu di `#share-server-alerts` untuk melihat masalah seperti link rusak atau status pengiriman. Tindak lanjuti melalui dashboard. Untuk insiden tanpa respons, dokumentasi mencatat eskalasi ke owner dan peran admin pada jam ke-24, hari ke-3, dan hari ke-6. Pada hari ke-7, Share Server bisa dinonaktifkan otomatis dan channel alert dihapus. Profil promosi tetap tersimpan.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/share-server.md"
+    ]
+  },
+  {
+    "id": "social-share-ad-report",
+    "title": "Melaporkan iklan Share Server",
+    "questions": [
+      "Bagaimana melaporkan iklan Discord yang melanggar aturan di Share Server?",
+      "Bolehkah admin langsung menghapus iklan bermasalah?"
+    ],
+    "answer": "Jika kartu iklan menyediakan tombol 🚩, gunakan tombol itu untuk mengirim laporan ke tim Vanillate. Simpan tautan pesan bila perlu meneruskan kasus ke support. Tim dapat mengabaikan laporan atau menahan promosi server asal. Dalam pengoperasian rutin, penghapusan iklan sebelum masa jaga bisa mencatat pelanggaran. Untuk ancaman atau pelanggaran berat, ikuti prosedur moderasi server dan gunakan mekanisme laporan Discord juga.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/share-server.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/social/share/embeds.js"
+    ]
+  },
+  {
+    "id": "social-showcase-listing",
+    "title": "Mengatur kemunculan server di website",
+    "questions": [
+      "Kenapa server Discord saya muncul di website Vanillate?",
+      "Bagaimana menghapus server dari daftar publik Showcase?",
+      "Kenapa server saya tampil di vanillate.id dan bagaimana mematikannya?",
+      "Showcase Server tidak tampil padahal bot terpasang"
+    ],
+    "answer": "Website dapat menampilkan server yang memakai Vanillate.ID sebagai kartu berisi nama, ikon, jumlah anggota yang dibulatkan, dan tombol Gabung jika undangan tersedia. Dokumentasi menyebut status bawaan tampil. Owner atau admin dapat mematikan **Tampil di website** di Dashboard → Share Server. Server dengan label eksplisit atau age-restricted dari Discord dikecualikan, dan hasil di situs mengikuti penerbitan snapshot serta build website. Bila dashboard menampilkan **tinjauan tim Vanillate**, hubungi Tim Support.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/showcase-server.md",
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/docs/SHOWCASE-SERVER.md",
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/docs/DASHBOARD-SERVER.md"
+    ]
+  },
+  {
+    "id": "social-showcase-invite",
+    "title": "Tombol Gabung Showcase hilang atau undangan rusak",
+    "questions": [
+      "Server tampil di website tapi tidak ada tombol Gabung, bagaimana memperbaikinya?",
+      "Jika hapus undangan Showcase, apakah bot selalu membuat yang baru?",
+      "Kenapa kartu server publik punya nama tetapi tidak ada tombol Gabung?",
+      "Bagaimana menghapus atau membuat undangan Showcase?"
+    ],
+    "answer": "Lihat status undangan pada kartu **Tampil di website**. Pasang undangan yang valid atau minta pembuatan otomatis dari dashboard. Untuk pembuatan otomatis, bot perlu izin Create Invite di channel yang dipilih. Tombol Gabung dapat hilang jika undangan dijeda, link gagal diverifikasi, atau admin menghapus link untuk memilih tanpa tombol Gabung. Link admin yang valid tidak diganti. Vanity publik dan server Discovery tertentu bisa mendapat tautan otomatis jika memenuhi syarat dan belum opt-out.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/showcase-server.md",
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/docs/SHOWCASE-SERVER.md"
+    ]
+  },
+  {
+    "id": "social-match-install",
+    "title": "Memasang Vanillate Match dan memulai chat acak",
+    "questions": [
+      "Bagaimana cara anonymous chat satu lawan satu dari menu /sosial?",
+      "Vanillate Match sudah diinstal tapi tidak ada pesan sambutan."
+    ],
+    "answer": "Di `/sosial`, cari **Anonymous Chat** dan tekan **Instal** untuk memasang Vanillate Match ke akun Discord. Buka DM dengan bot **Vanillate Match**, lalu gunakan `/start`. Instalasi akun tidak memicu pesan sambutan otomatis. Saat pertama membuka dari DM, baca panduan lalu tekan **Mengerti, mulai cari lawan** untuk masuk antrean. Vanillate.ID utama menyediakan tautan. Percakapan dan perintah Match dijalankan oleh bot Vanillate Match.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/social/hub/views.js",
+      "https://github.com/Ndyspleasure/AnonymousBotDiscord/blob/7aca8a95f9771d3d0b96b21a9bc3e25b514b0c24/README.md"
+    ]
+  },
+  {
+    "id": "social-match-queue",
+    "title": "Lama mencari lawan atau obrolan Match terputus",
+    "questions": [
+      "Kenapa Vanillate Match terus mencari lawan?",
+      "Setelah restart, kenapa chat anonim saya berhenti?"
+    ],
+    "answer": "Antrean Match menunggu pasangan yang tersedia. Dalam konfigurasi bawaan tidak ada batas waktu mencari. Gunakan `/stop` untuk keluar, atau `/next` saat ingin mengakhiri chat dan mencari pasangan baru. Chat tanpa aktivitas selama satu hari berakhir otomatis menurut dokumentasi. Pemulihan setelah restart bergantung pada penyimpanan yang dipakai bot. Jika Match memberi tahu tidak ada chat aktif, jalankan `/start` lagi dari DM. Pesan yang dikirim ketika bot offline tidak diputar ulang oleh Discord.",
+    "sources": [
+      "https://github.com/Ndyspleasure/AnonymousBotDiscord/blob/7aca8a95f9771d3d0b96b21a9bc3e25b514b0c24/README.md"
+    ]
+  },
+  {
+    "id": "social-match-attachments",
+    "title": "Media atau pesan Match tidak diteruskan",
+    "questions": [
+      "Kenapa foto, video, voice note, atau link saya ditolak di Vanillate Match?",
+      "File apa saja yang bisa dikirim lewat chat anonim Match?"
+    ],
+    "answer": "Menurut panduan Match, DM dapat meneruskan teks hingga 1.000 karakter, emoji standar, stiker PNG/APNG/GIF, GIF, foto, dan video, hingga empat berkas dengan batas ukuran 8 MB. Pesan suara, stiker animasi Lottie, emoji kustom atau eksternal, undangan server, dan tautan selain GIF atau media Discord ditolak. Jika terkena pembatasan laju, tunggu. Batas bawaan delapan pesan per sepuluh detik. Buka `/help` di DM Match untuk panduan.",
+    "sources": [
+      "https://github.com/Ndyspleasure/AnonymousBotDiscord/blob/7aca8a95f9771d3d0b96b21a9bc3e25b514b0c24/README.md"
+    ]
+  },
+  {
+    "id": "social-match-report",
+    "title": "Mengakhiri dan melaporkan chat anonim Match",
+    "questions": [
+      "Bagaimana melaporkan orang yang melecehkan saya di Match?",
+      "Apakah chat Vanillate Match benar-benar rahasia dari moderator?"
+    ],
+    "answer": "Dari DM Vanillate Match, tekan **Report** pada kartu atau jalankan `/report`. Gunakan **Laporkan pesan ini** pada kartu media jika tersedia karena pesan tersebut ditandai dalam laporan. Tombol laporan berlaku saat chat masih aktif, dan laporan mengakhiri chat. `/stop` mengakhiri chat tanpa membuat laporan. Panduan Match menyebut transkrip akhir chat dikirim ke log moderasi dan dapat memuat ID akun serta tautan media sementara. Gunakan `/rules` atau `/terms` di DM untuk melihat aturannya.",
+    "sources": [
+      "https://github.com/Ndyspleasure/AnonymousBotDiscord/blob/7aca8a95f9771d3d0b96b21a9bc3e25b514b0c24/README.md"
+    ]
+  },
+  {
+    "id": "social-vani-availability",
+    "title": "Vani tidak muncul atau tidak menjawab di channel",
+    "questions": [
+      "Kenapa Vani Chat AI tidak ada di /sosial?",
+      "Vani sudah ada tapi bot diam ketika saya mention, apa langkah ceknya?"
+    ],
+    "answer": "Vani tampil di `/sosial` saat tim Vanillate membuka fitur secara global. Per server, admin perlu memilih satu channel Vani dan bot harus bisa memasang serta menyematkan pemberitahuan. Jika aktif, tulis teks biasa di channel itu tanpa mention atau slash command. DM, pesan webhook, pesan sistem, dan pesan berawalan perintah bot lain tidak dijawab. Bila tetap diam, cek pemberitahuan tersemat, status fitur, dan jatah pengguna di halaman Vani.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/social-ai.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/social/hub/views.js"
+    ]
+  },
+  {
+    "id": "social-vani-quota",
+    "title": "Jatah balasan dan sesi obrolan Vani",
+    "questions": [
+      "Berapa jatah Vani dan kenapa tiap pesan tidak dibalas satu per satu?",
+      "Kenapa Vani lupa obrolan saya setelah pindah channel atau beberapa waktu?"
+    ],
+    "answer": "Halaman `/sosial` → Vani menampilkan jatah yang berlaku. Kode bawaan menetapkan 20 balasan per anggota per server per hari, dengan tambahan 20 selama jendela 12 jam setelah vote Top.gg. Pesan cepat beruntun dari satu anggota bisa digabung dalam satu jawaban. Sesi dipisah menurut server, channel, dan pengirim. Riwayat hanya ada di RAM dan secara bawaan hilang sekitar 30 menit setelah aktivitas terakhir atau saat bot restart. Membalas pesan Vani untuk orang lain tetap memakai sesi pengirim sendiri.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/social-ai.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/social/aichat/config.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/social/hub/views.js"
+    ]
+  },
+  {
+    "id": "social-vani-privacy",
+    "title": "Memilih Vani atau Tanya Asisten dan menjaga privasi",
+    "questions": [
+      "Apa bedanya Vani Chat AI dengan Tanya Asisten di Pusat Bantuan?",
+      "Boleh menulis token atau data pribadi di channel Vani?"
+    ],
+    "answer": "**Vani** dipakai untuk obrolan santai di channel server yang ditentukan admin. Baca pemberitahuan tersemat tentang pemrosesan oleh layanan AI dan hindari memasukkan data pribadi, token, atau rahasia. **Tanya Asisten** dibuka dari `/help` → Pusat Bantuan jika tersedia, berjalan di DM dan menjawab mulai dari bahan FAQ serta panduan Vanillate. Untuk pemeriksaan akun, transaksi, atau bug tertentu, pilih **Hubungi Tim Support** di jalur bantuan.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/social-ai.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/support-ai.md"
+    ]
+  }
+]

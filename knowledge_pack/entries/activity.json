@@ -1,0 +1,532 @@
+[
+  {
+    "id": "activity-launch",
+    "title": "Membuka Vanillate Activity dari Discord",
+    "questions": [
+      "Gimana cara buka Vanillate Activity di Discord?",
+      "Kenapa link activity.vanillate.id di Chrome menyuruh buka dari Discord?",
+      "Tombol roket buat main Vanillate ada di mana?"
+    ],
+    "answer": "Vanillate Activity berjalan di dalam Discord. Masuk ke voice channel, buka App Launcher (ikon roket), lalu pilih Vanillate Activity jika tersedia. Alternatifnya, ketik /game dan pilih “Main di Vanillate Activity” bila tombol itu muncul. Jika peluncuran dari channel teks gagal, coba dari voice channel. Halaman game yang dibuka langsung di browser biasa akan meminta peluncuran dari Discord.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/activity/launch.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/activity/client/src/main.ts#L943"
+    ]
+  },
+  {
+    "id": "activity-missing-launch-button",
+    "title": "Tombol Main di Vanillate Activity tidak terlihat",
+    "questions": [
+      "Di /game kok tombol Main di Vanillate Activity hilang?",
+      "Teman saya punya tombol Activity, saya enggak. Apa yang dicek?",
+      "Activity sudah diaktifkan tapi tombol Game Hub kosong."
+    ],
+    "answer": "Tombol di Game Hub tampil bila sakelar Activity dan sakelar tombol Game Hub sama-sama aktif. Coba cari Activity melalui App Launcher di voice channel. Jika Activity juga tidak muncul di launcher, tanyakan ke pengelola apakah distribusi Discord sudah dibuka untuk akunmu. Peluncuran aplikasi dan izin memainkan game tertentu di lobi mengikuti pengaturan masing-masing.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/activity/launch.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/discord-activity-rollout.md"
+    ]
+  },
+  {
+    "id": "activity-rollout",
+    "title": "Kartu Activity muncul tetapi mode belum tersedia",
+    "questions": [
+      "Kenapa kartu game ada tapi muncul Mode ini belum dibuka untuk lobi ini?",
+      "UNO bisa dimainkan di server uji tapi enggak di DM, kenapa?",
+      "Cara cek game Activity publik atau khusus tester?"
+    ],
+    "answer": "Katalog dapat menampilkan kartu game sebelum modenya bisa dimainkan. Activity punya gerbang per game: Mati, Uji server, atau Publik. Lobi dari server yang terdaftar sebagai server uji bisa memainkan game yang diaktifkan untuk uji. DM dan server lain membutuhkan game yang ditandai Publik. Pengelola juga perlu memastikan distribusi aplikasi di Discord mengizinkan akun tersebut. Sebutkan mode yang dipilih dan lokasi asal lobi saat melapor.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/activity/client/src/main.ts#L369",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/discord-activity-rollout.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/activity/gateway/switch.js"
+    ]
+  },
+  {
+    "id": "activity-game-switch",
+    "title": "Game atau mode Activity dinonaktifkan di Game Hub",
+    "questions": [
+      "Muncul Game ini sedang dinonaktifkan di Game Hub, solusinya?",
+      "Kenapa Battle Skill Activity mati padahal Activity bisa dibuka?",
+      "Kenapa mode tertentu berhenti setelah sedang dimainkan?"
+    ],
+    "answer": "Activity mengikuti setelan game, submode, dan mode Sambung Kata di Game Hub. Jika muncul pesan game atau mode dinonaktifkan, coba game lain atau tunggu pengelola mengaktifkan kembali fitur yang bersangkutan. Mematikan game atau mode di Game Hub juga dapat mengakhiri sesi yang sedang berjalan. Admin yang menangani laporan perlu memeriksa setelan Game Hub beserta akses Activity untuk mode itu.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/activity/hubGate.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/activity/gateway/switch.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/activity/client/src/main.ts#L689"
+    ]
+  },
+  {
+    "id": "activity-maintenance",
+    "title": "Activity menolak memulai game saat bot maintenance",
+    "questions": [
+      "Kenapa UNO bisa tapi Dungeon Activity tidak bisa pas maintenance?",
+      "Tahu Bulat menolak mulai karena maintenance, apakah progres saya hilang?",
+      "Apakah semua Activity berhenti saat bot dalam pemeliharaan?"
+    ],
+    "answer": "Saat maintenance, Activity menahan permulaan game yang menyimpan progres, seperti Sambung Kata, Story, Tahu Bulat, dan Vanillate Dungeon. Game tanpa progres seperti UNO dapat tetap tersedia jika setelan lain mengizinkan. Aturan maintenance ini membiarkan sesi yang sudah berjalan berlanjut. Coba mulai game progres setelah maintenance berakhir.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/activity/hubGate.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/activity/games.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/activity/client/src/main.ts#L689"
+    ]
+  },
+  {
+    "id": "activity-authorize",
+    "title": "Login Activity dibatalkan atau izin Discord ditolak",
+    "questions": [
+      "Kenapa Activity menampilkan Login dibatalkan?",
+      "Saya tidak sengaja pencet Batal, bagaimana masuk lobi?",
+      "Vanillate Activity minta izin akun Discord apa?"
+    ],
+    "answer": "Tekan “Izinkan login” untuk mengulang layar otorisasi di Discord. Activity meminta izin `identify` untuk mengenali identitas Discord, termasuk nama yang dipakai di lobi. Pastikan akun yang sedang digunakan memang akun yang ingin dipakai. Bila layar kembali gagal setelah diizinkan, buka ulang dari launcher Discord dan catat teks galat yang muncul.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/activity/client/src/main.ts#L920",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/activity/client/index.html"
+    ]
+  },
+  {
+    "id": "activity-lobby-code",
+    "title": "Membuat dan bergabung ke lobi Activity",
+    "questions": [
+      "Cara bikin lobby dan mabar Vanillate Activity?",
+      "Kode lobby tidak ditemukan padahal teman baru kirim kodenya.",
+      "Nama lobby dan kode join harus isi apa?"
+    ],
+    "answer": "Di halaman Activity, masukkan nama lobi berisi 1–40 karakter lalu tekan “Buat Lobby”. Bagikan kode enam karakter melalui tombol “Salin”, atau pakai “Undang teman”. Teman membuka Activity, memasukkan kode, lalu mengetuk “Gabung”. Jika kode tidak ditemukan, cek apakah lobi masih terbuka, kodenya masih yang terbaru, dan kedua pemain membuka Activity dalam kelompok akses yang sama. Lobi akses uji dan lobi akses publik dipisahkan, sehingga kode uji bisa ditolak saat dibuka dari DM atau server umum.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/activity/client/index.html#L49",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/activity/gateway/ws.js#L254",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/activity/gateway/rooms.js"
+    ]
+  },
+  {
+    "id": "activity-lobby-host",
+    "title": "Tombol mulai hanya dapat digunakan host",
+    "questions": [
+      "Kenapa tombol Mulai Activity enggak bisa saya pencet?",
+      "Host Activity keluar, siapa yang bisa mulai game berikutnya?",
+      "Lobby sudah penuh padahal kartu game dan jumlah player beda."
+    ],
+    "answer": "Host memilih game dan mode lalu memulai permainan. Jika host tidak tersambung, lobi memilih pemain online yang paling awal bergabung sebagai host. Lobi dapat menampung hingga 25 pemain, tetapi tiap game dan opsi mode memiliki batas sendiri. Periksa angka pada kartu mode dan pastikan jumlah pemain tersambung memenuhi syarat. Untuk mode solo, buka lobi dengan satu pemain.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/activity/gateway/rooms.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/activity/client/src/main.ts#L369",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/activity/games.js"
+    ]
+  },
+  {
+    "id": "activity-reconnect",
+    "title": "Activity terputus atau terbuka di dua perangkat",
+    "questions": [
+      "Activity muter di Menyambung ulang, gimana?",
+      "Kenapa muncul Activity ini dibuka di perangkat atau jendela lain?",
+      "Saya pindah dari HP ke laptop dan layar lama terputus."
+    ],
+    "answer": "Saat koneksi putus, Activity mencoba menyambung lagi otomatis. Kembali ke jendela Activity dan gunakan “Coba sambungkan ulang” bila tampil. Jika muncul pesan bahwa Activity dibuka di jendela atau perangkat lain, lanjutkan di jendela terbaru. Untuk kembali ke perangkat lama, tutup jendela yang tidak dipakai lalu buka Activity lagi di perangkat pilihan. Bila lobi sudah ditutup, minta host membuat atau mengirim kode lobi yang aktif.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/activity/client/src/main.ts#L701",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/activity/client/index.html#L12",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/activity/gateway/ws.js"
+    ]
+  },
+  {
+    "id": "activity-voice-mic",
+    "title": "Mikrofon voice lobi Activity diblokir",
+    "questions": [
+      "Tidak bisa Gabung voice di Activity, akses mikrofon diblokir.",
+      "Kenapa teman tidak dengar mic saya di lobby Vanillate?",
+      "Cara masuk voice lobi kalau Discord tidak minta izin mic?"
+    ],
+    "answer": "Tekan “Gabung voice” dan izinkan mikrofon. Jika akses diblokir, periksa izin mikrofon untuk Discord atau browser di perangkat, pastikan perangkat input tersedia, dan pastikan tombol di lobi menunjukkan mikrofon aktif. Voice lobi menampilkan jumlah pemain yang sudah terhubung, jadi teman juga perlu bergabung. Jika tersedia tombol “Voice di browser”, pemain dapat membukanya dari dalam lobi dan memberi izin mikrofon di browser.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/activity/client/src/utils/lobbyVoice.ts",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/activity/client/index.html#L77",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/activity/client/src/main.ts#L769"
+    ]
+  },
+  {
+    "id": "activity-audio-settings",
+    "title": "Mengatur volume musik dan efek suara di Activity",
+    "questions": [
+      "Musik Activity terlalu keras, di mana mengecilkannya?",
+      "Di Vanillate Activity kenapa tombol mute musik hilang?",
+      "Tebak Lagu tidak terdengar, volume mana yang harus dinaikkan?"
+    ],
+    "answer": "Buka panel “Suara” untuk mengatur slider Musik dan Efek suara secara terpisah. Antarmuka saat ini memberi pilihan 10–100% untuk masing-masing slider. Jika audio belum berbunyi, ketuk area Activity untuk mengaktifkan audio dan cek volume Discord serta perangkat. Dalam Tebak Lagu, musik latar dijeda dan cuplikan memakai pengaturan volume musik. Ketuk tombol untuk mendengar jika ditampilkan.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/activity/client/index.html#L35",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/activity/client/src/utils/sfx.ts",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/activity/client/src/utils/music.ts",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/activity/client/src/games/tebaklagu.ts"
+    ]
+  },
+  {
+    "id": "activity-lagu-clip",
+    "title": "Tebak Lagu Activity tidak memutar cuplikan",
+    "questions": [
+      "Tebak Lagu di Activity hening, kenapa?",
+      "Ada pesan cuplikan gagal dimuat berulang kali. Apa yang perlu dicek?",
+      "Kenapa saya baru dengar lagu setelah ketuk di iPhone?"
+    ],
+    "answer": "Jika cuplikan hening hanya di satu perangkat, tekan “Ketuk untuk mendengar” bila muncul, naikkan volume Musik di Activity, dan cek output suara perangkat. Jika seluruh lobi melihat “cuplikan lagu gagal dimuat berulang kali”, host bisa mencoba lagi atau kategori lain. Catat waktu, kategori, dan pesan yang muncul bila gagal lagi. Activity menyiapkan cuplikan di gateway sebelum ronde mulai, sehingga kegagalan memuat sumber bisa memengaruhi semua pemain.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/activity/client/src/games/tebaklagu.ts",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/activity/gateway/games/tebaklagu.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/discord-activity.md#21-game-keenam-tebak-lagu"
+    ]
+  },
+  {
+    "id": "activity-quiz-answer",
+    "title": "Jawaban kuis Activity ditolak atau soal belum siap",
+    "questions": [
+      "Tebak Gambar atau Tebak Kata Activity kenapa jawaban saya enggak masuk?",
+      "Kenapa tidak bisa mulai karena soal game ini belum siap?",
+      "Tebak Gambar dan Tebak Kata Activity caranya sama?"
+    ],
+    "answer": "Tebak Gambar meminta nama objek yang tampak pada gambar buram. Tebak Kata meminta kata atau frasa dari petunjuk gambar. Kirim jawaban lewat kolom game saat ronde masih aktif. Untuk Tebak Gambar, batas jawaban 100 karakter. Jika pesan yang muncul adalah “soal belum siap”, “soal belum tersedia”, atau “soal game ini sedang bermasalah”, coba lagi nanti atau pilih mode lain. Jika berulang, sebutkan nama kuis, waktu, dan teks pesan ke Tim Support.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/activity/client/src/catalog.ts",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/activity/client/src/games/quiz.ts",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/ACTIVITY_FEATURE_PARITY.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/activity/client/src/main.ts#L673"
+    ]
+  },
+  {
+    "id": "activity-progress-and-wallet",
+    "title": "Progres Activity dan hadiah VP Wallet",
+    "questions": [
+      "Saya main Activity, apakah EXP, quest dan VP masuk semua?",
+      "Kenapa quest Sambung Kata selesai tapi VP Wallet tidak bertambah di Activity?",
+      "Progress Tahu Bulat, Story, dan Dungeon tersimpan di akun yang mana?"
+    ],
+    "answer": "Game Activity yang menyimpan progres memakai layanan game milik bot Discord. Sambung Kata Activity dapat mencatat hasil, quest, dan streak sesuai mode. Tahu Bulat, Story, dan Vanillate Dungeon memakai progres pemain pada akun Discord yang sama. Aktivitas game di Activity tidak memicu VP Wallet. Bila hadiah game yang seharusnya tercatat belum ada, cek akun yang digunakan dan ringkasan hasil setelah sesi selesai, lalu sertakan mode, waktu, dan ID game bila melapor.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/discord-activity.md#26-mode-tambahan-di-katalog-11-game",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/ACTIVITY_FEATURE_PARITY.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/ACTIVITY_BUG_REGISTER.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/activity/vdungeon.js"
+    ]
+  },
+  {
+    "id": "activity-global-matchmaking",
+    "title": "Syarat matchmaking Sambung Kata Global di Activity",
+    "questions": [
+      "Kenapa Global di Activity minta server Discord atau syarat matchmaking?",
+      "Player vs Server Activity lama menunggu, apa yang harus dicek?",
+      "Bisa antre Sambung Kata Global dari DM?"
+    ],
+    "answer": "Buka Activity dari server Discord dan pilih Sambung Kata › Player vs Server. Pastikan mode tersedia untuk lobi, peserta menyetujui syarat matchmaking, dan semua pemain yang ingin ikut sudah tersambung. Pencocokan membutuhkan lawan yang memenuhi syarat. Pesan “Buka Activity dari server Discord untuk memakai matchmaking” meminta kamu memindahkan peluncuran dari DM ke server.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/discord-activity.md#26-mode-tambahan-di-katalog-11-game",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/activity/client/src/main.ts#L693",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/activity/games.js"
+    ]
+  },
+  {
+    "id": "activity-uno-start",
+    "title": "Memulai UNO Activity dengan teman atau bot pengisi",
+    "questions": [
+      "Bisa UNO Activity sendirian lawan bot?",
+      "Main UNO Activity minimal berapa orang?",
+      "Kenapa opsi +5 Bot tidak bisa dipilih saat lobi ramai?"
+    ],
+    "answer": "Host membuka UNO lalu memilih “Main” untuk bermain dengan minimal dua orang, atau “+1 Bot”, “+3 Bot”, atau “+5 Bot” untuk mengisi kursi, termasuk bermain sendirian. Total pemain dan bot maksimal 25. Karena itu jumlah manusia maksimal 24, 22, atau 20 ketika memilih tambahan 1, 3, atau 5 bot. Setiap pemain mulai dengan tujuh kartu.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/activity/games.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/activity/gateway/games/uno.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/uno/UnoRoom.js"
+    ]
+  },
+  {
+    "id": "activity-uno-play",
+    "title": "Kartu UNO tidak bisa dimainkan atau Wild minta warna",
+    "questions": [
+      "Kenapa kartu UNO tidak bisa saya buang di Activity?",
+      "Kartu Wild di Activity kok belum jalan setelah disentuh?",
+      "Cara buang kartu UNO di HP gimana?"
+    ],
+    "answer": "Tunggu label “Giliranmu”, lalu ketuk kartu yang menyala hijau atau seret ke tumpukan. Kartu berwarna harus cocok dengan warna aktif atau angka/simbol kartu teratas. Wild dan Wild +4 boleh dimainkan menurut aturan bot, lalu pilih warna pada pemilih agar aksi selesai. Jika kamu bergabung setelah permainan dimulai, kamu menonton dan bisa ikut permainan berikutnya.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/uno/engine.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/activity/client/src/games/uno.ts",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/activity/client/index.html#L185",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/activity/gateway/games/uno.js"
+    ]
+  },
+  {
+    "id": "activity-uno-draw",
+    "title": "Ambil kartu dan Lewati di UNO Activity",
+    "questions": [
+      "Kenapa setelah ambil kartu UNO giliran langsung pindah?",
+      "Bisa ambil dua kali atau memainkan kartu lama setelah draw?",
+      "Kapan tombol Lewati di UNO Activity bisa dipakai?"
+    ],
+    "answer": "Ketuk Deck untuk mengambil satu kartu. Bila kartu yang diambil tidak bisa dimainkan, giliran diteruskan otomatis. Bila bisa, kamu mendapat tenggat baru dan bisa memainkan kartu yang cocok dari tangan atau menekan “Lewati”. Pengambilan dilakukan sekali per giliran. Bila deck dan buangan untuk daur ulang sama-sama habis, aturan meja juga dapat mengizinkan Lewati.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/uno/UnoRoom.js#L338",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/activity/gateway/games/uno.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/activity/client/src/games/uno.ts"
+    ]
+  },
+  {
+    "id": "activity-uno-penalty",
+    "title": "Penalti lupa menekan UNO dan batas waktu giliran",
+    "questions": [
+      "Kapan tombol UNO! harus ditekan?",
+      "Saya kena tambah dua kartu padahal tidak ada +2, kenapa?",
+      "Giliran UNO terlewat saat saya reconnect, penyebabnya apa?"
+    ],
+    "answer": "Tekan “UNO!” segera setelah tersisa satu kartu. Jika kamu kembali beraksi saat giliranmu dan belum menekannya sementara tangan masih satu kartu, ada penalti dua kartu. Giliran pemain online biasanya 45 detik. Activity memberi hingga sekitar delapan detik untuk giliran pemain offline. Saat tenggat habis meja otomatis mengambil satu kartu dan melewatkan giliran, lalu menutup pertandingan jika delapan giliran berturut-turut habis waktu.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/uno/UnoRoom.js#L505",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/uno/constants.js#L160",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/activity/gateway/games/uno.js"
+    ]
+  },
+  {
+    "id": "activity-uno-stop",
+    "title": "Voting berhenti, putus koneksi, dan keluar dari UNO Activity",
+    "questions": [
+      "Gimana mengakhiri UNO Activity sebelum ada pemenang?",
+      "Apakah keluar lobi UNO sama dengan koneksi putus?",
+      "Kenapa kartuku kembali ke deck waktu saya klik Keluar Lobby?"
+    ],
+    "answer": "Pemain manusia bisa mengajukan voting berhenti. Giliran dijeda selama voting dan diperlukan mayoritas dari seluruh pemain manusia untuk menghentikan meja. Host juga memiliki kontrol berhenti sesi Activity. Jika memilih “Keluar Lobby” saat match, kursimu dilepas dan kartu kembali ke deck. Jika tinggal satu pemain, ia dapat menang. Jika hanya koneksi yang putus, coba sambung kembali ke lobi yang aktif.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/activity/gateway/games/uno.js#L225",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/uno/UnoRoom.js#L422",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/activity/client/src/games/uno.ts"
+    ]
+  },
+  {
+    "id": "activity-uno-blank",
+    "title": "Meja UNO Activity kosong saat main dengan bot",
+    "questions": [
+      "UNO Activity dengan bot hanya layar kosong di HP.",
+      "Tangan, deck, dan tumpukan kartu UNO tidak kelihatan saat +1 Bot.",
+      "Apakah bug layar UNO kosong sudah diperbaiki?"
+    ],
+    "answer": "Repositori mencatat bug AB-25 yang membuat tangan, tumpukan, dan deck gagal dirender saat lawan bot, serta perbaikannya pada versi sumber v3.83.1. Tutup Activity dan buka lagi di Discord. Jika berulang, laporkan platform, versi Discord, waktu, serta apakah masalahnya hanya terjadi dengan bot pengisi atau juga ketika bermain sesama manusia. Tim Support dapat mencocokkan gejala dengan versi yang sedang dipasang.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/ACTIVITY_BUG_REGISTER.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/activity/client/src/main.ts#L83"
+    ]
+  },
+  {
+    "id": "activity-dungeon-which",
+    "title": "Membedakan Vanillate Dungeon dan Dungeon Guardian Sambung Kata",
+    "questions": [
+      "Vanillate Dungeon sama dengan Dungeon Sambung Kata?",
+      "Yang butuh Golden Key itu dungeon yang mana?",
+      "Saya mau dungeon pakai serangan dan kelas, pilih yang mana?"
+    ],
+    "answer": "Pilih “Vanillate Dungeon” untuk RPG dengan kelas, perlengkapan, eksplorasi, dan pertarungan bergiliran. Dungeon Guardian berada di kelompok Sambung Kata Solo dan menguji sambung kata melawan Guardian. Guardian memakai satu Golden Key setelah konfirmasi. Nama mode yang tepat membantu memilih panduan progres, hadiah, dan cara pemulihannya.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/vanillate-dungeon.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/discord-activity.md#23-sambung-kata-solo-dungeon-guardian",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/activity/games.js"
+    ]
+  },
+  {
+    "id": "activity-dungeon-training",
+    "title": "Memulai latihan Gerbang Katakombe",
+    "questions": [
+      "Saya baru main Vanillate Dungeon, kok hanya bisa latihan?",
+      "Kenapa Mulai Latihan belum muncul?",
+      "The Forgotten Catacombs masih terkunci, buka dari mana?"
+    ],
+    "answer": "Buka Vanillate Dungeon dari Game Hub atau mode Solo di Activity bila tersedia. Pemain baru memilih kelas dahulu, lalu memulai Gerbang Katakombe. Dungeon latihan berjalan satu lantai tanpa bos dan cukup dituntaskan sekali untuk membuka dungeon sungguhan pada menu solo. Jika latihan belum tamat, kembali ke pilihan Dungeon dan lanjutkan latihan. The Forgotten Catacombs memiliki empat lantai dengan level rekomendasi 5. Persyaratan buka menu solo adalah menyelesaikan latihan, sedangkan level 5 adalah rekomendasi kesulitan.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/vanillate-dungeon-ui.md#3a-pengenalan-pemain-baru-tiga-tahap",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/activity/vdungeon.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/vdungeon/content/dungeons.json"
+    ]
+  },
+  {
+    "id": "activity-dungeon-cooldown",
+    "title": "Jeda masuk ulang setelah Vanillate Dungeon",
+    "questions": [
+      "Kenapa saya harus tunggu sebelum masuk Dungeon lagi?",
+      "Cooldown dungeon berapa menit?",
+      "Gagal latihan, apakah harus tunggu lima menit juga?"
+    ],
+    "answer": "Run dungeon sungguhan biasanya memiliki jeda masuk ulang lima menit. Lihat hitung mundur atau waktu siap pada tab Dungeon, lalu coba lagi setelah lewat. Latihan Gerbang Katakombe tidak memakai jeda masuk ulang itu, dan latihan yang sudah berhasil diselesaikan sekali tidak ditawarkan lagi. Jika hitung mundur sudah lewat tetapi masih terkunci, buka ulang layar dan catat pesan yang muncul.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/vdungeon/content/balancing.json",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/vdungeon/service.js#L233",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/activity/client/src/games/vdungeon.ts#L52",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/vanillate-dungeon-ui.md"
+    ]
+  },
+  {
+    "id": "activity-dungeon-recover",
+    "title": "Melanjutkan Vanillate Dungeon Solo setelah Activity ditutup",
+    "questions": [
+      "Kalau tutup Activity di tengah Dungeon Solo, apakah run hilang?",
+      "Cara lanjut run Dungeon dari Discord setelah pindah perangkat?",
+      "Progres ronde hilang setelah bot restart. Kenapa?"
+    ],
+    "answer": "Untuk melanjutkan, buka mode Solo lagi di Activity atau Vanillate Dungeon dari /game menggunakan akun Discord yang sama. Keduanya memakai run Solo dan checkpoint yang sama. Menutup Activity dapat meninggalkan run terbuka. Menekan tombol “Keluar dari dungeon” dan mengonfirmasi akan mengakhiri run. Setelah restart, progres dipulihkan dari checkpoint terakhir, sehingga aksi di dalam ruangan yang belum selesai bisa perlu diulang. Run solo yang idle sekitar 30 menit dapat berakhir saat dibuka kembali.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/discord-activity.md#25-vanillate-dungeon-solo",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/vanillate-dungeon-ui.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/vdungeon/content/balancing.json",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/vdungeon/service.js"
+    ]
+  },
+  {
+    "id": "activity-dungeon-loot",
+    "title": "Loot, Gold, dan EXP setelah kalah atau keluar dari dungeon",
+    "questions": [
+      "Kalah Vanillate Dungeon, apakah item dan gold hilang?",
+      "Bisa keluar dungeon dan tetap simpan loot yang sudah didapat?",
+      "Kenapa loot yang kelihatan sebelum restart belum ada di inventori?"
+    ],
+    "answer": "Gold, EXP, dan loot yang sudah diamankan melalui checkpoint ruangan tetap tersimpan setelah kalah atau keluar. Aksi di ruangan yang belum selesai bisa belum tercatat. Jika ingin keluar secara sukarela, kembali ke keadaan yang memperbolehkan keluar dan konfirmasikan tombolnya. Setelah keluar atau gugur, masuk lagi membuat run baru. Cek ringkasan dan tab Tas untuk melihat hadiah yang tercatat.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/vanillate-dungeon-ui.md#3-alur-run",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/vdungeon/engine/run.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/vdungeon/service.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/vanillate-dungeon-engine.md"
+    ]
+  },
+  {
+    "id": "activity-dungeon-class",
+    "title": "Mengganti kelas dan membuka skill Vanillate Dungeon",
+    "questions": [
+      "Kenapa Ganti Kelas hilang saat combat Vanillate Dungeon?",
+      "Bisa ganti class di tengah run solo atau party?",
+      "Level kelas lama tidak ikut saat saya ganti kelas, normal?"
+    ],
+    "answer": "Ubah kelas di World Hub. Pada run Solo, ganti kelas juga tersedia di persimpangan dan Tempat Istirahat. Kelas terkunci saat pertarungan dan sepanjang run Party. Saat bertukar kelas di dalam Solo, game memakai level, perlengkapan, dan talenta kelas tujuan, serta mempertahankan persentase HP. Pilihan di tengah run tidak mengubah kelas aktif di World Hub. Periksa “Info Skill” untuk detail kemampuan kelas yang dipakai.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/vanillate-dungeon-ui.md#L70",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/vdungeon/engine/run.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/activity/vdungeon.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/vanillate-dungeon.md"
+    ]
+  },
+  {
+    "id": "activity-dungeon-bag",
+    "title": "Perlengkapan tidak bisa dipakai atau tas Dungeon penuh",
+    "questions": [
+      "Loot Vanillate Dungeon dijual sendiri, kenapa?",
+      "Kenapa item tidak untuk kelas saya atau tidak bisa dijual?",
+      "Cara tambah slot Tas Vanillate Dungeon dan biayanya?"
+    ],
+    "answer": "Di World Hub buka Tas. Equipment dapat dibatasi untuk kelas tertentu. Untuk menjual salinan terakhir item yang sedang dipakai, lepas equipment itu dahulu. Tas berawal dari 60 slot equipment. Perluasan menambah 10 slot dengan 500 Gold sampai 100 slot tambahan, atau total 160 slot. Jika tas penuh saat loot equipment baru diterima, game dapat menjual item itu otomatis dengan separuh harga dan menampilkannya pada ringkasan.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/vdungeon/content/balancing.json",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/vanillate-dungeon-ui.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/activity/client/src/games/vdungeon.ts#L87",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/vdungeon/service.js"
+    ]
+  },
+  {
+    "id": "activity-dungeon-combat",
+    "title": "Skill Vanillate Dungeon tidak muncul atau aksi kedaluwarsa",
+    "questions": [
+      "Skill saya hilang setelah dipakai di Dungeon Activity.",
+      "Kenapa tombol Dungeon bilang sudah kedaluwarsa?",
+      "Cara memilih lawan dan melihat serangan besar di Vanillate Dungeon?"
+    ],
+    "answer": "Saat bertarung di Activity, pilih target dari daftar musuh, lalu pilih aksi yang tersedia seperti serangan, bertahan, skill, atau ramuan. Skill yang masih cooldown ditampilkan dengan jumlah ronde sebelum siap. Pilih “Info Skill” untuk melihat target dan efek saat opsi itu tersedia. Jika tombol sudah kedaluwarsa, gunakan kartu atau panel paling baru karena game menolak aksi yang berasal dari langkah lama.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/activity/client/src/games/vdungeon.ts",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/activity/vdungeon.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/events/vdungeonHandler.js"
+    ]
+  },
+  {
+    "id": "activity-dungeon-party-start",
+    "title": "Memulai Vanillate Dungeon Party dan mengatasi anggota terkunci",
+    "questions": [
+      "Cara bikin party Vanillate Dungeon di Game Hub atau Activity?",
+      "Kenapa tombol Main Bersama tidak ada saat latihan?",
+      "Dungeon Party gagal mulai karena ada anggota sedang run lain."
+    ],
+    "answer": "Party berisi 2–4 pemain dan memilih dungeon sungguhan. Di Game Hub Discord, pilih Vanillate Dungeon › Dungeon › “Main Bersama” bila tersedia. Di Activity, host pilih mode Party dari kartu Vanillate Dungeon. Selesaikan atau akhiri run lama, dan tunggu jeda masuk ulang anggota yang belum siap sebelum memulai. Dalam Discord, jika kartu awal gagal muncul di thread, admin perlu memeriksa izin bot untuk mengirim pesan dalam thread.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/vanillate-dungeon-party.md#22-lobby",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/activity/games.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/activity/vdungeonParty.js"
+    ]
+  },
+  {
+    "id": "activity-dungeon-party-round",
+    "title": "Ronde 60 detik dan pemain AFK di Vanillate Dungeon Party",
+    "questions": [
+      "Kenapa party masih menunggu setelah saya pilih skill?",
+      "Di Dungeon Party kalau AFK apa yang terjadi?",
+      "Kenapa anggota tidak dapat loot pertarungan meski ikut party?"
+    ],
+    "answer": "Setiap anggota aktif memilih aksi dalam ronde hingga 60 detik. Pemain yang belum memilih saat waktu habis otomatis bertahan. Tiga ronde AFK beruntun membuat pemain keluar otomatis. Loot bersifat personal, dan untuk hadiah pertarungan engine memeriksa partisipasi dalam aksi. Lihat status siapa yang belum memilih pada panel ronde, dan gunakan aksi yang tersedia untuk karaktermu.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/vanillate-dungeon-party.md#24-ronde-dan-timer-satu-satunya-timer-di-game-ini",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/vdungeon/content/balancing.json",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/vdungeon/engine/run.js#L278",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/activity/client/src/games/vdungeon.ts"
+    ]
+  },
+  {
+    "id": "activity-dungeon-party-resume",
+    "title": "Melanjutkan Dungeon Party dan mengatasi `in_run`",
+    "questions": [
+      "Activity Dungeon Party saya bilang sedang dalam run walau lobi lama sudah hilang.",
+      "Bisakah resume Dungeon Party kalau bikin lobi baru?",
+      "Run Party dari Discord bisa dibuka dari menu Solo?"
+    ],
+    "answer": "Untuk run Party yang dimulai di Activity, kumpulkan susunan akun yang sama, buat atau buka lobi, lalu pilih Dungeon Party sebelum run kedaluwarsa. Run Activity dapat berpindah ke lobi Activity baru bila susunan anggota sama. Jika susunan berbeda atau salah satu anggota masih punya run lain, game dapat menolak dengan `in_run`. Party yang dimulai lewat Game Hub Discord dilanjutkan lewat thread party; menu Solo hanya menunjukkan penunjuknya. Setelah restart, run dipulihkan dari checkpoint terakhir.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/activity/vdungeonParty.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/ACTIVITY_FEATURE_PARITY.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/vanillate-dungeon-party.md#28-restart-dan-pemulihan"
+    ]
+  },
+  {
+    "id": "activity-solo-busy",
+    "title": "Lobi Activity masih sibuk setelah pemain Solo terputus",
+    "questions": [
+      "Muncul Masih ada game yang berjalan setelah teman Keluar Activity.",
+      "Tidak bisa mulai game lain karena start_busy.",
+      "Siapa bisa stop sesi Solo di Vanillate Activity?"
+    ],
+    "answer": "Jika masih ada sesi aktif, selesaikan dulu atau tutup dari kontrol sesi yang sesuai. Dalam game Solo hanya pemilik sesi yang dapat menghentikannya. Memilih Keluar Lobby menutup sesi Solo pada saat itu, sedangkan koneksi putus memberi waktu hingga sekitar dua menit untuk menyambung. Jika lobi terus terkunci setelah itu, buka lobi baru dan catat mode sebelumnya untuk dilaporkan.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/activity/gateway/ws.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/ACTIVITY_FEATURE_PARITY.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/ACTIVITY_BUG_REGISTER.md"
+    ]
+  },
+  {
+    "id": "activity-progress-bridge",
+    "title": "Activity gagal memuat progres sementara game lain jalan",
+    "questions": [
+      "Muncul Jalur penyimpanan progres belum disiapkan di Activity.",
+      "Aktivitas bisa dibuka tapi Vanillate Dungeon bilang bot terputus.",
+      "Kenapa Story dan Tahu Bulat gagal memuat progres sempat-sempat?"
+    ],
+    "answer": "Game berprogres perlu terhubung ke layanan bot. Jika UNO atau kuis berjalan tetapi Story, Tahu Bulat, atau Dungeon gagal memuat, catat pesan dan waktu. Buka ulang halaman progres setelah koneksi stabil untuk melihat keadaan terakhir. Jika pesan menyebut jalur penyimpanan belum disiapkan atau bot terputus berulang, sampaikan ke pengelola melalui Tim Support dengan mode dan Game ID jika ada. Pesan ini saja belum menunjukkan apakah aksi terakhir sempat tersimpan.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/activity/client/src/main.ts#L673",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/discord-activity.md#22-pilot-tahu-bulat-solo",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/ACTIVITY_BUG_REGISTER.md"
+    ]
+  },
+  {
+    "id": "activity-results-card",
+    "title": "Kartu hasil Activity tidak muncul di channel Discord",
+    "questions": [
+      "Saya melihat hasil di Activity tapi bot tidak kirim rangkuman ke channel.",
+      "Kartu hasil Vanillate Activity dikirim ke channel yang mana?",
+      "Kenapa game sudah ditutup tapi tak ada kartu hasil?"
+    ],
+    "answer": "Activity menampilkan hasil dalam sesi, dan dapat mengirim kartu hasil ke channel Discord tempat sesi dibuka sesuai aturan game. Pengiriman bergantung pada lokasi sesi dan izin bot mengirim pesan ke channel itu. Game yang belum benar-benar dimainkan bisa tidak menghasilkan kartu. Jika hasil layar ada tetapi kartu Discord hilang, cek channel tempat host memulai, lalu minta admin memeriksa izin kirim pesan. Sertakan Game ID dan waktu jika perlu laporan.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/discord-activity.md#8-integrasi-dengan-sistem-yang-ada",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/activity/gateway/results.js"
+    ]
+  }
+]

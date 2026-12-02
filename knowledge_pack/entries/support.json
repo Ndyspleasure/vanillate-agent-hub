@@ -1,0 +1,657 @@
+[
+  {
+    "id": "support-start",
+    "title": "Memulai Vanillate.ID sebagai pemain",
+    "questions": [
+      "Saya baru pertama pakai Vanillate ID, mulai dari mana?",
+      "Gimana mulai main bot dari nol?"
+    ],
+    "answer": "Di channel teks utama server yang memasang Vanillate.ID, ketik `/tutorial`. Buka thread yang ditautkan bot, baca materi, lalu tekan **Saya Sudah Paham** pada kartu terbaru. Setelah selesai, gunakan `/game` untuk memilih permainan, `/sosial` untuk fitur komunitas, atau `/help` untuk panduan dan Pusat Bantuan. Bila `/tutorial` gagal membuka ruang, minta admin mengecek izin thread di channel itu.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/commands/tutorial.js#L63",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/tutorial-system.md#L42"
+    ]
+  },
+  {
+    "id": "support-tutorial-locked",
+    "title": "Perintah terkunci sebelum tutorial selesai",
+    "questions": [
+      "Kenapa /game disuruh tutorial dulu?",
+      "Kenapa /help, /rank, dan /sosial terkunci padahal bot online?"
+    ],
+    "answer": "Buka `/tutorial` di channel teks utama, lalu selesaikan semua materi atau pilih **Lewati Tutorial**, baca ringkasannya, dan konfirmasikan dengan **Saya Sudah Paham**. Selama onboarding, `/tutorial` dan `/pengaturan` (untuk admin) tetap tersedia. Tombol Pusat Bantuan dan Tim Support yang sudah diberikan bot masih dapat dipakai, termasuk **FAQ & Bantuan** di DM sambutan.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/tutorial/gate.js#L29",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/tutorial-system.md#L153",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/services/welcomeService.js#L35"
+    ]
+  },
+  {
+    "id": "support-tutorial-room",
+    "title": "Ruang tutorial gagal dibuat",
+    "questions": [
+      "Tutorial tidak punya izin bikin thread, bagaimana?",
+      "/tutorial disuruh pindah channel apa?"
+    ],
+    "answer": "Jalankan `/tutorial` dari channel teks utama, di luar thread. Bila bot menampilkan daftar izin yang kurang, minta admin memeriksa izin efektif bot di channel tersebut, termasuk **Create Public Threads**, **Send Messages in Threads**, dan **Embed Links**. Bot juga perlu bisa melihat channel dan mengirim pesan penunjuk di sana. Ulangi perintah di channel teks lain yang mengizinkan bot bila perlu.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/commands/tutorial.js#L68",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/commands/tutorial.js#L108",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/utils/gameThread.js#L16"
+    ]
+  },
+  {
+    "id": "support-tutorial-button",
+    "title": "Tombol Saya Sudah Paham masih abu-abu",
+    "questions": [
+      "Kenapa tombol paham tidak bisa diklik di tutorial?",
+      "Tutorial tidak lanjut setelah baca materi, harus ketik apa?"
+    ],
+    "answer": "Buka kartu materi terbaru di bagian bawah thread. Tombol **Saya Sudah Paham** terbuka otomatis setelah waktu baca minimum, sekitar lima detik atau sesuai sisa waktu yang tampil. Papan lama dinonaktifkan saat materi baru muncul. Gunakan tombol pada kartu terbaru dan pastikan akun Discord yang menekannya adalah pemilik sesi tutorial.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/tutorial-system.md#L42",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/commands/tutorial.js#L55"
+    ]
+  },
+  {
+    "id": "support-tutorial-resume",
+    "title": "Melanjutkan tutorial yang kedaluwarsa",
+    "questions": [
+      "Thread tutorial saya hilang, apa ulang semuanya?",
+      "Tutorial timeout 10 menit, cara lanjut gimana?"
+    ],
+    "answer": "Ketik `/tutorial` lagi di channel utama untuk mendapatkan thread baru atau tautan sesi yang masih aktif. Setelah sekitar 10 menit tanpa aktivitas, bot mengarsipkan sesi. Materi yang sudah dikonfirmasi tersimpan, sehingga kamu melanjutkan dari materi berikutnya. Pesan dalam thread tutorial ikut memperbarui waktu aktivitas.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/tutorial-system.md#L177",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/commands/tutorial.js#L83",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/tutorial/gate.js#L120"
+    ]
+  },
+  {
+    "id": "support-tutorial-help",
+    "title": "Meminta penjelasan tambahan atau melewati tutorial",
+    "questions": [
+      "Cara skip tutorial Vanillate gimana?",
+      "Belum paham materinya, ada penjelasan tambahan?"
+    ],
+    "answer": "Tekan **Belum Paham** pada materi aktif, pilih kategori, lalu baca penjelasannya. Bila ingin jalur singkat, tekan **Lewati Tutorial**. Ringkasan perlu dibaca dan dikonfirmasi dengan **Saya Sudah Paham** sesudah tombolnya terbuka. Setelah konfirmasi itu, fitur yang terkunci oleh tutorial dapat dipakai.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/tutorial-system.md#L70",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/tutorial-system.md#L80"
+    ]
+  },
+  {
+    "id": "support-tutorial-lanjutan",
+    "title": "Tutorial muncul lagi setelah pernah lulus",
+    "questions": [
+      "Saya sudah lulus tapi disuruh tutorial ulang setelah update?",
+      "Apa itu Tutorial Lanjutan Vanillate?"
+    ],
+    "answer": "Jika kamu sudah lulus dan ada materi baru yang belum dikonfirmasi, bot dapat membuka **Tutorial Lanjutan**. Jalankan `/tutorial` di channel utama dan ikuti materi yang ditampilkan, atau baca dan konfirmasi ringkasan lewat **Lewati Tutorial**. Jika bot bilang seluruh materi sudah selesai, cek akun Discord yang dipakai dan simpan teks penolakan dari perintah yang masih terkunci untuk Tim Support.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/commands/tutorial.js#L87",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/tutorial-system.md#L188"
+    ]
+  },
+  {
+    "id": "support-help-menu",
+    "title": "Memakai /help dan Pusat Bantuan",
+    "questions": [
+      "Di mana panduan fitur Vanillate?",
+      "Ada daftar FAQ dan petunjuk main di bot?"
+    ],
+    "answer": "Jalankan `/help` di server. Pilih Game Hub, Sosial Hub, atau Server Hub untuk melihat panduan, atau tekan **Pusat Bantuan** untuk FAQ. Jika FAQ tersedia, pilih salah satu pertanyaan untuk membuka jawabannya dan pilihan bantuan lanjutan. Panel bantuan juga dapat muncul ketika kamu mengirim DM ke bot tanpa sesi aktif.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/commands/help.js#L196",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/events/supportHandler.js#L94",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/events/agentChatHandler.js#L301"
+    ]
+  },
+  {
+    "id": "support-commands-in-dm",
+    "title": "Slash command di DM bot",
+    "questions": [
+      "Boleh /game di DM Vanillate?",
+      "Kenapa saat pakai /help di chat pribadi malah muncul bantuan?"
+    ],
+    "answer": "Jalankan perintah pemain seperti `/game`, `/sosial`, `/tutorial`, dan `/help` di server tempat bot dipasang. DM dipakai untuk chat bantuan. Jika sudah memiliki tiket, cukup ketik pesan biasa di DM bot. Jika belum, gunakan kartu Pusat Bantuan atau tombol **Hubungi Tim Support** yang diberikan bot.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/events/interactionCreate.js#L119",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/services/welcomeService.js#L54"
+    ]
+  },
+  {
+    "id": "support-contact-agent",
+    "title": "Menghubungi Tim Support Vanillate.ID",
+    "questions": [
+      "Gimana chat admin manusia Vanillate?",
+      "Saya perlu bantuan akun langsung, tombol tiketnya di mana?"
+    ],
+    "answer": "Buka `/help` › **Pusat Bantuan**, pilih jawaban FAQ bila diminta, lalu tekan **Hubungi Tim Support**. Jika halaman menampilkan **Tanya Asisten**, tombol Tim Support juga tersedia di dalam DM asisten. Setelah bot mengonfirmasi sesi, ketik pesan di DM bot. Tiket cocok untuk masalah akun, reward, ban, atau kasus teknis yang perlu diperiksa. Kamu juga bisa membuka Pusat Bantuan lewat DM bot.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/supportFaq.js#L216",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/events/supportAiChatHandler.js#L54",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/events/agentChatHandler.js#L142"
+    ]
+  },
+  {
+    "id": "support-ticket-existing",
+    "title": "Tiket sudah aktif atau pesan belum dibaca",
+    "questions": [
+      "Kenapa dibilang sudah punya sesi aktif?",
+      "Centang hijau di pesan DM support artinya apa?"
+    ],
+    "answer": "Gunakan DM dengan bot Vanillate.ID yang sama dan tulis pesan biasa pada sesi yang sudah aktif. Bot berusaha memberi reaksi ✅ ketika pesan berhasil diteruskan ke channel tiket. Balasan staf akan masuk lewat DM tersebut. Bila bot mengatakan pesan gagal dikirim, ulangi pengiriman. Bila sesi sudah tidak aktif, buka sesi bantuan kembali lewat Pusat Bantuan.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/events/agentChatHandler.js#L62",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/events/agentChatHandler.js#L301"
+    ]
+  },
+  {
+    "id": "support-ticket-close",
+    "title": "Penutupan tiket Tim Support dan rating",
+    "questions": [
+      "Bagaimana menutup tiket chat Vanillate?",
+      "Bisa kasih bintang setelah staf menutup chat?"
+    ],
+    "answer": "Jika masalah selesai, beri tahu staf lewat DM agar **Tim Support** menutup tiket. Tombol penutupan tiket manusia dijalankan oleh staf yang berwenang. Bila bot mengirim formulir setelah tiket ditutup, pilih 1–5 bintang dan isi komentar jika mau. Rating tersimpan satu kali per sesi. Pada obrolan otomatis, pemain bisa menekan **Akhiri Obrolan** sendiri.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/events/agentChatHandler.js#L191",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/events/csatHandler.js#L14",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/events/supportAiChatHandler.js#L226"
+    ]
+  },
+  {
+    "id": "support-ticket-dm-blocked",
+    "title": "Bot gagal mengirim DM untuk tiket",
+    "questions": [
+      "Vanillate tidak bisa DM saya pas buka tiket",
+      "Tiket tidak masuk dan muncul pesan Allow direct messages"
+    ],
+    "answer": "Buka pengaturan privasi server yang sama dengan bot, aktifkan **Direct Messages** atau **Allow Direct Messages**, dan cek apakah akun bot terblokir. Nama menu bisa berbeda antara desktop dan ponsel. Tekan **Hubungi Tim Support** lagi sesudah mengubah pengaturan. Bila DM tetap gagal, gunakan tautan kanal resmi yang muncul pada kartu error atau buka server support resmi.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/faqDefaults.js#L274",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/events/agentChatHandler.js#L110",
+      "https://discord.gg/A7n88d6uRW"
+    ]
+  },
+  {
+    "id": "support-ticket-config",
+    "title": "Gagal membuat tiket atau server support tidak ditemukan",
+    "questions": [
+      "Chat agent belum dikonfigurasi, apa yang harus saya cek?",
+      "Kenapa tiket gagal dibuat walau DM sudah dibuka?"
+    ],
+    "answer": "Baca pesan kegagalan. **Chat agent belum dikonfigurasi**, **server support tidak ditemukan**, atau **konfigurasi kategori tiket tidak valid** perlu diperiksa oleh pengelola bot. **Gagal membuat tiket** juga bisa terkait izin **Manage Channels** pada kategori tiket. Pemain dapat memakai kanal support resmi dan menyertakan pesan lengkap, waktu, serta nama server. Untuk pesan **tidak dapat mengirim DM**, periksa pengaturan DM akunmu.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/events/agentChatHandler.js#L49",
+      "https://discord.gg/A7n88d6uRW"
+    ]
+  },
+  {
+    "id": "support-ticket-error-reference",
+    "title": "Menyertakan kode error untuk eskalasi",
+    "questions": [
+      "Ada kode ERR dari Vanillate, harus dikirim ke mana?",
+      "Tim Support butuh apa agar bisa cek error tombol?"
+    ],
+    "answer": "Tekan **Hubungi Tim Support** pada kartu error jika tersedia agar konteks dapat diteruskan otomatis. Di DM, sertakan kode error yang tampil, perintah atau tombol yang dipakai, waktu dengan zona waktu, nama server, dan hasil yang diharapkan. Gunakan Player ID untuk masalah akun atau Guild ID untuk masalah server. Lampirkan tangkapan layar yang sudah menyamarkan informasi pribadi.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/events/supportHandler.js#L146",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/events/supportHandler.js#L213",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/faqDefaults.js#L291"
+    ]
+  },
+  {
+    "id": "support-feedback",
+    "title": "Kirim laporan bug atau saran ke developer",
+    "questions": [
+      "Di mana melaporkan bug Vanillate ID?",
+      "Cara kasih usul fitur ke developer bot?"
+    ],
+    "answer": "Di server, jalankan `/help` › **Kirim Masukan**. Pilih **Bug**, **Saran**, **Pertanyaan**, atau **Lainnya**. Tulis langkah untuk mengulang bug, hasil yang muncul, hasil yang diharapkan, waktu, dan server. Simpan nomor Masukan yang diberikan. Untuk masalah akun atau transaksi yang harus diselidiki pada data pemain, gunakan **Hubungi Tim Support**.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/masukan.js#L241",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/masukan.js#L418",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/faqDefaults.js#L307"
+    ]
+  },
+  {
+    "id": "support-feedback-anonymous",
+    "title": "Arti anonim saat mengirim masukan",
+    "questions": [
+      "Kalau pilih anonim apakah nama Discord saya muncul?",
+      "Gimana developer bisa balas masukan anonim?"
+    ],
+    "answer": "Kartu masukan anonim menyembunyikan nama, ID pemain, dan avatar pengirim dari tampilan channel masukan. Bot menyimpan kaitan antara nomor masukan dan akun Discord untuk mengirim balasan ke DM. Isi formulir tetap diteruskan kepada developer, jadi hindari menuliskan identitas atau informasi sensitif di dalam isi masukan jika ingin menjaga anonimitas.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/masukan.js#L388",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/masukan.js#L418"
+    ]
+  },
+  {
+    "id": "support-feedback-reply",
+    "title": "Membalas jawaban developer atas masukan",
+    "questions": [
+      "Balasan developer datang lewat mana?",
+      "Tombol Balas Developer menyuruh tunggu berapa lama?"
+    ],
+    "answer": "Jawaban developer dikirim ke DM bot dan dapat memuat tombol **Balas Developer**. Tekan tombol itu dari akun yang membuat masukan. Tunggu sedikitnya satu menit antara balasan apabila bot menampilkan batas waktu. Jika DM gagal diterima, periksa DM server serta blokir bot dan simpan nomor Masukan untuk ditanyakan lewat kanal resmi.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/masukan.js#L205",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/masukan.js#L282",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/masukan.js#L439"
+    ]
+  },
+  {
+    "id": "support-assistant-start",
+    "title": "Tombol Tanya Asisten tidak muncul",
+    "questions": [
+      "Dimana chat AI bantuan bot?",
+      "Kenapa di Pusat Bantuan tidak ada Tanya Asisten?"
+    ],
+    "answer": "Buka `/help` › **Pusat Bantuan**, pilih satu pertanyaan FAQ, lalu cari **Tanya Asisten** di halaman jawabannya. Tombol bergantung pada penyalaan fitur oleh pengelola. Kalau tombol ada, tekan dan lanjutkan lewat DM bot. Kalau kamu sudah mempunyai tiket manusia, DM tetap diteruskan ke Tim Support dan bot menolak membuka sesi AI baru.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/events/supportHandler.js#L62",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/events/supportHandler.js#L116",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/events/supportAiChatHandler.js#L172"
+    ]
+  },
+  {
+    "id": "support-assistant-closed",
+    "title": "Tanya Asisten mengakhiri percakapan otomatis saat idle",
+    "questions": [
+      "Tanya Asisten tutup sendiri padahal saya mau lanjut",
+      "Berapa lama dan berapa pertanyaan batas sesi AI?"
+    ],
+    "answer": "Secara bawaan, sesi AI berakhir setelah sekitar 2 menit tanpa pesan (idle), 10 pertanyaan, atau 15 menit sejak mulai. Pemain punya kuota bawaan 30 pertanyaan per hari. Sesi ada di memori dan bisa hilang ketika bot restart. Gunakan tombol untuk mulai lagi jika tersedia, atau **Hubungi Tim Support**. Jadikan angka di kartu bot sebagai acuan bila setelan berbeda.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/ai/config.js#L43",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/events/supportAiChatHandler.js#L101",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/support-ai.md"
+    ]
+  },
+  {
+    "id": "support-assistant-slow",
+    "title": "Asisten AI sibuk atau tidak bisa membaca lampiran",
+    "questions": [
+      "Saya dapat reaksi jam pasir dari Tanya Asisten",
+      "Kok screenshot tidak dijawab asisten AI?"
+    ],
+    "answer": "Kirim satu pertanyaan teks dan tunggu sampai jawaban sebelumnya selesai. Pesan yang dikirim saat bot masih sibuk dapat diabaikan dan diberi reaksi ⏳. Jeda bawaan antarpertanyaan adalah 10 detik. Untuk gambar, stiker, atau file, jelaskan masalahnya lewat teks atau tekan **Hubungi Tim Support** untuk menyerahkan lampiran ke staf.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/events/supportAiChatHandler.js#L241",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/ai/config.js#L36"
+    ]
+  },
+  {
+    "id": "support-assistant-handover",
+    "title": "Beralih dari asisten ke Tim Support dan riwayat DM",
+    "questions": [
+      "Kalau pindah ke manusia percakapan AI ikut terkirim?",
+      "Apakah chat dengan Tanya Asisten ada transkripnya?"
+    ],
+    "answer": "Tekan **Hubungi Tim Support** dalam obrolan AI. Setelah tiket berhasil dibuat, bot menutup sesi AI dan mengirim riwayat yang berisi pesan pemain ke channel tiket. Kode juga mencoba mengirim transkrip obrolan berisi pesan pemain ke log support yang dikonfigurasi. Hindari mengirim kata sandi, token, PIN, atau OTP ke sesi bantuan.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/events/agentChatHandler.js#L121",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/events/supportAiChatHandler.js#L120",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/events/supportAiChatHandler.js#L286",
+      "https://vanillate.id/privacy/"
+    ]
+  },
+  {
+    "id": "support-assistant-account-data",
+    "title": "Asisten AI tidak bisa cek saldo atau akun",
+    "questions": [
+      "AI bisa cek Coin atau riwayat pertandingan saya?",
+      "Tanya Asisten menjawab kurang pasti soal hadiah, siapa yang bisa cek?"
+    ],
+    "answer": "Asisten menggunakan FAQ, kunci jawaban, dan panduan yang dipilih untuk pertanyaanmu. Asisten tidak memiliki akses untuk membaca saldo, mengubah akun, atau memeriksa riwayat pertandingan pribadi. Lihat Coin dan EXP Sambung Kata lewat `/game` › **Sambung Kata** › **Dashboard** › **Stats**, atau cek VP lewat `/dompet`. Hubungi Tim Support bila data pribadi perlu diperiksa.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/support-ai.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/ai/knowledge.js#L195",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/faqDefaults.js#L213",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/commands/dompet.js#L13"
+    ]
+  },
+  {
+    "id": "support-assistant-vs-vani",
+    "title": "Perbedaan Tanya Asisten dan Vani AI di server",
+    "questions": [
+      "Vani AI sama dengan asisten support di DM?",
+      "Apakah chat di channel Vani diproses AI lokal?"
+    ],
+    "answer": "**Tanya Asisten** adalah asisten bantuan di DM yang memakai konfigurasi Ollama. **Vani** adalah fitur chat AI di channel khusus yang dipilih admin server. Kebijakan privasi menjelaskan bahwa Vani mengirim teks dari channel tersebut beserta jendela pendek riwayat pengguna yang sama ke Cloudflare Workers AI untuk membuat jawaban. Periksa pemberitahuan yang disematkan di channel Vani sebelum mengirim pesan.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/support-ai.md",
+      "https://vanillate.id/privacy/"
+    ]
+  },
+  {
+    "id": "support-maintenance",
+    "title": "Perintah menampilkan kartu Maintenance",
+    "questions": [
+      "Vanillate bilang maintenance, apa masalah server saya?",
+      "Bagaimana minta support kalau bot sedang pemeliharaan?"
+    ],
+    "answer": "Kartu **Maintenance** muncul ketika mode pemeliharaan bot menahan interaksi biasa. Baca pesan di kartu dan cek pengumuman server support resmi. Tombol bantuan yang sudah ada, termasuk FAQ dan chat Tim Support, dikecualikan dari pembatasan maintenance. Untuk membuka bantuan ketika `/help` ikut tertahan, kirim DM ke bot atau gunakan kanal resmi. Jika bot sedang tidak tersambung, ketersediaan DM ikut terdampak.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/events/interactionCreate.js#L307",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/events/agentChatHandler.js#L301",
+      "https://discord.gg/A7n88d6uRW"
+    ]
+  },
+  {
+    "id": "support-outage-scope",
+    "title": "Membedakan gangguan bot, Discord, dan satu channel",
+    "questions": [
+      "Vanillate offline apa Discord lagi down?",
+      "Bot tidak jawab cuma di satu channel, kenapa?"
+    ],
+    "answer": "Coba perintah yang sama di channel teks lain yang memberi izin bot dan cek apakah pengguna lain mengalami gangguan serupa. Bila hanya satu channel, mulai dari izin **View Channel**, **Send Messages**, dan izin thread. Bila banyak aplikasi atau server Discord turut gagal, lihat Discord Status. Jika gangguan terlihat khusus Vanillate, cek pengumuman di server support resmi dan sertakan waktu serta pesan error ketika melaporkan.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/faqDefaults.js#L38",
+      "https://discordstatus.com/",
+      "https://discord.gg/A7n88d6uRW"
+    ]
+  },
+  {
+    "id": "support-progress-global",
+    "title": "Progres akun Sambung Kata saat pindah server",
+    "questions": [
+      "Kalau pindah server coin hilang?",
+      "Progres akun di-reset kalau bot dikick dan diundang ulang?"
+    ],
+    "answer": "Progres Sambung Kata, statistik, class, inventory, dan peringkat mengikuti akun Discord yang dipakai untuk bermain. Gunakan akun yang sama di server lain, lalu buka `/game` › **Sambung Kata** › **Dashboard** › **Stats** dan bandingkan Player ID. Mengundang ulang bot ke server tidak menghapus progres akun. Setelan server dan data fitur komunitas bisa mengikuti aturan masing-masing fitur.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/faqDefaults.js#L249",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/ai/answerKeyUmum.js#L105"
+    ]
+  },
+  {
+    "id": "support-progress-mismatch",
+    "title": "Progres, Player ID, atau saldo akun tidak sesuai",
+    "questions": [
+      "Coin saya nol setelah ganti akun Discord, bagaimana?",
+      "Stat saya berbeda dengan kemarin, ID pemain lihat di mana?"
+    ],
+    "answer": "Pastikan kamu masuk dengan akun Discord yang sama. Buka `/game` › **Sambung Kata** › **Dashboard** › **Stats** untuk melihat Player ID, Coin, dan EXP. Periksa juga apakah hadiah quest masih perlu diklaim. Jika tetap berbeda, hubungi Tim Support dengan Player ID, apa yang tampil, jumlah atau progres yang diharapkan, dan perkiraan waktu terakhir data terlihat benar.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/faqDefaults.js#L259",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/ai/answerKeyUmum.js#L105"
+    ]
+  },
+  {
+    "id": "support-missing-reward",
+    "title": "Coin, EXP, hadiah quest, atau boost belum masuk",
+    "questions": [
+      "Habis main kok koin tidak bertambah?",
+      "Klaim berhasil tapi hadiah tidak terlihat di inventory"
+    ],
+    "answer": "Pastikan pertandingan selesai, karena permainan yang bubar bisa tidak memberi reward penuh. Ambil hadiah quest di **Dashboard** › **Quest**. Cek boost di **Inventory**, dan Coin atau EXP di **Stats**. Game lain dapat memiliki mata uang sendiri, dan aktivitas game yang memenuhi syarat Wallet masuk sebagai VP di `/dompet`. Jika hadiah Sambung Kata tetap belum terlihat setelah sekitar 10 menit, hubungi Tim Support dengan Player ID, server, waktu, mode, dan hadiah yang diharapkan.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/faqDefaults.js#L213",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/wallet.md#L132"
+    ]
+  },
+  {
+    "id": "support-claim-rejected",
+    "title": "Claim Harian, Claim Server Support, atau Promo Code ditolak",
+    "questions": [
+      "Kenapa claim saya masih cooldown?",
+      "Kode redeem ditolak dan claim server support tidak jalan"
+    ],
+    "answer": "Buka `/game` › **Sambung Kata** › **Dashboard** › **Claim**. Claim Harian memakai jeda 24 jam sejak klaim terakhir. Claim Server Support memeriksa keanggotaan pada server support resmi dan memiliki jeda terpisah. Untuk Promo Code, salin kode dari pengumuman resmi dan periksa apakah sudah mulai, masih aktif, kuota tersisa, serta belum pernah dipakai akunmu. Laporkan penolakan yang meragukan dengan Player ID dan tangkapan layar pesan.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/faqDefaults.js#L229",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/database/promoManager.js#L7",
+      "https://discord.gg/A7n88d6uRW"
+    ]
+  },
+  {
+    "id": "support-ban-appeal",
+    "title": "Banding ban permainan bot",
+    "questions": [
+      "Saya diban dari Sambung Kata, gimana banding?",
+      "Apakah ban Vanillate berlaku di server lain?"
+    ],
+    "answer": "Jika pesan menyatakan akun tidak dapat bergabung karena di-ban oleh bot, baca alasan yang ditampilkan. Pembatasan permainan bot mengikuti akun Discord di semua server. Ajukan peninjauan lewat **Hubungi Tim Support** dengan Player ID, alasan pada kartu, waktu, dan penjelasan singkat. Jika yang terjadi adalah ban oleh moderator satu server Discord, gunakan jalur banding server tersebut.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/faqDefaults.js#L239",
+      "https://vanillate.id/terms/"
+    ]
+  },
+  {
+    "id": "support-privacy-player",
+    "title": "Data yang diproses Vanillate.ID",
+    "questions": [
+      "Data apa saja yang bot simpan dari akun saya?",
+      "Apakah progress dan setelan server termasuk data yang dicatat?"
+    ],
+    "answer": "Kebijakan privasi mencantumkan ID Discord, nama, data permainan seperti level, statistik, dan progres, serta data konfigurasi server dan riwayat perubahan. Percakapan support yang kamu mulai juga diproses untuk menangani permintaan. Fitur seperti Dashboard website, Vani, dan Wallet memiliki jenis pengolahan tambahan yang dijelaskan di kebijakan tersebut.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/faqDefaults.js#L320",
+      "https://vanillate.id/privacy/"
+    ]
+  },
+  {
+    "id": "support-privacy-messages",
+    "title": "Kapan bot memproses isi pesan Discord",
+    "questions": [
+      "Apakah Vanillate membaca semua chat server?",
+      "Apakah teks channel atau DM saya tersimpan?"
+    ],
+    "answer": "Isi pesan dapat diproses saat fitur membutuhkannya, misalnya jawaban Sambung Kata di ruang permainan atau pesan yang kamu kirim ke support. Leveling menggunakan teks pesan terakhir sementara untuk mendeteksi pengulangan. Vani memproses pesan dari channel AI khusus yang dipilih admin. Anonymous Confession punya log moderasi pusat. Detail penggunaan dan penyimpanan masing-masing fitur ada di kebijakan privasi.",
+    "sources": [
+      "https://vanillate.id/privacy/",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/ai/answerKeyUmum.js#L148"
+    ]
+  },
+  {
+    "id": "support-privacy-request",
+    "title": "Meminta akses, koreksi, atau penghapusan data",
+    "questions": [
+      "Bagaimana minta semua data saya dihapus?",
+      "Saya ingin cek atau koreksi data akun Vanillate, harus ke mana?"
+    ],
+    "answer": "Hubungi Tim Support lewat Pusat Bantuan atau server resmi. Jelaskan apakah kamu meminta akses, koreksi, atau penghapusan, dan sertakan Player ID serta akun Discord yang relevan agar kepemilikan dapat diperiksa. Penghapusan data permainan dapat menghilangkan progres dan inventory. Catatan tertentu, termasuk transaksi Wallet, dapat dipertahankan sesuai kebijakan privasi dan kewajiban hukum.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/faqDefaults.js#L336",
+      "https://vanillate.id/privacy/",
+      "https://discord.gg/A7n88d6uRW"
+    ]
+  },
+  {
+    "id": "support-report-abuse",
+    "title": "Melaporkan penyalahgunaan fitur atau konten berbahaya",
+    "questions": [
+      "Bagaimana melapor ancaman di Anonymous Confession?",
+      "Cara melaporkan scam atau pelecehan yang pakai bot?"
+    ],
+    "answer": "Gunakan **Hubungi Tim Support** atau **Kirim Masukan** dan sertakan server, waktu, tautan pesan yang bisa diakses, nomor Confession jika ada, atau bukti yang menyamarkan data sensitif. Laporkan juga kepada moderator server dan gunakan fitur **Report** Discord untuk pelanggaran aturan platform. Untuk ancaman keselamatan yang mendesak, hubungi pihak berwenang setempat.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/faqDefaults.js#L365",
+      "https://discord.com/safety",
+      "https://vanillate.id/terms/"
+    ]
+  },
+  {
+    "id": "support-dm-optout",
+    "title": "Mengatur DM pengingat dari Vanillate",
+    "questions": [
+      "Kenapa bot tiba-tiba mengirim DM pengingat?",
+      "Bagaimana berhenti mendapat DM vote atau pengingat bot?"
+    ],
+    "answer": "Gunakan tombol berhenti yang ada pada jenis DM tersebut. Pengingat kampanye pemain menyediakan tombol berhenti, dan pengingat vote Wallet memiliki setelan sendiri lewat tombol pengingat di DM vote. Pesan sambutan, balasan support, dan transaksi Wallet mengikuti alurnya masing-masing. Jika sedang menunggu bantuan atau OTP Wallet, pastikan DM dari bot bisa diterima.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/services/dmCampaignService.js#L57",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/wallet/voteReminder.js#L3",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/ai/answerKeyUmum.js#L157"
+    ]
+  },
+  {
+    "id": "support-wallet-intro",
+    "title": "Vani Poin, saldo dompet, dan Coin Sambung Kata",
+    "questions": [
+      "Apa beda VP sama Coin Vanillate?",
+      "Coin game bisa dicairkan jadi rupiah, dan di mana saldo VP?"
+    ],
+    "answer": "Buka `/dompet` untuk melihat Vani Poin (VP), termasuk saldo **Tersedia**, **Tertahan**, dan **Riwayat**. VP yang memenuhi syarat dapat dicairkan dengan tarif 1 VP = Rp1 saat penarikan tersedia. Coin Sambung Kata digunakan dalam ekonomi game dan tidak dapat ditukar atau dicairkan menjadi uang.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/commands/dompet.js#L13",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/wallet.md#L291",
+      "https://vanillate.id/terms/#wallet"
+    ]
+  },
+  {
+    "id": "support-wallet-locked",
+    "title": "/dompet belum dibuka atau meminta persetujuan",
+    "questions": [
+      "Kenapa Wallet dikunci padahal slash command ada?",
+      "Kenapa diminta setujui aturan lagi untuk lihat VP?"
+    ],
+    "answer": "Akses Wallet bergantung pada apakah fitur dibuka untuk publik atau akun termasuk peserta uji. Bila tersedia, `/dompet` meminta persetujuan aturan dan kebijakan privasi yang berlaku. Pembaruan syarat dapat meminta persetujuan kembali. Baca syarat di tombol resmi. Jika layar masih menampilkan **belum dibuka**, ikuti pengumuman resmi untuk info ketersediaan.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/wallet/access.js#L3",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/wallet/view.js#L15",
+      "https://vanillate.id/terms/#wallet"
+    ]
+  },
+  {
+    "id": "support-wallet-activity",
+    "title": "VP aktivitas harian dan hitungan Counting atau Vani",
+    "questions": [
+      "Sudah main, kenapa poin harian belum masuk?",
+      "Berapa chat Vani atau angka Counting untuk dapat VP?"
+    ],
+    "answer": "Cek `/dompet` › **Dapatkan VP**. Hadiah aktivitas diberikan sekali per hari WIB ketika satu aktivitas yang diaktifkan memenuhi syarat. Contohnya satu ronde game selesai, Streak Harian tercatat, 10 hitungan Counting yang benar, atau 5 pesan yang diterima Vani. Itu angka bawaan dan bisa berubah sesuai setelan. Latihan tutorial tidak dihitung. Cek riwayat bila pemberitahuan tidak muncul. Penghitung Counting dan Vani yang belum memenuhi syarat dapat mulai dari nol setelah restart bot.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/wallet.md#L132",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/wallet/config.js#L16",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/wallet/view.js#L25"
+    ]
+  },
+  {
+    "id": "support-wallet-vote",
+    "title": "Vote Top.gg sudah dilakukan tetapi VP belum masuk",
+    "questions": [
+      "Vote berhasil tapi Vani Poin belum bertambah",
+      "DM terima kasih tidak muncul, apakah reward Top.gg gagal?"
+    ],
+    "answer": "Pastikan vote dilakukan untuk **Vanillate.ID** dari akun Discord yang sama dengan Wallet dan kamu telah menyetujui aturan yang berlaku sebelum vote. Cek `/dompet` › **Riwayat** karena pesan DM bisa gagal walau VP sudah masuk. Reward bawaan adalah 50 VP per vote terverifikasi dan bisa dikonfigurasi. Vote yang sama tidak memberi VP dua kali. Bila tetap belum tercatat, hubungi Tim Support dengan akun, waktu vote, dan bukti konfirmasi yang relevan.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/wallet/sources/vote.js#L45",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/wallet/config.js#L16",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/wallet.md#L99"
+    ]
+  },
+  {
+    "id": "support-wallet-payout-account",
+    "title": "Mendaftarkan atau mengganti rekening pencairan",
+    "questions": [
+      "Cara tambah rekening bank atau nomor e-wallet di dompet?",
+      "Kenapa rekening tidak bisa diganti saat penarikan?"
+    ],
+    "answer": "Pakai `/dompet` › **Rekening** dan pilih salah satu metode yang tersedia di kartu. Ikuti verifikasi melalui OTP dan PIN. Satu Wallet memiliki satu rekening aktif dan satu rekening hanya boleh terdaftar pada satu akun Discord. Selesaikan penarikan aktif sebelum mengganti rekening. Jika verifikasi tidak bisa diselesaikan dan bot menawarkan peninjauan manual, gunakan formulir resmi di `/dompet`.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/wallet.md#L328",
+      "https://vanillate.id/terms/#wallet"
+    ]
+  },
+  {
+    "id": "support-wallet-otp-pin",
+    "title": "OTP tidak masuk, lupa PIN, atau Wallet terkunci 24 jam",
+    "questions": [
+      "Kode OTP dompet tidak masuk bagaimana?",
+      "Lupa PIN VP dan tombol tarik terkunci sesudah reset"
+    ],
+    "answer": "Aktifkan DM dari server yang sama dengan bot dan pakai opsi kirim ulang setelah jeda yang ditampilkan. OTP berlaku sekitar lima menit. Jika lupa PIN, pilih **Reset PIN** lewat alur `/dompet`. Reset PIN atau perubahan rekening menjeda penarikan dan transfer selama 24 jam. Ikuti waktu buka yang ditampilkan. Masukkan PIN dan OTP hanya lewat formulir resmi bot dan jangan bagikan ke staf atau siapa pun melalui pesan.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/wallet.md#L313",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/wallet/withdrawFlow.js#L64",
+      "https://vanillate.id/terms/#wallet"
+    ]
+  },
+  {
+    "id": "support-wallet-withdraw-rejected",
+    "title": "Tombol Tarik Vani Poin tidak aktif atau penarikan ditolak",
+    "questions": [
+      "Saldo VP ada tapi tidak bisa withdraw",
+      "Kenapa Tarik uang dompet tidak bisa diklik?",
+      "Kenapa tombol pencairan Vani Poin di dompet berwarna abu-abu?"
+    ],
+    "answer": "Di `/dompet`, baca alasan pada tombol **Tarik**. Periksa saldo **Tersedia** terhadap minimum yang ditampilkan, apakah rekening dan PIN sudah aktif, dan apakah masih ada penarikan berjalan atau penguncian setelah ganti rekening atau PIN. Minimum awal tercatat 1.000 VP dan dapat berubah. Jika kartu menyebut fitur belum dibuka atau akun dalam peninjauan, ikuti penjelasan di kartu dan gunakan Tim Support untuk pemeriksaan akun.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/wallet/withdrawFlow.js#L64",
+      "https://vanillate.id/terms/#wallet"
+    ]
+  },
+  {
+    "id": "support-wallet-withdraw-status",
+    "title": "Melacak status penarikan dan saldo tertahan",
+    "questions": [
+      "VP hilang setelah tarik, kenapa saldo jadi tertahan?",
+      "Penarikan sudah disetujui tapi uang belum masuk, lihat status di mana?"
+    ],
+    "answer": "Buka `/dompet` › **Status Penarikan** untuk melihat linimasa dan nomor referensi. VP yang diajukan pindah ke **Tertahan** sampai diproses. **Disetujui** berarti menunggu transfer. **Diperiksa** berarti hasil perlu ditinjau oleh Admin. **Berhasil** menunjukkan penarikan selesai dan dapat memuat nomor referensi. Jika tujuan belum menerima dana meski status berhasil, hubungi Tim Support dengan nomor penarikan, nominal, waktu, dan status.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/wallet/withdrawFlow.js#L33",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/wallet.md#L415",
+      "https://vanillate.id/terms/#wallet"
+    ]
+  },
+  {
+    "id": "support-wallet-withdraw-delay",
+    "title": "Penarikan terlambat, ingin dibatalkan, atau sedang diperiksa",
+    "questions": [
+      "Berapa lama payout VP dan bisakah dibatalkan?",
+      "Sudah lebih dari sehari, kapan penarikan dompet selesai?"
+    ],
+    "answer": "Target pemrosesan adalah 24 jam kerja yang dihitung Senin sampai Jumat WIB, sehingga akhir pekan menambah waktu kalender. Waktu aktual bisa dipengaruhi pemeriksaan dan ketersediaan pembayaran. Pakai **Minta Batal** sebelum penarikan diproses jika tombol tersedia. Pembatalan membutuhkan persetujuan Admin, dan VP dikembalikan bila pengajuan penarikan ditolak atau dibatalkan. Bila terlambat atau hasil pembayaran belum pasti, laporkan nomor penarikan dan status ke Tim Support agar hasil pembayaran bisa diperiksa.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/wallet.md#L445",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/wallet.md#L465",
+      "https://vanillate.id/terms/#wallet"
+    ]
+  },
+  {
+    "id": "support-wallet-transfer",
+    "title": "Transfer VP antarpemain atau salah penerima",
+    "questions": [
+      "Gimana kirim Vani Poin ke orang lain?",
+      "Salah kirim VP, bisa minta ditarik kembali?"
+    ],
+    "answer": "Jika fitur tersedia, buka `/dompet` › **Transfer**, pilih akun penerima, isi jumlah, lalu cek ulang tujuan dan nominal di ringkasan sebelum mengotorisasi dengan PIN. Transfer yang sudah berhasil pada umumnya final. Bila ada indikasi penipuan, transaksi ganda, atau transaksi tanpa otorisasi, simpan rincian di **Riwayat** dan hubungi Tim Support untuk pemeriksaan.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/wallet.md#L491",
+      "https://vanillate.id/terms/#wallet"
+    ]
+  },
+  {
+    "id": "support-wallet-dispute",
+    "title": "Melaporkan transaksi Wallet yang tidak dikenal",
+    "questions": [
+      "Ada penarikan VP yang bukan saya buat, siapa bisa bantu?",
+      "Saldo dompet salah setelah transaksi, data apa untuk melapor?"
+    ],
+    "answer": "Buka `/dompet` › **Riwayat** atau **Status Penarikan**. Catat nomor referensi bila ada, waktu, nominal, dan apa yang terlihat berbeda. Hubungi Tim Support melalui kanal resmi. Untuk dugaan akun Discord diambil alih, amankan akun melalui Discord dan beri tahu staf bahwa transaksi tidak kamu kenali. Kirim bukti lewat DM support dengan bagian sensitif disamarkan. PIN, OTP, kata sandi, dan nomor rekening lengkap tidak perlu dibagikan dalam percakapan.",
+    "sources": [
+      "https://vanillate.id/terms/#wallet",
+      "https://vanillate.id/privacy/",
+      "https://discord.gg/A7n88d6uRW"
+    ]
+  },
+  {
+    "id": "support-wallet-deleted-account",
+    "title": "Vani Poin ketika akun Discord dihapus",
+    "questions": [
+      "Apakah VP bisa dipindah setelah Discord saya dihapus?",
+      "Kalau akun lama hapus permanen saldo dompet bisa kembali?"
+    ],
+    "answer": "Vani Poin mengikuti akun Discord yang memperoleh atau menerimanya. Ketentuan Wallet menyatakan saldo dari akun Discord yang telah dikonfirmasi terhapus akan hangus dan tidak dapat dipulihkan, dipindahkan, atau ditarik. Mengganti nama saja tidak dianggap penghapusan akun. Jika akun sebenarnya masih dapat diakses atau ada kekeliruan identifikasi, hubungi kanal resmi untuk peninjauan.",
+    "sources": [
+      "https://vanillate.id/terms/#wallet",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/wallet.md#L25"
+    ]
+  }
+]

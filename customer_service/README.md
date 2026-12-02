@@ -37,6 +37,8 @@ Berkas Markdown di `data/customer-service/knowledge/` dengan front matter `title
 Hanya `status: approved` (wajib `last_verified_at`) yang diindeks. Indeks ulang otomatis saat start, atau
 `python -m customer_service.cli reindex`.
 
+Paket referensi publik Vanillate.ID dan troubleshooting Discord tersedia di [Knowledge base Vanillate.ID](../knowledge_pack/README.md). Paket diekspor sebagai draft untuk ditinjau sebelum diindeks.
+
 ## Operasi
 
 | Tugas | Perintah |

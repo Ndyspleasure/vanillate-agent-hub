@@ -1,0 +1,21 @@
+{
+  "draft_documents_validated": 299,
+  "draft_documents_indexed": 0,
+  "total": 98,
+  "passed": 98,
+  "by_category": {
+    "dashboard": "9/9",
+    "server": "5/5",
+    "social": "11/11",
+    "activity": "9/9",
+    "website": "5/5",
+    "luar-cakupan": "6/6",
+    "support": "6/6",
+    "wallet": "5/5",
+    "game": "17/17",
+    "discord": "22/22",
+    "diagnosis": "3/3"
+  },
+  "failures": [],
+  "forbidden_doc_hits": []
+}

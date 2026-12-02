@@ -1,0 +1,801 @@
+[
+  {
+    "id": "discord-outage",
+    "title": "Discord sedang down atau gangguan lokal",
+    "questions": [
+      "Discord tidak bisa kirim pesan dan voice muter terus, lagi down?",
+      "Bagaimana tahu masalahnya di Discord, internet saya, atau bot?",
+      "Discord error di semua server, harus cek apa dulu?"
+    ],
+    "answer": "Buka Discord Status dan lihat insiden serta komponen yang sesuai dengan gejalanya, misalnya API atau Voice. Jika banyak server, DM, dan perangkat terdampak bersamaan, cocokkan waktu kejadian dengan status. Indikator operasional saja belum membuktikan bahwa perangkat atau koneksi bebas masalah. Coba Discord di browser atau jaringan lain. Jika hanya satu bot atau satu server yang terdampak, lanjutkan dengan memeriksa izin channel, konfigurasi server, dan status fitur itu.",
+    "sources": [
+      "https://discordstatus.com/",
+      "https://support.discord.com/hc/en-us/articles/31623498041623"
+    ]
+  },
+  {
+    "id": "discord-desktop-update",
+    "title": "Discord desktop macet di checking for updates atau gagal diinstal",
+    "questions": [
+      "Discord stuck checking for updates, bagaimana cara benerinnya?",
+      "Installer Discord di Windows error Installation has failed",
+      "Discord desktop tidak bisa dibuka setelah update"
+    ],
+    "answer": "Tutup Discord sepenuhnya, termasuk ikon di tray. Mulai ulang perangkat dan tes Discord versi web untuk memisahkan masalah akun atau layanan dari instalasi desktop. Unduh installer resmi yang terbaru. Jika Windows masih menampilkan Installation has failed atau pesan instalasi rusak, ikuti panduan clean install resmi khusus Windows, lalu pasang ulang dari installer resmi. Catat pesan error dan versi Windows jika perlu menghubungi Discord Support.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/31623498041623",
+      "https://support.discord.com/hc/en-us/articles/209099387",
+      "https://support.discord.com/hc/en-us/articles/115004307527",
+      "https://discord.com/download"
+    ]
+  },
+  {
+    "id": "discord-mobile-crash",
+    "title": "Discord Android atau iOS force close dan gagal update",
+    "questions": [
+      "Discord HP langsung keluar pas dibuka",
+      "Kenapa Discord Android crash setelah update?",
+      "Discord di iPhone tidak bisa diinstal"
+    ],
+    "answer": "Cek Discord Status, versi OS yang didukung, ruang penyimpanan, dan pembaruan dari Play Store atau App Store. Tutup aplikasi, mulai ulang ponsel, lalu tes lagi. Bila masih hanya terjadi di satu ponsel, ikuti langkah cache atau instal ulang khusus platform dalam panduan Discord. Pastikan akun masih bisa diakses sebelum instal ulang. Catat model perangkat, versi OS, dan pemicu crash untuk laporan.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/13148417007767",
+      "https://support.discord.com/hc/en-us/articles/213491697",
+      "https://discordstatus.com/"
+    ]
+  },
+  {
+    "id": "discord-images",
+    "title": "Gambar, GIF, atau pesan tidak termuat",
+    "questions": [
+      "Kenapa gambar Discord terus loading?",
+      "Failed to load messages cuma di jaringan rumah",
+      "Discord tidak menampilkan gambar dan avatar"
+    ],
+    "answer": "Catat apakah semua media gagal di banyak channel atau hanya satu lampiran. Cek status layanan, muat ulang Discord, lalu bandingkan klien web dengan aplikasi dan Wi-Fi dengan data seluler. Bila hanya satu jaringan, cek apakah koneksi, filter, atau konfigurasi jaringan memblokir akses dan tanyakan ke pengelola jaringan bila itu jaringan terkelola. Untuk satu lampiran, konfirmasi pengirim masih melihat file dan kamu masih bisa mengakses channel aslinya.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/360033930671",
+      "https://support.discord.com/hc/en-us/articles/31623498041623",
+      "https://discordstatus.com/"
+    ]
+  },
+  {
+    "id": "discord-invitations",
+    "title": "Undangan server invalid, expired, atau gagal saat diterima",
+    "questions": [
+      "Link discord.gg invalid atau expired padahal dikirim teman",
+      "Saya coba join server tapi undangan ditolak",
+      "Kenapa invite server Discord tidak bisa dipakai?"
+    ],
+    "answer": "Cocokkan kode undangan, lalu minta moderator atau pengirim membuat undangan baru dari server yang benar. Undangan bisa kedaluwarsa, dicabut, atau kehabisan jumlah penggunaan. Jika link baru berfungsi bagi pengguna lain, cek kemungkinan batas jumlah server dan pembatasan akun di server tujuan. Untuk ban, hubungi moderator melalui jalur banding server yang sah. Admin server juga bisa memeriksa apakah undangan sedang dijeda.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/360001556852",
+      "https://support.discord.com/hc/en-us/articles/208866998",
+      "https://support.discord.com/hc/en-us/articles/8458903738647"
+    ]
+  },
+  {
+    "id": "discord-missing-channel",
+    "title": "Channel Discord hilang dari sidebar untuk role tertentu",
+    "questions": [
+      "Sudah join tapi channel game dan help tidak terlihat",
+      "Channel Discord tiba-tiba hilang setelah masuk server",
+      "Gimana cara cari channel yang disembunyikan daftar server?",
+      "Kenapa role member tidak melihat channel di sidebar Discord?"
+    ],
+    "answer": "Jika server memakai Community Onboarding, cek Channels & Roles atau Browse Channels dan pilih channel yang tersedia. Lihat apakah verifikasi atau persetujuan aturan masih tertunda. Bila channel tetap tidak muncul, minta moderator mengonfirmasi role dan izin View Channel pada kategori serta channel. Bandingkan pengguna dengan role yang sama. Jika hanya daftar di aplikasi yang bermasalah, buka klien web untuk memeriksa hasilnya.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/11074987197975",
+      "https://support.discord.com/hc/en-us/articles/13497665141655",
+      "https://support.discord.com/hc/en-us/articles/10543994968087",
+      "https://support.discord.com/hc/en-us/articles/1500000466882"
+    ]
+  },
+  {
+    "id": "discord-channel-write",
+    "title": "Channel terlihat tetapi tidak bisa menulis atau membaca riwayat",
+    "questions": [
+      "Channel Discord kebuka tapi saya tidak bisa chat",
+      "Cuma admin bisa kirim pesan di channel ini",
+      "Anggota tidak melihat pesan lama di channel"
+    ],
+    "answer": "Periksa apakah channel memang read-only dan apakah layar menampilkan slowmode, permintaan verifikasi, aturan, atau timeout. Admin dapat membuka Edit Channel › Permissions dan mengecek View Channel, Send Messages, dan Read Message History untuk role atau anggota yang terdampak. Riwayat pesan memiliki izin tersendiri. Bila percakapan berada di thread, cek Send Messages in Threads dan apakah thread ditutup atau dikunci.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/4412085582359",
+      "https://support.discord.com/hc/en-us/articles/10543994968087",
+      "https://docs.discord.com/developers/topics/permissions",
+      "https://support.discord.com/hc/en-us/articles/4403205878423"
+    ]
+  },
+  {
+    "id": "discord-category-overwrite",
+    "title": "Izin kategori dan channel berbeda atau berubah setelah dipindah",
+    "questions": [
+      "Kenapa role diizinkan di kategori tapi ditolak di satu channel?",
+      "Apa arti Permissions not synced di Discord?",
+      "Saya pindahkan channel dan aksesnya berbeda, cek dari mana?"
+    ],
+    "answer": "Buka Edit Channel › Permissions dan periksa apakah channel tersinkronisasi dengan kategori. Channel yang disinkronkan mengikuti perubahan izin kategori, sedangkan channel dengan pengaturan sendiri perlu diperiksa langsung. Bandingkan overwrite @everyone, role terkait, dan overwrite anggota karena semuanya dapat memengaruhi hasil. Sebelum memakai Sync Now, tinjau izin kategori agar channel yang sengaja dibatasi tetap hanya bisa dilihat orang yang sesuai.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/10543994968087",
+      "https://support.discord.com/hc/en-us/articles/115001580171",
+      "https://docs.discord.com/developers/topics/permissions"
+    ]
+  },
+  {
+    "id": "discord-role-hierarchy",
+    "title": "Bot atau moderator tidak dapat memasang, mencabut, atau mengubah role",
+    "questions": [
+      "Kenapa bot punya Manage Roles tapi tidak bisa memberi role?",
+      "Role otomatis gagal setelah urutan role Discord diubah",
+      "Bot bisa kasih role biasa tapi role VIP gagal"
+    ],
+    "answer": "Di Server Settings › Roles, periksa apakah pelaksana memiliki Manage Roles dan role tertingginya berada di atas role yang akan dikelola. Role yang dikelola integrasi tidak dapat diperlakukan seperti role biasa untuk penetapan manual. Tempatkan role bot di atas role sasaran yang diperlukan dan uji dengan satu anggota. Pastikan bot memakai ID role yang masih ada setelah role dihapus dan dibuat ulang.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/214836687",
+      "https://support.discord.com/hc/en-us/articles/206141927",
+      "https://docs.discord.com/developers/topics/permissions"
+    ]
+  },
+  {
+    "id": "discord-permission-preview",
+    "title": "Menguji tampilan Discord dari sisi role anggota",
+    "questions": [
+      "Bagaimana admin melihat server seperti member biasa?",
+      "Saya admin bisa lihat channel tetapi user tidak, cara tesnya?",
+      "Apa kegunaan View Server As Role?"
+    ],
+    "answer": "Di desktop atau browser, buka pengaturan Roles dan gunakan View Server As Role jika kamu memiliki akses yang diperlukan. Pilih role anggota yang terdampak, termasuk kombinasi beberapa role jika relevan. Ini membantu mengecek visibilitas channel, sebab Administrator dapat melewati overwrite channel. Bila satu orang tetap berbeda dari pratinjau role, periksa overwrite khusus anggota dan status seperti timeout.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/360055709773",
+      "https://support.discord.com/hc/en-us/articles/10543994968087",
+      "https://docs.discord.com/developers/topics/permissions"
+    ]
+  },
+  {
+    "id": "discord-thread-create",
+    "title": "Thread Discord gagal dibuat",
+    "questions": [
+      "Tidak muncul tombol create thread di Discord",
+      "Bot atau member tidak bisa membuat public/private thread",
+      "Izin bikin thread Discord apa saja?"
+    ],
+    "answer": "Cek tipe channel dan akses View Channel pada channel induk. Discord memakai Create Public Threads atau Create Private Threads untuk pembuatan thread pada channel yang mendukungnya. Periksa overwrite channel induk untuk role akun atau bot yang membuat thread. Untuk forum, buat post dan periksa izin Send Messages serta tag yang diwajibkan. Bila pesan error khusus muncul, catat tipe channel dan aksi persis yang ditolak.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/4403205878423",
+      "https://support.discord.com/hc/en-us/articles/4404809613847",
+      "https://support.discord.com/hc/en-us/articles/6208479917079",
+      "https://docs.discord.com/developers/topics/permissions"
+    ]
+  },
+  {
+    "id": "discord-thread-reply",
+    "title": "Thread hilang, ditutup, dikunci, atau tidak bisa dibalas",
+    "questions": [
+      "Kenapa Send Messages aktif tapi bot tidak bisa jawab di thread?",
+      "Thread sudah diarsipkan, bagaimana membuka lagi?",
+      "Teman tidak bisa lihat private thread padahal satu server"
+    ],
+    "answer": "Pastikan akun dapat melihat channel induk. Untuk private thread, cek apakah anggota sudah ditambahkan atau memiliki izin moderasi thread yang memberi akses. Membalas memerlukan Send Messages in Threads. Cari thread yang tidak aktif di daftar thread channel. Jika thread dikunci, hubungi moderator yang memiliki Manage Threads untuk membukanya kembali bila sesuai aturan server.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/4403205878423",
+      "https://support.discord.com/hc/en-us/articles/4404809613847",
+      "https://docs.discord.com/developers/topics/permissions"
+    ]
+  },
+  {
+    "id": "discord-forum-post",
+    "title": "Post forum tidak bisa dibuat atau meminta tag",
+    "questions": [
+      "Bot kirim pesan ke forum malah error Cannot send a message in a forum channel",
+      "Forum Discord minta tag dulu, gimana cara posting?",
+      "Kenapa saya bisa baca forum tapi tidak bisa buat post?"
+    ],
+    "answer": "Di forum Discord, buat post baru untuk percakapan baru atau buka post yang sudah ada untuk membalas. Pembuatan post membutuhkan Send Messages pada forum dan, bila pengaturan forum mewajibkan, tag yang dapat dipilih pengguna. Balasan di dalam post memakai Send Messages in Threads. Admin sebaiknya memeriksa setelan tag, izin forum, dan kondisi post tertutup sebelum mengubah role.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/6208479917079",
+      "https://docs.discord.com/developers/topics/permissions",
+      "https://docs.discord.com/developers/topics/opcodes-and-status-codes"
+    ]
+  },
+  {
+    "id": "discord-slowmode",
+    "title": "Pesan ditahan hitung mundur Slowmode",
+    "questions": [
+      "Kenapa Discord ada timer sebelum saya bisa kirim pesan lagi?",
+      "Izin apa buat agar role tertentu bisa bypass slowmode?",
+      "Tunggu 30 detik sebelum chat lagi artinya apa?"
+    ],
+    "answer": "Slowmode membatasi jeda kirim per pengguna di channel atau thread. Tunggu timer habis, lalu kirim sekali. Jika aturan channel perlu diubah, admin dapat memeriksa Slowmode di pengaturan channel dan izin khusus Bypass Slowmode untuk role yang sesuai. Jika tidak ada timer dan tombol kirim tetap terkunci, cek izin, verifikasi, dan timeout.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/360016150952",
+      "https://support.discord.com/hc/en-us/articles/4413305239191",
+      "https://support.discord.com/hc/en-us/articles/10543994968087"
+    ]
+  },
+  {
+    "id": "discord-screening",
+    "title": "Baru join Discord lalu diminta menyetujui aturan",
+    "questions": [
+      "Saya baru masuk server tapi diminta complete steps sebelum chat",
+      "Belum bisa chat setelah join, apakah harus accept rules?",
+      "Kenapa anggota baru belum bisa berinteraksi sebelum setuju aturan?"
+    ],
+    "answer": "Jika server Community menampilkan Rules Screening, buka pemberitahuan saat bergabung, baca aturan, lalu setujui jika bersedia. Periksa juga pemilihan channel atau role saat onboarding dan persyaratan Verification Level server. Bila tidak melihat formulir pada satu perangkat, buka ulang server di klien resmi lain. Jika tetap tertahan, minta moderator mengecek status keanggotaan dengan tangkapan layar yang sudah disamarkan.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/1500000466882",
+      "https://support.discord.com/hc/en-us/articles/11074987197975",
+      "https://support.discord.com/hc/en-us/articles/216679607"
+    ]
+  },
+  {
+    "id": "discord-verification-level",
+    "title": "Discord meminta email, waktu tunggu, atau nomor HP untuk chat di server",
+    "questions": [
+      "Kenapa harus verify phone sebelum chat di server Discord?",
+      "Saya sudah masuk server tapi level verifikasi terlalu tinggi",
+      "Email sudah verified, kenapa Discord tetap minta menunggu?"
+    ],
+    "answer": "Verification Level adalah pengaturan Discord per server. Berdasarkan level, akun dapat diminta memverifikasi email, menunggu sampai memenuhi usia akun atau masa bergabung minimum, atau memverifikasi nomor telepon. Ikuti permintaan resmi di aplikasi dan minta moderator mengonfirmasi syarat server jika pesan tidak jelas. Jika verifikasi akun Discord berhasil tetapi role akses tetap belum muncul, periksa proses pemberian role dengan moderator server.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/216679607",
+      "https://support.discord.com/hc/en-us/articles/6181726888215",
+      "https://support.discord.com/hc/en-us/articles/26680694104215"
+    ]
+  },
+  {
+    "id": "discord-timeout",
+    "title": "Timeout Discord membuat saya tidak bisa chat, bereaksi, atau masuk voice",
+    "questions": [
+      "Akun saya kena timeout di server, efeknya apa?",
+      "Kenapa tidak bisa chat se-server, tapi DM dan server lain normal?",
+      "Apakah time out Discord sama dengan dikeluarkan dari server?"
+    ],
+    "answer": "Timeout adalah pembatasan sementara yang diterapkan moderator pada satu server. Selama aktif, anggota tetap berada di server tetapi tidak dapat mengirim pesan, bereaksi, atau bergabung ke voice atau video di server itu. Periksa pemberitahuan dan waktu berakhir. Jika keputusan perlu ditinjau, gunakan jalur moderator server. Jika hanya satu channel terdampak, cek juga overwrite atau slowmode channel.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/4413305239191",
+      "https://support.discord.com/hc/en-us/articles/360016150952",
+      "https://support.discord.com/hc/en-us/articles/10543994968087"
+    ]
+  },
+  {
+    "id": "discord-automod-block",
+    "title": "Pesan ditolak AutoMod Discord",
+    "questions": [
+      "Pesan saya muncul blocked by AutoMod, kenapa?",
+      "Discord menolak kata tertentu walau saya bisa chat biasa",
+      "Admin bisa cek kenapa posting diblokir AutoMod?"
+    ],
+    "answer": "AutoMod server bisa memblokir pesan berdasarkan aturan seperti kata kunci, spam, atau terlalu banyak mention. Baca keterangan yang ditampilkan dan hubungi moderator jika pesan yang wajar ikut tertahan. Admin dapat memeriksa aturan aktif, alert moderator, serta pengecualian channel atau role yang relevan. Untuk pesan dukungan yang berisi detail kasus, tanyakan jalur resmi yang sesuai aturan server.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/4421269296535",
+      "https://support.discord.com/hc/en-us/articles/10989121220631"
+    ]
+  },
+  {
+    "id": "discord-direct-messages",
+    "title": "DM bot atau anggota gagal terkirim",
+    "questions": [
+      "Discord bilang Your message could not be delivered",
+      "Discord DM bot tidak masuk dan support tidak bisa balas",
+      "50007 Cannot send messages to this user kenapa?"
+    ],
+    "answer": "Cek apakah kamu masih punya server bersama dengan penerima dan apakah pengaturan Direct Messages untuk server bersama mengizinkan DM. Pada desktop buka User Settings › Content & Social atau menu privacy pada server. Untuk DM antar pengguna, status pertemanan, blokir, atau pembatasan akun juga dapat berpengaruh. Cek Message Requests dan Spam bila yang hilang adalah pesan masuk. Jika cuma satu aplikasi yang gagal sementara DM biasa berfungsi, laporkan nama fitur dan jam percobaan ke dukungan aplikasi.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/360060145013",
+      "https://support.discord.com/hc/en-us/articles/217916488",
+      "https://support.discord.com/hc/en-us/articles/7924992471191",
+      "https://docs.discord.com/developers/topics/opcodes-and-status-codes"
+    ]
+  },
+  {
+    "id": "discord-message-requests",
+    "title": "DM masuk ke Message Requests atau Spam",
+    "questions": [
+      "Teman sudah kirim DM tapi tidak muncul di daftar chat",
+      "Di mana cek Message Requests dan folder Spam Discord?",
+      "Kenapa DM pertama masuk permintaan pesan dan link tidak bisa dibuka?"
+    ],
+    "answer": "Di desktop atau web buka Home lalu cari Message Requests, dan di ponsel buka tab DM. Folder permintaan muncul ketika ada permintaan tertunda. Di dalamnya, cek Spam dan identitas pengirim sebelum menerima pesan. Discord dapat menyembunyikan file dan menampilkan tautan sebagai teks dalam pratinjau. Pengaturan permintaan DM dapat bergantung pada kelompok usia dan wilayah, jadi pakai opsi resmi yang tersedia di akun.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/7924992471191",
+      "https://support.discord.com/hc/en-us/articles/217916488"
+    ]
+  },
+  {
+    "id": "discord-friend-request",
+    "title": "Permintaan pertemanan tidak terkirim",
+    "questions": [
+      "Discord tidak bisa add friend, selalu gagal",
+      "Nama teman benar tapi friend request ditolak",
+      "Apa setting yang bikin orang tidak bisa add friend saya?"
+    ],
+    "answer": "Pastikan kamu memakai username Discord yang tepat, karena display name atau nickname server bisa berbeda. Coba Add Friend dari profil yang benar jika kalian punya server bersama. Penerima dapat memeriksa siapa yang diizinkan mengirim Friend Requests di pengaturan privasi. Jika ada pemberitahuan Limited Access, buka panel resmi Discord dan ikuti langkah pemulihannya.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/218344397",
+      "https://support.discord.com/hc/en-us/articles/217916488",
+      "https://support.discord.com/hc/en-us/articles/6461420677527"
+    ]
+  },
+  {
+    "id": "discord-app-install",
+    "title": "Server tidak muncul ketika menambahkan bot atau aplikasi",
+    "questions": [
+      "Saya klik Add App tapi server Discord saya tidak ada di daftar",
+      "Apa izin Discord untuk invite bot ke server?",
+      "Kenapa aplikasi dipasang ke akun tapi anggota server lain tidak punya command itu?"
+    ],
+    "answer": "Masuk dengan akun Discord yang menjadi pemilik server atau punya Manage Server. Saat memberi otorisasi, pilih pemasangan ke server jika app menyediakan opsi itu, lalu pilih server yang benar. Setelah selesai, periksa Server Settings › Integrations untuk memastikan app hadir. Pemasangan ke akun hanya berlaku di konteks yang didukung app dan memiliki pengaturan yang berbeda dari pemasangan ke server.",
+    "sources": [
+      "https://support-apps.discord.com/hc/en-us/articles/26592957841303-How-to-Discover-and-Add-Apps",
+      "https://support-apps.discord.com/hc/en-us/articles/26593412574359-How-to-Use-Apps",
+      "https://support.discord.com/hc/en-us/articles/360045093012"
+    ]
+  },
+  {
+    "id": "discord-slash-missing",
+    "title": "Slash command tidak muncul di daftar saat mengetik garis miring",
+    "questions": [
+      "Kenapa /help bot tidak muncul di Discord?",
+      "Command bot ada di channel A tapi tidak ada di channel B",
+      "Bot kelihatan online tapi slash command tidak muncul"
+    ],
+    "answer": "Ketik `/` di kolom chat dan pilih aplikasi untuk memeriksa command yang tersedia. Coba channel lain dan muat ulang klien. Admin dapat memastikan aplikasi terpasang pada server yang benar, memeriksa Use Application Commands pada channel, serta batas role dan channel di Server Settings › Integrations. Jika command hanya hilang untuk satu app di semua channel setelah pemeriksaan itu, laporkan nama command dan konteksnya ke pengembang app.",
+    "sources": [
+      "https://support-apps.discord.com/hc/en-us/articles/26593412574359-How-to-Use-Apps",
+      "https://support-apps.discord.com/hc/en-us/articles/26501869403159-Command-Permissions",
+      "https://support-apps.discord.com/hc/en-us/articles/26501864012951-Moderating-Apps-on-Discord",
+      "https://support-apps.discord.com/hc/en-us/articles/26501837786775-Slash-Commands-FAQ"
+    ]
+  },
+  {
+    "id": "discord-slash-user-only",
+    "title": "Slash command bisa dipakai admin tetapi gagal untuk anggota tertentu",
+    "questions": [
+      "Kenapa command cuma muncul untuk admin?",
+      "Cara buka izin command app buat satu role atau channel?",
+      "Saya bisa lihat aplikasi Discord tapi command tertentu bilang tidak diizinkan"
+    ],
+    "answer": "Bandingkan role dan channel pengguna yang bisa menjalankan command dengan yang gagal. Admin perlu mengecek izin Use Application Commands dan kontrol aplikasi atau command di Integrations. Pengaturan khusus pada satu command bisa berbeda dari pengaturan yang berlaku untuk aplikasinya. Jika command muncul lalu memberi pesan pembatasan dari bot, catat teksnya untuk memeriksa prasyarat fitur di aplikasi.",
+    "sources": [
+      "https://support-apps.discord.com/hc/en-us/articles/26501869403159-Command-Permissions",
+      "https://support-apps.discord.com/hc/en-us/articles/26501864012951-Moderating-Apps-on-Discord",
+      "https://support-apps.discord.com/hc/en-us/articles/26501837786775-Slash-Commands-FAQ"
+    ]
+  },
+  {
+    "id": "discord-interaction-timeout",
+    "title": "Tombol atau slash command menampilkan This interaction failed",
+    "questions": [
+      "Discord bilang The application did not respond saat pencet tombol",
+      "Kenapa slash command muncul tetapi balasnya interaction failed?",
+      "Unknown interaction 10062 artinya apa?"
+    ],
+    "answer": "Coba jalankan command sekali lagi atau buka ulang menu melalui command resmi jika tombol berasal dari pesan lama. Cek apakah satu aksi, seluruh bot, atau beberapa aplikasi terdampak. Discord mewajibkan respons awal aplikasi dalam 3 detik sejak interaksi diterima. Pesan gagal saja tidak menunjukkan penyebab pasti. Jika berulang, kirim nama command atau tombol, jam dengan zona waktu, dan pesan error ke dukungan aplikasi. Jika banyak aplikasi gagal bersamaan, cek Discord Status.",
+    "sources": [
+      "https://docs.discord.com/developers/interactions/receiving-and-responding",
+      "https://docs.discord.com/developers/topics/opcodes-and-status-codes",
+      "https://support-apps.discord.com/hc/en-us/articles/26593412574359-How-to-Use-Apps",
+      "https://discordstatus.com/"
+    ]
+  },
+  {
+    "id": "discord-app-access-error",
+    "title": "403, Missing Access, atau Missing Permissions pada fitur bot",
+    "questions": [
+      "Log DiscordAPIError 50001 Missing Access harus cek apa?",
+      "DiscordAPIError 50013 Missing Permissions walau bot ada di server",
+      "403 saat bot coba kirim embed atau pasang role di Discord"
+    ],
+    "answer": "Untuk 50001, periksa bahwa bot berada di server yang benar dan dapat melihat channel atau resource yang dituju. Untuk 50013, cari aksi yang gagal dan periksa izin efektifnya. Contoh izin yang perlu diperiksa ialah Send Messages untuk pesan channel, Embed Links untuk pratinjau tautan, atau Manage Roles serta urutan role untuk pemasangan role. Cek overwrite pada channel dan uji satu aksi di channel yang tepat dengan perubahan izin sekecil mungkin.",
+    "sources": [
+      "https://docs.discord.com/developers/topics/opcodes-and-status-codes",
+      "https://docs.discord.com/developers/topics/permissions",
+      "https://support.discord.com/hc/en-us/articles/10543994968087",
+      "https://support.discord.com/hc/en-us/articles/214836687"
+    ]
+  },
+  {
+    "id": "discord-app-rate-limit",
+    "title": "429 Discord atau Too Many Requests",
+    "questions": [
+      "Bot log HTTP 429, boleh dicoba terus?",
+      "Discord bilang You are being rate limited, kenapa?",
+      "Apa yang dilakukan admin jika bot kena rate limit Discord?"
+    ],
+    "answer": "Kurangi pengulangan aksi dan tunggu sebelum mencoba lagi. HTTP 429 di log integrasi berarti Discord membatasi permintaan. Pengelola aplikasi perlu menghormati Retry-After atau retry_after yang diberikan Discord dan menghindari percobaan berulang secara bersamaan. Dari sisi pengguna, catat fitur dan waktunya bila pesan terus muncul. Jika yang terlihat adalah timer pada satu channel, periksa Slowmode server.",
+    "sources": [
+      "https://docs.discord.com/developers/topics/rate-limits",
+      "https://docs.discord.com/developers/topics/opcodes-and-status-codes",
+      "https://support.discord.com/hc/en-us/articles/360016150952"
+    ]
+  },
+  {
+    "id": "discord-notification-desktop",
+    "title": "Notifikasi dan ping Discord desktop tidak muncul",
+    "questions": [
+      "Kenapa mention Discord tidak berbunyi di PC?",
+      "Pesan masuk tapi notifikasi desktop Discord hilang",
+      "Cara cek Discord mute server atau channel?"
+    ],
+    "answer": "Cek mode Do Not Disturb, notifikasi di User Settings, dan izin notifikasi Discord di sistem operasi atau browser. Pada server cek Notification Settings, apakah server atau channel sedang dimute, mode All Messages atau Only @mentions, serta pengaturan penekanan mention. Tes dengan satu pesan yang sesuai dengan pengaturan yang dipilih. Jika hanya satu channel gagal, periksa pengaturan khusus channel itu.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/215253258",
+      "https://support.discord.com/hc/en-us/articles/31623498041623"
+    ]
+  },
+  {
+    "id": "discord-notification-mobile",
+    "title": "Notifikasi Discord tidak masuk ke ponsel",
+    "questions": [
+      "Discord Android tidak kasih push notification",
+      "Kenapa notifikasi Discord hilang di iPhone tapi PC bunyi?",
+      "Notifikasi server tertentu hilang di aplikasi HP"
+    ],
+    "answer": "Pastikan izin notifikasi Discord aktif di Android atau iOS, mode fokus atau jangan ganggu tidak menahannya, dan Mobile Push Notifications aktif untuk server yang dimaksud. Periksa mute server dan channel serta mode notifikasinya. Tutup Discord desktop saat mengetes untuk melihat apakah sumbernya berkaitan dengan sesi aktif di komputer. Coba satu DM dan satu mention server untuk memisahkan masalah umum dari pengaturan server.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/218892547",
+      "https://support.discord.com/hc/en-us/articles/215253258",
+      "https://support.discord.com/hc/en-us/articles/13148417007767"
+    ]
+  },
+  {
+    "id": "discord-voice-route",
+    "title": "Voice macet di RTC Connecting, No Route, atau ICE Checking",
+    "questions": [
+      "Discord nyangkut RTC Connecting atau No Route terus",
+      "Voice channel Disconnecting dan gagal konek",
+      "Waiting for Voice Server lama, apa yang harus dicek?"
+    ],
+    "answer": "Lihat komponen Voice di Discord Status, lalu keluar dan masuk lagi ke channel. Coba channel atau panggilan lain, mulai ulang aplikasi, dan bandingkan dengan jaringan lain yang diizinkan. Untuk jaringan kantor, sekolah, atau VPN, minta admin jaringan memeriksa konektivitas voice. Jika hanya satu voice channel bermasalah, moderator dapat menyelidiki izin atau region voice. Sertakan pesan yang persis muncul dan hasil tes jaringan saat lapor.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/115001310031",
+      "https://support.discord.com/hc/en-us/articles/360045138471",
+      "https://discordstatus.com/"
+    ]
+  },
+  {
+    "id": "discord-voice-connect-permission",
+    "title": "Tidak bisa masuk voice channel Discord tertentu",
+    "questions": [
+      "Channel voice terlihat tetapi tombol join terkunci",
+      "Kenapa saya tidak bisa join voice sementara teman bisa?",
+      "Izin apa yang bikin role tidak bisa masuk voice?"
+    ],
+    "answer": "Coba voice channel lain. Jika hanya satu channel gagal, cek apakah penuh dan minta moderator memeriksa View Channel serta Connect untuk role kamu. Timeout server juga dapat mencegah bergabung ke voice. Bila kamu berhasil masuk tetapi tersangkut pada RTC Connecting, cek koneksi voice dan status Discord.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/10543994968087",
+      "https://docs.discord.com/developers/topics/permissions",
+      "https://support.discord.com/hc/en-us/articles/4413305239191",
+      "https://support.discord.com/hc/en-us/articles/115001310031"
+    ]
+  },
+  {
+    "id": "discord-mic",
+    "title": "Mic tidak terdeteksi atau orang lain tidak mendengar suara",
+    "questions": [
+      "Mic Discord mati padahal di aplikasi lain normal",
+      "Kenapa Discord 3001 No Audio Input Devices?",
+      "Sudah masuk voice tapi teman tidak dengar suara saya"
+    ],
+    "answer": "Di User Settings › Voice & Video, pilih Input Device yang benar dan coba Mic Test jika tersedia. Cek izin mikrofon pada sistem operasi atau browser, tombol mute fisik dan Discord, serta mode Voice Activity atau Push to Talk. Jika mic berfungsi pada panggilan lain tetapi diam di satu channel, cek server mute, izin Speak, dan pengaturan voice channel. Error 3001 menunjuk pada perangkat input audio yang tidak terdeteksi.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/360045138471",
+      "https://support.discord.com/hc/en-us/articles/360020641332",
+      "https://support.discord.com/hc/en-us/articles/30952914470807",
+      "https://docs.discord.com/developers/topics/permissions"
+    ]
+  },
+  {
+    "id": "discord-output",
+    "title": "Tidak dengar suara orang lain di Discord",
+    "questions": [
+      "Saya bisa ngomong tapi suara Discord tidak keluar",
+      "Voice Discord tidak bunyi di headset bluetooth",
+      "Hanya satu teman yang tidak kedengaran di voice"
+    ],
+    "answer": "Pastikan Discord tidak dalam keadaan deafen. Pilih Output Device yang benar di Voice & Video, cek volume output aplikasi dan sistem, serta periksa volume pengguna jika hanya satu orang yang tidak terdengar. Coba pindahkan keluaran ke speaker biasa untuk menguji headset. Jika hasilnya berbeda per channel atau panggilan, catat channel, klien, dan perangkat yang dipakai.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/360045138471"
+    ]
+  },
+  {
+    "id": "discord-camera",
+    "title": "Kamera gelap, ditolak, atau tidak muncul di Discord",
+    "questions": [
+      "Discord camera black screen pas video call",
+      "Kamera Discord di browser tidak bisa diaktifkan",
+      "Discord tidak menemukan webcam yang sudah dicolok"
+    ],
+    "answer": "Pilih kamera yang benar di Voice & Video dan cek izin kamera pada sistem operasi serta situs Discord di browser. Tutup aplikasi lain yang sedang memakai webcam, lalu tes pratinjau kamera dan bandingkan dengan panggilan di klien resmi lain. Jika hanya satu channel yang bermasalah, cek izin kanal bersama moderator. Untuk laporan, sertakan jenis kamera, versi perangkat, dan apakah pratinjau juga gagal.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/360045138471",
+      "https://support.discord.com/hc/en-us/articles/31623498041623"
+    ]
+  },
+  {
+    "id": "discord-screen-share",
+    "title": "Go Live patah-patah, layar hitam, atau tidak ada audio",
+    "questions": [
+      "Screenshare Discord layar hitam, gimana cara benerin?",
+      "Teman tidak dengar audio saat saya share screen",
+      "Discord bilang packet loss while streaming atau error 2004"
+    ],
+    "answer": "Coba bagikan jendela aplikasi yang tepat atau sumber lain untuk memisahkan masalah aplikasi tertentu. Cek izin Screen Recording pada OS yang memerlukannya, serta cek dukungan audio untuk kombinasi platform dan mode berbagi yang dipakai. Jika putus-putus atau muncul error 2004, turunkan kualitas stream dan tes jaringan yang stabil. Untuk masalah yang hanya terjadi pada satu voice channel, minta moderator mengecek izin Video atau Go Live.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/360040816151",
+      "https://support.discord.com/hc/en-us/articles/360058862134",
+      "https://support.discord.com/hc/en-us/articles/360045138471",
+      "https://support.discord.com/hc/en-us/articles/30952914470807"
+    ]
+  },
+  {
+    "id": "discord-stage",
+    "title": "Tidak bisa berbicara di Stage Channel Discord",
+    "questions": [
+      "Saya masuk Stage tapi mic tidak bisa nyala",
+      "Cara meminta jadi speaker di Discord Stage",
+      "Kenapa cuma orang tertentu bisa bicara di Stage?"
+    ],
+    "answer": "Saat masuk sebagai audiens, kamu bisa mendengarkan. Gunakan Request to Speak jika opsinya tersedia, atau tunggu undangan dari moderator Stage. Moderator menentukan siapa yang berada di panggung sebagai speaker. Jika kamu sudah menjadi speaker tetapi suara tetap tidak terdengar, periksa mute dan Input Device di Voice & Video.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/1500005513722",
+      "https://support.discord.com/hc/en-us/articles/360045138471"
+    ]
+  },
+  {
+    "id": "discord-activity",
+    "title": "Discord Activity tidak tampil atau gagal dibuka",
+    "questions": [
+      "Tombol Activities di Discord tidak muncul",
+      "Activity bisa dibuka admin tapi anggota tidak bisa ikut",
+      "Game yang dibuka melalui aplikasi Discord terus loading"
+    ],
+    "answer": "Periksa apakah aplikasi mendukung Activity dan bisa digunakan di konteks atau perangkat yang sedang dipakai. Coba dari peluncur aplikasi atau alur yang diberikan pengembang, lalu cek apakah anggota lain di tempat yang sama bisa bergabung. Jika hanya satu channel yang gagal, admin dapat memeriksa pengaturan aplikasi dan izin Use Activities pada channel. Jika hanya satu Activity yang gagal setelah itu, laporkan nama Activity, platform, dan tahap gagalnya ke pengembang.",
+    "sources": [
+      "https://support-apps.discord.com/hc/en-us/articles/26593412574359-How-to-Use-Apps",
+      "https://support-apps.discord.com/hc/en-us/articles/26501864012951-Moderating-Apps-on-Discord",
+      "https://docs.discord.com/developers/topics/permissions"
+    ]
+  },
+  {
+    "id": "discord-attachments",
+    "title": "Tidak bisa kirim file, gambar, atau lampiran di Discord",
+    "questions": [
+      "Discord gagal upload file atau muncul file too large",
+      "Tidak ada tombol lampirkan gambar di channel",
+      "Bot bisa kirim teks tapi gagal mengirim attachment"
+    ],
+    "answer": "Periksa izin Attach Files di channel dan batas ukuran yang ditampilkan Discord untuk akun atau server terkait. Coba lampiran kecil yang tidak berisi data pribadi untuk membedakan masalah ukuran dari izin atau jaringan. Jika masalah mengikuti satu file, periksa ukuran dan formatnya. Jika semua file gagal di banyak tempat, cek koneksi dan Discord Status.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/25444343291031",
+      "https://support.discord.com/hc/en-us/articles/10543994968087",
+      "https://docs.discord.com/developers/topics/permissions",
+      "https://discordstatus.com/"
+    ]
+  },
+  {
+    "id": "discord-embeds",
+    "title": "Link dikirim tetapi pratinjau atau embed tidak muncul",
+    "questions": [
+      "Bot kirim tautan tapi preview link tidak muncul di channel",
+      "Kenapa Discord tidak menampilkan kartu embed link?",
+      "Kirim link di channel A ada thumbnail, di channel B tidak"
+    ],
+    "answer": "Admin dapat memeriksa izin Embed Links di channel untuk pengirim atau bot. Pastikan tautan dapat dibuka dan bandingkan dengan tautan lain yang dikenal untuk menguji apakah masalah mengikuti satu situs. Periksa apakah tampilan pratinjau dinonaktifkan oleh pengaturan klien atau dibungkus dengan tanda sudut di pesan. Jika pengguna lain bisa melihat embed pada channel yang sama, periksa pengaturan tampilan di akun yang terdampak.",
+    "sources": [
+      "https://docs.discord.com/developers/topics/permissions",
+      "https://support.discord.com/hc/en-us/articles/10543994968087",
+      "https://support.discord.com/hc/en-us/articles/42500550752919-About-Discord-Link-Previews-and-the-Discordbot"
+    ]
+  },
+  {
+    "id": "discord-custom-emoji",
+    "title": "Emoji kustom tidak bisa ditambah atau dipakai",
+    "questions": [
+      "Kenapa emoji server lain tidak bisa dipakai di sini?",
+      "Add emoji Discord gagal upload",
+      "Bot diminta kirim emoji server tapi tampil teks saja"
+    ],
+    "answer": "Untuk menambahkan emoji, cek izin pengelolaan ekspresi, persyaratan file, dan slot emoji server. Untuk menggunakan emoji dari server lain, cek akses akun serta izin Use External Emojis di channel. Jika emoji pernah berfungsi, periksa apakah emoji masih ada dan apakah pilihan yang disimpan masih menunjuk emoji yang benar. Uji emoji bawaan untuk membedakan masalah emoji kustom dari masalah pesan.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/360036479811",
+      "https://docs.discord.com/developers/topics/permissions"
+    ]
+  },
+  {
+    "id": "discord-reaction",
+    "title": "Tidak bisa memasang reaksi emoji pada pesan",
+    "questions": [
+      "Kenapa tombol reaksi Discord tidak muncul atau saya tidak bisa react?",
+      "Saya bisa klik emoji reaksi lama tapi tidak bisa tambah emoji baru",
+      "Izin Discord untuk bot pasang reaction di message?"
+    ],
+    "answer": "Periksa apakah channel dan pesan masih bisa diakses, serta apakah ada timeout. Add Reactions mengizinkan penambahan reaksi emoji baru, sementara memakai emoji yang sudah ada pada pesan mengikuti aturan yang berbeda. Untuk reaksi dari bot, pengelola juga perlu memeriksa akses terhadap pesan dan riwayat channel. Jika emoji kustom yang gagal, uji emoji standar untuk mempersempit penyebab.",
+    "sources": [
+      "https://docs.discord.com/developers/topics/permissions",
+      "https://support.discord.com/hc/en-us/articles/10543994968087",
+      "https://support.discord.com/hc/en-us/articles/4413305239191"
+    ]
+  },
+  {
+    "id": "discord-email-verify",
+    "title": "Email verifikasi atau reset password Discord tidak masuk",
+    "questions": [
+      "Kenapa email verifikasi Discord tidak dikirim?",
+      "Saya lupa password Discord dan email reset tidak ditemukan",
+      "Apa yang dilakukan kalau link verifikasi email kedaluwarsa?"
+    ],
+    "answer": "Pastikan alamat email akun benar dan cek Spam atau Junk. Minta kirim ulang melalui menu akun atau gunakan Forgot your password? pada layar masuk resmi, tergantung kebutuhan. Pakai pesan terbaru yang benar-benar diminta dan selesaikan langkah di halaman Discord. Jika kendala berlanjut setelah pengecekan email, hubungi Discord Support. Jangan teruskan tautan reset atau kode verifikasi ke bot atau anggota server.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/32557375603479",
+      "https://support.discord.com/hc/en-us/articles/6181726888215",
+      "https://support.discord.com/hc/en-us/articles/218410947",
+      "https://support.discord.com/hc/en-us/articles/35714463749015"
+    ]
+  },
+  {
+    "id": "discord-phone-verify",
+    "title": "Nomor telepon Discord invalid, sudah dipakai, atau terlalu sering dicoba",
+    "questions": [
+      "Discord Phone Number Already Registered padahal nomor saya",
+      "Kenapa Discord tidak menerima VoIP atau nomor virtual?",
+      "Discord SMS verifikasi tidak masuk dan muncul rate limit"
+    ],
+    "answer": "Cek kode negara, format, dan apakah nomor seluler dapat menerima SMS. Panduan Discord menyatakan nomor virtual atau VoIP tertentu tidak dapat dipakai. Bila nomor masih terhubung ke akun lain yang dapat kamu akses, ikuti petunjuk Discord untuk melepasnya dari akun tersebut. Untuk Recently Used atau Rate Limit, beri jeda sesuai petunjuk Discord sebelum mencoba lagi. Hubungi Discord Support bila nomor tetap tertahan.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/26680694104215",
+      "https://support.discord.com/hc/en-us/articles/6181726888215",
+      "https://support.discord.com/hc/en-us/articles/35714463749015"
+    ]
+  },
+  {
+    "id": "discord-mfa-lockout",
+    "title": "Tidak bisa masuk Discord karena ponsel authenticator hilang",
+    "questions": [
+      "Lupa kode 2FA Discord setelah ganti HP",
+      "Authenticator hilang, cara masuk Discord pakai backup code?",
+      "Bisa minta Discord atau admin server menghapus MFA?"
+    ],
+    "answer": "Gunakan kode cadangan yang masih tersedia atau metode cadangan yang sudah disiapkan, seperti SMS MFA jika sebelumnya diaktifkan dan tersedia di layar masuk. Jika masih masuk di perangkat lain, ikuti panduan Discord untuk mencari kode cadangan melalui User Settings sebelum keluar dari sesi. Discord menyatakan dukungan mereka tidak dapat menghapus MFA bila kode cadangan tidak tersedia. Simpan kode cadangan untuk dirimu sendiri.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/115001221072"
+    ]
+  },
+  {
+    "id": "discord-hacked-account",
+    "title": "Akun Discord diduga diambil alih",
+    "questions": [
+      "Discord saya tiba-tiba kirim spam ke teman",
+      "Email Discord berubah sendiri dan saya tidak bisa masuk",
+      "Akun Discord kena hack, harus mulai dari mana?"
+    ],
+    "answer": "Periksa email resmi mengenai perubahan akun dan ikuti petunjuk pemulihan dari Discord. Jika masih bisa masuk, ubah kata sandi melalui Discord, tinjau aplikasi yang diberi otorisasi, dan aktifkan MFA. Jika akses hilang atau ada transaksi yang tidak dikenal, ajukan laporan akun compromised lewat kanal bantuan resmi Discord menggunakan email yang terkait. Simpan waktu dan ringkasan kejadian. Jangan serahkan kata sandi, kode MFA, token, atau akses perangkat ke orang yang mengaku support di DM.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/24160905919511",
+      "https://support.discord.com/hc/en-us/articles/218410947",
+      "https://support.discord.com/hc/en-us/articles/35714463749015"
+    ]
+  },
+  {
+    "id": "discord-phishing",
+    "title": "Link Nitro gratis, QR login, atau staf Discord palsu",
+    "questions": [
+      "Ada yang DM gift Nitro gratis dan minta login lagi",
+      "Katanya staf Discord, dia minta kode login untuk banding",
+      "Akun teman kirim QR code untuk verifikasi Discord"
+    ],
+    "answer": "Jangan buka tautan yang mencurigakan, pindai QR login dari orang lain, atau bagikan token dan kode keamanan. Verifikasi identitas pengirim melalui jalur yang sudah kamu percaya. Laporkan pesan dengan fitur Report Discord dan blokir akun atau aplikasi yang mencurigakan. Jika sudah mengisi kredensial atau mengotorisasi sesi, ikuti proses pemulihan akun Discord secepatnya.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/360037660611",
+      "https://support.discord.com/hc/en-us/articles/24160905919511",
+      "https://support.discord.com/hc/en-us/articles/22582288274071",
+      "https://discord.com/safety/reporting-applications-to-discord"
+    ]
+  },
+  {
+    "id": "discord-report-abuse",
+    "title": "Melaporkan spam, pelecehan, atau penipuan di Discord",
+    "questions": [
+      "Cara report pesan Discord yang scam atau abusive",
+      "Moderator server atau Discord Support mana yang menangani pelecehan?",
+      "Bagaimana melaporkan akun yang menyamar jadi moderator?"
+    ],
+    "answer": "Gunakan Report Message pada menu pesan bila ada pelanggaran kebijakan Discord. Di ponsel biasanya buka dengan tekan lama, di desktop gunakan menu pesan. Untuk konteks tambahan, simpan tautan pesan tanpa mempublikasikan data pribadi. Jika masalah menyangkut aturan komunitas, hubungi moderator server melalui jalur resmi. Pengguna juga bisa memblokir atau membatasi kontak dari akun tersebut.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/22582288274071",
+      "https://support.discord.com/hc/en-us/articles/206346498",
+      "https://support.discord.com/hc/en-us/articles/217916488"
+    ]
+  },
+  {
+    "id": "discord-ignore-block",
+    "title": "Membatasi DM atau interaksi dengan akun tertentu",
+    "questions": [
+      "Apa beda Ignore dan Block Discord?",
+      "Cara berhenti menerima DM dari orang yang mengganggu",
+      "Gimana cara batasi DM orang asing satu server?"
+    ],
+    "answer": "Gunakan menu profil orang tersebut untuk memilih Ignore atau Block sesuai tujuan. Ignore menyembunyikan interaksi tertentu dari tampilanmu, sedangkan Block membatasi kontak langsung dan mengubah hubungan pertemanan. Di pengaturan privasi Discord, tinjau izin Direct Messages dan permintaan pertemanan untuk mencegah kontak yang tidak diinginkan dari anggota server. Jika ada pelanggaran, laporkan melalui Discord.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/28084948873623",
+      "https://support.discord.com/hc/en-us/articles/217916488",
+      "https://support.discord.com/hc/en-us/articles/22582288274071"
+    ]
+  },
+  {
+    "id": "discord-raid",
+    "title": "Moderasi raid, mention spam, atau lonjakan pengguna baru",
+    "questions": [
+      "Server Discord diserbu bot spam, langkah admin apa?",
+      "Apa yang bisa moderator lakukan saat raid Discord?",
+      "Tidak bisa masuk karena admin pause invite sementara"
+    ],
+    "answer": "Moderator yang berwenang dapat menjeda undangan, menyesuaikan tingkat verifikasi, meninjau pengaturan AutoMod untuk mention spam, dan memakai slowmode selama insiden. Catat channel, waktu, dan tautan pesan penting agar laporan dapat ditelusuri. Saat kondisi stabil, tinjau kembali pengaturan sementara dan pulihkan akses secara bertahap sesuai aturan server.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/10989121220631",
+      "https://support.discord.com/hc/en-us/articles/4421269296535",
+      "https://support.discord.com/hc/en-us/articles/8458903738647",
+      "https://support.discord.com/hc/en-us/articles/360016150952"
+    ]
+  },
+  {
+    "id": "discord-age-channel",
+    "title": "Channel age-restricted diblokir atau akun salah kelompok usia",
+    "questions": [
+      "Discord minta konfirmasi umur untuk buka channel",
+      "Teman bisa buka channel usia terbatas tapi saya tidak",
+      "Umur akun Discord salah, cara memperbaikinya?"
+    ],
+    "answer": "Baca pesan yang ditampilkan Discord. Channel dengan pembatasan usia hanya dapat diakses akun yang memenuhi persyaratan Discord, dan opsi konfirmasi dapat bergantung pada akun, wilayah, atau platform. Ikuti proses konfirmasi atau koreksi usia resmi yang tersedia. Kirim data identitas hanya melalui proses resmi Discord bila diminta. Untuk channel biasa yang hilang tanpa pemberitahuan usia, minta moderator mengecek izin View Channel dan role.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/115000084051",
+      "https://support.discord.com/hc/en-us/articles/30326565624343",
+      "https://support.discord.com/hc/en-us/articles/10543994968087"
+    ]
+  },
+  {
+    "id": "discord-message-id",
+    "title": "Menyalin ID atau link pesan Discord untuk laporan teknis",
+    "questions": [
+      "Gimana cara copy ID user, server, channel, atau message?",
+      "Tim support minta message link, ambil di mana?",
+      "Opsi Copy ID nggak muncul di Discord"
+    ],
+    "answer": "Untuk tautan pesan, gunakan menu pesan › Copy Message Link. Untuk ID numerik, aktifkan Developer Mode di User Settings › Advanced, lalu buka menu server, channel, pengguna, atau pesan dan pilih Copy ID. Di ponsel gunakan menu tekan lama bila tersedia. Kirim tautan dan ID yang diperlukan saja ke jalur dukungan yang tepat. Akses ke pesan privat tetap ditentukan oleh izin penerima tautan.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/206346498"
+    ]
+  },
+  {
+    "id": "discord-bug-evidence",
+    "title": "Bukti yang berguna untuk melaporkan bug Discord atau bot",
+    "questions": [
+      "Apa saja info yang harus dikirim kalau bot error?",
+      "Bagaimana tulis langkah reproduksi bug Discord?",
+      "Bot kadang gagal; tangkapan layar apa yang perlu saya kirim?"
+    ],
+    "answer": "Sertakan waktu dan zona waktu, platform dan versi klien, server atau channel yang terdampak, perintah atau tombol, langkah berurutan, hasil yang diharapkan, hasil yang terjadi, serta teks error. Tambahkan tautan pesan atau ID yang relevan bila diminta dan samarkan isi DM serta info pribadi. Untuk satu app, gunakan jalur dukungan pengembang app. Untuk gejala yang meluas ke fitur dan klien Discord sendiri, gunakan jalur Discord Support.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/1500006052822",
+      "https://support.discord.com/hc/en-us/articles/35714463749015",
+      "https://support.discord.com/hc/en-us/articles/206346498",
+      "https://support-apps.discord.com/hc/en-us/articles/26592957841303-How-to-Discover-and-Add-Apps"
+    ]
+  },
+  {
+    "id": "discord-audit-log",
+    "title": "Admin menelusuri perubahan role, channel, atau integrasi",
+    "questions": [
+      "Izin server berubah tiba-tiba, siapa yang mengubah?",
+      "Di mana melihat Discord Audit Log?",
+      "Bisa cek siapa yang menambah bot atau menghapus role?"
+    ],
+    "answer": "Admin dengan View Audit Log dapat membuka Audit Log di pengaturan Discord dan memeriksa tindakan administratif yang terekam, termasuk perubahan role, channel, atau integrasi. Cocokkan waktunya dengan gejala dan cek konfigurasi saat ini. Gunakan log untuk menelusuri tindakan yang didukung Discord. Untuk klaim hadiah, DM, atau status aplikasi, periksa jalur dukungan aplikasi yang menyimpan data tersebut.",
+    "sources": [
+      "https://docs.discord.com/developers/resources/audit-log",
+      "https://docs.discord.com/developers/topics/permissions",
+      "https://support.discord.com/hc/en-us/articles/360045093012"
+    ]
+  }
+]
