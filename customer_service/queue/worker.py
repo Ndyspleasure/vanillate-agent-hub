@@ -376,7 +376,7 @@ class Processor:
             manager.touch_outbound(c, cid, now())
             handover.settle_pending(self.db, c, cid, {message_id})
             conv = manager.get(c, cid)
-            if pause and conv["mode"] == "ai":
+            if pause and pause not in rules.SOFT_HANDOFFS and conv["mode"] == "ai":
                 manager.set_mode(self.db, c, cid, "paused", pause, "system:ai")
             self.db.checkpoint_set(c, "last_reply_at", str(now()))
             return "sent"

@@ -78,7 +78,7 @@ def set_mode(
     if (
         mode in ("ai", "human_active")
         and not reason.startswith("unverified")
-        and reason != "admin_during_send"
+        and reason not in ("admin_during_send", "idle_resume")
     ):
         clear_attention(conn, customer_id)
     db.audit(conn, actor, f"mode:{row['mode']}->{mode}", customer_id, reason)

@@ -106,6 +106,13 @@ class ProcessorBase(TempCase):
         with self.db.connect() as c:
             return manager.get(c, "cust_synthetic_1")["mode"]
 
+    def assertSoftHandoff(self):
+        """Pengalihan lunak: admin diberi tanda, tetapi AI tetap menjawab pesan berikutnya."""
+        with self.db.connect() as c:
+            conv = manager.get(c, "cust_synthetic_1")
+        self.assertEqual(conv["mode"], "ai")
+        self.assertEqual(conv["needs_attention"], 1)
+
 
 class AnswerFlow(ProcessorBase):
     def test_grounded_answer_is_sent_once(self):
@@ -167,14 +174,14 @@ class AnswerFlow(ProcessorBase):
         sender = FakeSender()
         self.run_one(FakeOllama(bad), sender)
         self.assertNotIn("99.000", sender.sent[0][1])
-        self.assertEqual(self.mode(), "paused")
+        self.assertSoftHandoff()
 
     def test_no_source_escalates(self):
         self.inbound("Apakah ada diskon kapal pesiar musim dingin?")
         ollama, sender = FakeOllama(self.reply), FakeSender()
         self.run_one(ollama, sender, max_clarifications=0)
         self.assertEqual(ollama.calls, 0)
-        self.assertEqual(self.mode(), "paused")
+        self.assertSoftHandoff()
         self.assertEqual(len(sender.sent), 1)
 
     def test_human_request_and_payment_escalate_without_model(self):
@@ -220,7 +227,7 @@ class AnswerFlow(ProcessorBase):
         self.assertNotIn(
             "password", sender.sent[0][1].lower()
         )  # jawaban berbahaya diganti handoff
-        self.assertEqual(self.mode(), "paused")
+        self.assertSoftHandoff()
 
     def test_media_without_caption_gets_fixed_text_no_model(self):
         p = make_payload("message_received_media.json", "em1", "inm1")
@@ -723,7 +730,7 @@ class ClarifyingQuestions(ProcessorBase):
         self.assertIn("Maksudnya bagaimana ya?", sents[0])
         self.assertIn("tulis teksnya di sini supaya bisa aku cek di database", sents[1])
         self.assertIn("Pertanyaanmu sudah dicatat", sents[2])  # batas habis: ke admin
-        self.assertEqual(self.mode(), "paused")
+        self.assertSoftHandoff()
 
     def test_answer_in_between_resets_the_count(self):
         self.ask("Apakah ada diskon kapal pesiar musim dingin?")
@@ -736,7 +743,7 @@ class ClarifyingQuestions(ProcessorBase):
             "Apakah ada diskon kapal pesiar musim dingin?", max_clarifications=0
         )
         self.assertIn("Pertanyaanmu sudah dicatat", sender.sent[0][1])
-        self.assertEqual(self.mode(), "paused")
+        self.assertSoftHandoff()
 
     def test_model_may_ask_its_own_question_and_it_counts(self):
         vague = json.dumps(
@@ -778,3 +785,44 @@ class ClarifyingQuestions(ProcessorBase):
             )
             with self.assertRaises(BadModelOutput, msg=bad):
                 parse_and_validate(raw, set(), "", 1000)
+
+
+class HandoffDoesNotLockTheAi(ProcessorBase):
+    """Regresi dari uji nyata: setelah satu pesan 'dicatat untuk admin', AI berhenti menjawab selamanya."""
+
+    def test_after_an_unanswerable_question_the_next_answerable_one_is_still_answered(
+        self,
+    ):
+        self.inbound("Apakah ada diskon kapal pesiar musim dingin?")
+        first = FakeSender()
+        self.run_one(FakeOllama(self.reply), first, max_clarifications=0)
+        self.assertIn("Pertanyaanmu sudah dicatat", first.sent[0][1])
+        self.assertSoftHandoff()  # admin diberi tanda, AI tidak dikunci
+
+        self.inbound("Bagaimana cara mengundang bot?")
+        second, ollama = FakeSender(), FakeOllama(self.reply)
+        self.run_one(ollama, second, max_clarifications=0)
+        self.assertEqual(ollama.calls, 1)  # model dipanggil lagi
+        self.assertIn("Buka https://vanillate.id/invite", second.sent[0][1])
+
+    def test_explicit_request_for_a_human_still_holds_the_ai(self):
+        self.inbound("tolong hubungkan ke admin")
+        self.run_one(FakeOllama(self.reply), FakeSender())
+        self.assertEqual(self.mode(), "paused")
+        self.inbound("Bagaimana cara mengundang bot?")
+        ollama, sender = FakeOllama(self.reply), FakeSender()
+        self.run_one(ollama, sender)
+        self.assertEqual((ollama.calls, sender.sent), (0, []))  # tetap diam
+
+    def test_model_judging_payment_or_security_still_holds_the_ai(self):
+        reply = json.dumps(
+            {
+                "answer": "",
+                "source_ids": [],
+                "needs_human": True,
+                "reason": "soal pembayaran",
+            }
+        )
+        self.inbound("Bagaimana cara mengundang bot?")
+        self.run_one(FakeOllama(reply), FakeSender())
+        self.assertEqual(self.mode(), "paused")

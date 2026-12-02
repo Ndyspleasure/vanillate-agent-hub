@@ -98,14 +98,19 @@ def resume_if_idle(db: Database, conn, customer_id: str, idle_seconds: int) -> b
 
     Dicek malas saat pelanggan menulis (tanpa timer atau polling). Yang dilepas: penanganan admin terbukti
     ('admin:*') dan pesan keluar yang tidak bisa dibuktikan milik AI ('unverified*'), karena pada Coexistence
-    pengirim lain selain AI hanyalah admin. Jeda manual (paused) tidak pernah dilepas otomatis.
+    pengirim lain selain AI hanyalah admin. Penahanan sistem karena pelanggan meminta manusia
+    ('needs_human*') ikut dilepas, tetapi tanda perhatian untuk admin TETAP ada. Jeda manual (admin_pause)
+    tidak pernah dilepas otomatis.
     """
     conv = manager.get(conn, customer_id)
-    if (
-        conv is None
-        or conv["mode"] != "human_active"
-        or not (conv["mode_reason"] or "").startswith(("admin:", "unverified"))
-    ):
+    if conv is None:
+        return False
+    reason = conv["mode_reason"] or ""
+    held_by_admin = conv["mode"] == "human_active" and reason.startswith(
+        ("admin:", "unverified")
+    )
+    held_by_system = conv["mode"] == "paused" and reason.startswith("needs_human")
+    if not (held_by_admin or held_by_system):
         return False
     row = conn.execute(
         "SELECT MAX(ts) AS t FROM messages WHERE customer_id=? AND direction='outbound' "

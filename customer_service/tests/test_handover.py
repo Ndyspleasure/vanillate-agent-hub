@@ -440,3 +440,35 @@ class IdleResume(HandoverBase):
             )
         self.customer_writes(idle_hours=2)
         self.assertEqual(self.conv()["mode"], "ai")
+
+
+class IdleResumeOfSystemHold(HandoverBase):
+    HOURS = 3600
+
+    def hold(self):
+        self.inbound("tolong hubungkan ke admin")
+        with self.db.transaction() as c:
+            manager.set_mode(
+                self.db, c, "cust_synthetic_1", "paused", "needs_human", "system:ai"
+            )
+            manager.set_attention(c, "cust_synthetic_1", "needs_human")
+            c.execute(
+                "UPDATE conversations SET mode_changed_at=?",
+                (int(time.time()) - 3 * self.HOURS,),
+            )
+
+    def write(self, hours):
+        p = make_payload("message_received.json", "w1", "wm1", content="Halo lagi")
+        return store.ingest_event(self.db, to_event(p), int(hours * self.HOURS))
+
+    def test_hold_is_released_after_the_quiet_period_but_admin_still_sees_it(self):
+        self.hold()
+        self.write(2)
+        conv = self.conv()
+        self.assertEqual((conv["mode"], conv["mode_reason"]), ("ai", "idle_resume"))
+        self.assertEqual(conv["needs_attention"], 1)  # permintaan manusia tidak hilang
+
+    def test_hold_stays_before_the_quiet_period_ends(self):
+        self.hold()
+        self.write(5)
+        self.assertEqual(self.conv()["mode"], "paused")
