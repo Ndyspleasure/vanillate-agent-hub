@@ -785,6 +785,334 @@
       "expect_docs": [
         "game-sk-invader"
       ]
+    },
+    {
+      "id": "ts-dc-gray",
+      "category": "discord-lanjutan",
+      "question": "Aplikasi Discord ngefreeze layar grey, dari browser masih jalan",
+      "expect_docs": [
+        "discord-advanced-client-isolation"
+      ]
+    },
+    {
+      "id": "ts-dc-wifi",
+      "category": "discord-lanjutan",
+      "question": "Kalau pakai data seluler Discord normal tapi satu Wifi gagal, apa ada masalah DNS?",
+      "expect_docs": [
+        "discord-advanced-network-dns"
+      ]
+    },
+    {
+      "id": "ts-dc-ephemeral",
+      "category": "discord-lanjutan",
+      "question": "User-installed app balas Only you can see this, anggota lain tidak lihat",
+      "expect_docs": [
+        "discord-advanced-external-ephemeral"
+      ]
+    },
+    {
+      "id": "ts-dc-authorized",
+      "category": "discord-lanjutan",
+      "question": "Discord aplikasi cuma ada di Authorized Apps, server tidak melihat di Integrations",
+      "expect_docs": [
+        "discord-advanced-app-scope"
+      ]
+    },
+    {
+      "id": "ts-dc-one-command",
+      "category": "discord-lanjutan",
+      "question": "Cuma satu slash command yang dibatasi untuk role moderator di Integrations",
+      "expect_docs": [
+        "discord-advanced-command-integrations"
+      ]
+    },
+    {
+      "id": "ts-dc-dave",
+      "category": "discord-lanjutan",
+      "question": "Discord klien lawas tidak bisa join voice karena enkripsi DAVE",
+      "expect_docs": [
+        "discord-advanced-voice-dave"
+      ]
+    },
+    {
+      "id": "ts-dc-regions",
+      "category": "discord-lanjutan",
+      "question": "Admin mau mencoba Region Override karena semua orang putus-putus di satu voice channel",
+      "expect_docs": [
+        "discord-advanced-voice-region"
+      ]
+    },
+    {
+      "id": "ts-dc-2004",
+      "category": "discord-lanjutan",
+      "question": "Go Live tampil kode 2004 ke penonton dengan packet loss",
+      "expect_docs": [
+        "discord-advanced-stream-2004"
+      ]
+    },
+    {
+      "id": "ts-dc-1001",
+      "category": "discord-lanjutan",
+      "question": "Sound sharing Discord galat 1001 dan Go Live tetap terbuka tanpa suara",
+      "expect_docs": [
+        "discord-advanced-stream-1001"
+      ]
+    },
+    {
+      "id": "ts-dc-1002",
+      "category": "discord-lanjutan",
+      "question": "Kenapa Krisp menampilkan error 1002 dan suara saya hilang di tengah kata",
+      "expect_docs": [
+        "discord-advanced-mic-1002"
+      ]
+    },
+    {
+      "id": "ts-dc-1003",
+      "category": "discord-lanjutan",
+      "question": "Discord Mic Test bermasalah kode 1003 input mismatch",
+      "expect_docs": [
+        "discord-advanced-mic-1003"
+      ]
+    },
+    {
+      "id": "ts-dc-macos",
+      "category": "discord-lanjutan",
+      "question": "Di Mac Discord tidak bisa mengambil layar dan minta Screen Recording",
+      "expect_docs": [
+        "discord-advanced-mac-screen-recording"
+      ]
+    },
+    {
+      "id": "ts-dc-android",
+      "category": "discord-lanjutan",
+      "question": "Share screen game via HP Android terlihat tetapi suaranya tidak kedengaran",
+      "expect_docs": [
+        "discord-advanced-mobile-screen-share"
+      ]
+    },
+    {
+      "id": "ts-dc-ps5",
+      "category": "discord-lanjutan",
+      "question": "PS5 tidak muncul sebagai opsi transfer voice Discord meski PSN tersambung",
+      "expect_docs": [
+        "discord-advanced-ps-voice"
+      ]
+    },
+    {
+      "id": "ts-dc-xbox",
+      "category": "discord-lanjutan",
+      "question": "Xbox sudah link Gamertag tetapi izin komunikasi menolak Discord Voice",
+      "expect_docs": [
+        "discord-advanced-xbox-voice"
+      ]
+    },
+    {
+      "id": "ts-dc-search",
+      "category": "discord-lanjutan",
+      "question": "Pencarian pesan lama discord hasilnya kosong kalau menambah filter From",
+      "expect_docs": [
+        "discord-advanced-search-scope"
+      ]
+    },
+    {
+      "id": "ts-dc-cdn",
+      "category": "discord-lanjutan",
+      "question": "Link CDN attachment lama Discord balas 403 tetapi file yang baru bisa",
+      "expect_docs": [
+        "discord-advanced-attachment-expired"
+      ]
+    },
+    {
+      "id": "ts-dc-linked",
+      "category": "discord-lanjutan",
+      "question": "Akun sudah terhubung di Connections tapi akses Linked Roles di server Discord belum terbuka",
+      "expect_docs": [
+        "discord-advanced-linked-roles"
+      ]
+    },
+    {
+      "id": "ts-dc-temp",
+      "category": "discord-lanjutan",
+      "question": "Mengapa pengguna Discord langsung keluar setelah disconnect saat join pakai temporary membership?",
+      "expect_docs": [
+        "discord-advanced-temporary-invite"
+      ]
+    },
+    {
+      "id": "ts-dc-highlights",
+      "category": "discord-lanjutan",
+      "question": "Matikan Highlights dari satu server Discord, mention biasa tetap aktif",
+      "expect_docs": [
+        "discord-advanced-highlights"
+      ]
+    },
+    {
+      "id": "ts-dc-limited",
+      "category": "discord-lanjutan",
+      "question": "Banner merah Limited Access muncul, tidak bisa bergabung ke guild baru",
+      "expect_docs": [
+        "discord-advanced-limited-access"
+      ]
+    },
+    {
+      "id": "ts-dc-email",
+      "category": "discord-lanjutan",
+      "question": "Email pemulihan Discord untuk perubahan alamat email yang tidak saya lakukan",
+      "expect_docs": [
+        "discord-advanced-email-changed"
+      ]
+    },
+    {
+      "id": "ts-dc-passkey",
+      "category": "discord-lanjutan",
+      "question": "HP baru tidak menemukan passkey Discord, bagaimana cara masuk?",
+      "expect_docs": [
+        "discord-advanced-passkey"
+      ]
+    },
+    {
+      "id": "ts-vd-10062",
+      "category": "bot-lanjutan",
+      "question": "Vanillate balas Unknown Interaction code 10062 setiap klik tombol lawas",
+      "expect_docs": [
+        "bot-troubleshoot-10062"
+      ]
+    },
+    {
+      "id": "ts-vd-40060",
+      "category": "bot-lanjutan",
+      "question": "Ada 40060 Already Acknowledged di Vanillate, tindakan sudah tercatat atau belum?",
+      "expect_docs": [
+        "bot-troubleshoot-40060"
+      ]
+    },
+    {
+      "id": "ts-vd-50083",
+      "category": "bot-lanjutan",
+      "question": "Vanillate 50083 thread game terarsip saat klik tombol lanjut",
+      "expect_docs": [
+        "bot-troubleshoot-50083"
+      ]
+    },
+    {
+      "id": "ts-vd-50001",
+      "category": "bot-lanjutan",
+      "question": "Vanillate sudah terpasang tapi 50001 Missing Access di thread privat",
+      "expect_docs": [
+        "bot-troubleshoot-50001-50013"
+      ]
+    },
+    {
+      "id": "ts-vd-50007",
+      "category": "bot-lanjutan",
+      "question": "Tiket tidak bisa mengirim private message, muncul Discord 50007 Vanillate",
+      "expect_docs": [
+        "bot-troubleshoot-50007"
+      ]
+    },
+    {
+      "id": "ts-vd-10008",
+      "category": "bot-lanjutan",
+      "question": "Panel lama menyebut Unknown Message 10008, apa yang perlu diperiksa?",
+      "expect_docs": [
+        "bot-troubleshoot-10008-panel"
+      ]
+    },
+    {
+      "id": "ts-vd-greeting",
+      "category": "bot-lanjutan",
+      "question": "Bot Vanillate baru masuk tapi tidak mengirim pesan perkenalan ke server",
+      "expect_docs": [
+        "bot-troubleshoot-no-greeting"
+      ]
+    },
+    {
+      "id": "ts-vd-old-config",
+      "category": "bot-lanjutan",
+      "question": "Kenapa slash pengaturan Vanillate cuma mengarah ke website?",
+      "expect_docs": [
+        "bot-troubleshoot-old-pengaturan"
+      ]
+    },
+    {
+      "id": "ts-vd-release-command",
+      "category": "bot-lanjutan",
+      "question": "Setelah rilis Vanillate semua anggota tidak melihat slash command baru",
+      "expect_docs": [
+        "bot-troubleshoot-deploy-slash"
+      ]
+    },
+    {
+      "id": "ts-vd-verify-role",
+      "category": "bot-lanjutan",
+      "question": "Vanillate menyatakan lulus tapi muncul Role Belum Bisa Diberikan di panel verifikasi",
+      "expect_docs": [
+        "bot-troubleshoot-verification-lulus-role"
+      ]
+    },
+    {
+      "id": "ts-vd-verify-double",
+      "category": "bot-lanjutan",
+      "question": "Ada dua panel Verification Vanillate di satu channel setelah pembaruan",
+      "expect_docs": [
+        "bot-troubleshoot-verification-double-panel"
+      ]
+    },
+    {
+      "id": "ts-vd-xp-vs-exp",
+      "category": "bot-lanjutan",
+      "question": "XP /rank di server berbeda dengan EXP akun Sambung Kata dan Class saya",
+      "expect_docs": [
+        "bot-troubleshoot-level-vs-exp"
+      ]
+    },
+    {
+      "id": "ts-vd-session",
+      "category": "bot-lanjutan",
+      "question": "Setelah game selesai mengapa Hasil terakhir Tebak Lagu dari menu rank hilang?",
+      "expect_docs": [
+        "bot-troubleshoot-rank-session-expired"
+      ]
+    },
+    {
+      "id": "ts-vd-sapa",
+      "category": "bot-lanjutan",
+      "question": "Vanillate.ID mampir voice beberapa detik tiba-tiba dan mention saya",
+      "expect_docs": [
+        "bot-troubleshoot-voice-sapa"
+      ]
+    },
+    {
+      "id": "ts-vd-voice-timeout",
+      "category": "bot-lanjutan",
+      "question": "Saat tebakan lagu, status voice Discord terkirim tetapi alamat server voice tidak datang",
+      "expect_docs": [
+        "bot-troubleshoot-lagu-voice-timeout"
+      ]
+    },
+    {
+      "id": "ts-vd-faq",
+      "category": "bot-lanjutan",
+      "question": "Mengapa isi FAQ di website berbeda dari FAQ Pusat Bantuan bot Discord?",
+      "expect_docs": [
+        "bot-troubleshoot-faq-web-vs-bot"
+      ]
+    },
+    {
+      "id": "ts-vd-apply",
+      "category": "bot-lanjutan",
+      "question": "Selesai menyimpan Dashboard Vanillate muncul APPLY_FAILED, apa artinya?",
+      "expect_docs": [
+        "bot-troubleshoot-dashboard-apply-failed"
+      ]
+    },
+    {
+      "id": "ts-vd-scope",
+      "category": "bot-lanjutan",
+      "question": "Vanillate tidak bisa dipakai, cek yang lebih dahulu perangkat, channel, server, atau layanan Discord?",
+      "expect_docs": [
+        "bot-troubleshoot-scope-matrix"
+      ]
     }
   ]
 }

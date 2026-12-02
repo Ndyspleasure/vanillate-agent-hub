@@ -1,16 +1,25 @@
 # Knowledge base Vanillate.ID
 
-Paket bantuan berbahasa Indonesia untuk LLM lokal. Riset diperiksa pada 2 Desember 2026 memakai kode, dokumentasi, dan FAQ resmi. Setiap artikel menjawab satu masalah dan menyertakan variasi pertanyaan serta rujukan. Nilai bawaan yang dapat berubah dijelaskan sesuai konteksnya.
+Paket bantuan berbahasa Indonesia untuk LLM lokal dengan 340 artikel dan 902 variasi pertanyaan. Riset diperiksa pada 2 Desember 2026 memakai kode, dokumentasi, dan FAQ resmi. Setiap artikel menjawab satu masalah dan menyertakan variasi pertanyaan serta rujukan. Nilai bawaan yang dapat berubah dijelaskan sesuai konteksnya.
 
 | Bidang | Artikel |
 |---|---:|
 | Game Hub, Sambung Kata, dan game Discord | 59 |
 | Troubleshooting Discord | 53 |
+| Troubleshooting Discord lanjutan | 23 |
+| Troubleshooting Vanillate.ID lanjutan | 18 |
 | Onboarding, tiket, akun, privasi, dan Vani Poin | 48 |
 | Dashboard, Server Hub dan izin bot | 44 |
 | Social Hub, Share Server, Showcase, Match, dan Vani | 43 |
 | Discord Activity, UNO Activity, dan Vanillate Dungeon Solo/Party | 35 |
 | Website, katalog, jalur bantuan, dan Partnership | 17 |
+
+## Troubleshooting lanjutan
+
+- `entries/discord_troubleshooting.json` mencakup diagnosis klien dan jaringan, aplikasi yang dipasang ke akun atau server, izin command, persyaratan voice DAVE, kode audio dan streaming, PlayStation dan Xbox, pencarian, lampiran lama, dan pemulihan akun.
+- `entries/bot_troubleshooting.json` mencakup kode galat Discord yang terlihat ketika memakai Vanillate.ID, alur konfigurasi lama, panel Verification, perbedaan `/rank` dan EXP Sambung Kata, kartu hasil sementara, Sapa Voice, Tebak Lagu, dan penerapan Dashboard.
+
+Untuk gangguan yang sedang berlangsung, cek status langsung dan bandingkan cakupan gejala pada perangkat, channel, atau server. [Discord Status](https://discordstatus.com/) · [Support Vanillate](https://vanillate.id/support/)
 
 ## Mengekspor paket
 
@@ -36,7 +45,7 @@ Ulangi uji tanpa menyentuh knowledge atau SQLite layanan. Perintah ini menguji p
 python knowledge_pack/eval/check_with_hub.py --hub-root . --markdown data/customer-service/review/vanillate-knowledge/markdown
 ```
 
-Baseline kode mengikuti Hub `3143791`, bot `8ff4ecc`, website `68033f0`, dan Vanillate Match `7aca8a9`. Retrieval diuji pada SQLite FTS5 bawaan Hub. Kualitas balasan Ollama di komputer Founder, isi CMS aktif, ketersediaan fitur produksi, saldo, dan konfigurasi server individual masih perlu diperiksa melalui sumber atau jalur support yang sesuai. [Hub](https://github.com/Ndyspleasure/vanillate-agent-hub/tree/31437912780c2dcb2469ccd2eec19216c1b82db2/customer_service) · [Bot](https://github.com/Ndyspleasure/Vanillate.ID/tree/8ff4ecc739dcf53745653bd40ad07c9c337be3ec) · [Website](https://github.com/Ndyspleasure/vanillate-website/tree/68033f0202cac94dec949d6f8970a5e7cf884c90) · [Match](https://github.com/Ndyspleasure/AnonymousBotDiscord/tree/7aca8a95f9771d3d0b96b21a9bc3e25b514b0c24)
+Baseline kode mengikuti Hub `c1123fa`, bot `8ff4ecc`, website `68033f0`, dan Vanillate Match `7aca8a9`. Retrieval diuji pada SQLite FTS5 bawaan Hub. Kualitas balasan Ollama di komputer Founder, isi CMS aktif, ketersediaan fitur produksi, saldo, dan konfigurasi server individual masih perlu diperiksa melalui sumber atau jalur support yang sesuai. [Hub](https://github.com/Ndyspleasure/vanillate-agent-hub/tree/c1123fae0fbda1a64de947a72aedd0a076fe6930/customer_service) · [Bot](https://github.com/Ndyspleasure/Vanillate.ID/tree/8ff4ecc739dcf53745653bd40ad07c9c337be3ec) · [Website](https://github.com/Ndyspleasure/vanillate-website/tree/68033f0202cac94dec949d6f8970a5e7cf884c90) · [Match](https://github.com/Ndyspleasure/AnonymousBotDiscord/tree/7aca8a95f9771d3d0b96b21a9bc3e25b514b0c24)
 
 ## Memakai JSONL di agen LLM lain
 

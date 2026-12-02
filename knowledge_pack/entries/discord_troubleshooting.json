@@ -1,0 +1,331 @@
+[
+  {
+    "id": "discord-advanced-client-isolation",
+    "title": "Discord macet atau layar abu-abu di satu aplikasi",
+    "questions": [
+      "Discord layar grey terus, tapi Discord web bisa dibuka",
+      "Discord blank cuma di aplikasi desktop, apa yang harus dicek?",
+      "Aplikasi nge-freeze sementara browser masih bisa chat"
+    ],
+    "answer": "Buka Discord melalui browser resmi dengan akun dan channel yang sama. Bila browser normal dan aplikasi desktop macet, tutup Discord sepenuhnya lalu buka lagi, periksa pembaruan, dan uji dengan pengaturan akselerasi perangkat keras bila masalah muncul saat merender video. Bila browser juga macet pada jaringan yang sama, coba jaringan lain yang diizinkan dan cek Discord Status. Catat perangkat, versi aplikasi, dan langkah yang memicu layar abu-abu.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/31623498041623-Discord-Troubleshooting-Guide",
+      "https://discordstatus.com/"
+    ]
+  },
+  {
+    "id": "discord-advanced-network-dns",
+    "title": "Membedakan DNS dan gangguan jaringan ketika Discord hanya gagal di Wi-Fi",
+    "questions": [
+      "Discord jalan pakai data seluler tapi Wi-Fi rumah gagal login",
+      "Gambar dan update Discord gagal di satu jaringan, perlu cek DNS?",
+      "Discord cuma error di Wi-Fi kampus atau kantor"
+    ],
+    "answer": "Bandingkan aplikasi atau browser yang sama di Wi-Fi dan jaringan lain yang diizinkan. Jika masalah mengikuti Wi-Fi untuk beberapa perangkat, periksa akses umum, router, dan pembatasan jaringan bersama pengelolanya. DNS layak ditelusuri bila pemuatan domain atau media Discord gagal pada jaringan itu. Catat pengaturan awal sebelum mengikuti panduan DNS resmi agar mudah dipulihkan. Gunakan pengelola jaringan untuk jaringan sekolah atau kantor.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/360034366151-Changing-Your-DNS-Provider",
+      "https://support.discord.com/hc/en-us/articles/360033930671-Images-Not-Loading-and-Other-Connection-Errors",
+      "https://support.discord.com/hc/en-us/articles/31623498041623-Discord-Troubleshooting-Guide"
+    ]
+  },
+  {
+    "id": "discord-advanced-external-ephemeral",
+    "title": "Balasan aplikasi eksternal hanya terlihat sendiri",
+    "questions": [
+      "Mengapa slash command muncul Only you can see this?",
+      "Bot user install membalas privat sejak Use External Apps dimatikan",
+      "Saya bisa pakai aplikasi eksternal tetapi teman tidak melihat jawabannya"
+    ],
+    "answer": "Ada dua kemungkinan. Sebuah command memang dapat memilih balasan privat. Khusus aplikasi yang ditambahkan ke akun pengguna, Discord juga membatasi balasan publik ketika izin Use External Apps dimatikan pada server atau channel. Admin dapat memeriksa izin efektif role dan channel. Izin Use Application Commands mengatur penggunaan command dan punya fungsi berbeda. Jika hanya satu command selalu privat, periksa dokumentasi aplikasinya.",
+    "sources": [
+      "https://support-apps.discord.com/hc/en-us/articles/26501864012951-Moderating-Apps-on-Discord",
+      "https://support-apps.discord.com/hc/en-us/articles/26593412574359-How-to-Use-Apps"
+    ]
+  },
+  {
+    "id": "discord-advanced-app-scope",
+    "title": "Aplikasi muncul di Authorized Apps tetapi hilang dari Integrations",
+    "questions": [
+      "Selesai authorize bot tapi tidak muncul di member list server",
+      "Apa beda tambah app ke akun dengan Add to Server?",
+      "Kenapa aplikasi cuma terlihat di daftar Authorized Apps?"
+    ],
+    "answer": "Periksa tempat pemasangannya. Aplikasi yang ditambahkan ke akun muncul di User Settings → Authorized Apps. Aplikasi yang ditambahkan ke server muncul di Server Settings → Integrations → Bots and Apps dan dapat muncul di daftar anggota. Jika aplikasi memang mendukung pemasangan ke server, pemilik atau pemegang Manage Server dapat memilih server tujuan ketika menambahkan aplikasi. Cabut otorisasi dari tempat yang sesuai jika salah memilih.",
+    "sources": [
+      "https://support-apps.discord.com/hc/en-us/articles/26592957841303-How-to-Discover-and-Add-Apps",
+      "https://support-apps.discord.com/hc/en-us/articles/26501864012951-Moderating-Apps-on-Discord"
+    ]
+  },
+  {
+    "id": "discord-advanced-command-integrations",
+    "title": "Satu command dibatasi oleh pengaturan aplikasi Discord",
+    "questions": [
+      "Kenapa satu slash command hilang padahal command bot yang lain ada?",
+      "Integrations menyembunyikan command dari role tertentu",
+      "Apa beda izin Use Application Commands dan pembatas per command?"
+    ],
+    "answer": "Coba command yang sama dengan akun lain yang memiliki role pembanding dan di channel lain yang diizinkan. Admin dapat memeriksa Use Application Commands pada role dan channel, lalu membuka Server Settings → Integrations, memilih aplikasi, dan memeriksa batas role, anggota, atau channel pada command yang bermasalah. Izin bot untuk mengirim pesan dan batas penggunaan command perlu diperiksa sesuai gejalanya.",
+    "sources": [
+      "https://support-apps.discord.com/hc/en-us/articles/26501864012951-Moderating-Apps-on-Discord",
+      "https://support.discord.com/hc/en-us/articles/10543994968087-Channel-Permissions-Settings-101"
+    ]
+  },
+  {
+    "id": "discord-advanced-voice-dave",
+    "title": "Voice dan Go Live ditolak karena versi klien atau enkripsi DAVE",
+    "questions": [
+      "Discord bilang update required untuk join voice",
+      "Kenapa client lama tidak bisa masuk panggilan terenkripsi DAVE?",
+      "Ada error end-to-end encryption saat mau nonton Go Live"
+    ],
+    "answer": "Perbarui aplikasi Discord dari sumber resmi dan ulangi panggilan. Pada browser, perbarui browser dan sistem operasi atau uji dengan aplikasi Discord terbaru. Discord mewajibkan dukungan enkripsi end-to-end untuk voice, video, dan Go Live. Jika pengguna bisa bergabung tetapi hanya bot audio yang gagal, catat versi klien dan pesan galat lalu laporkan ke pengembang bot. Dukungan DAVE pada bot adalah urusan implementasi bot.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/38025123604631-Minimum-Client-Version-Requirements-for-Voice-Chat",
+      "https://support.discord.com/hc/en-us/articles/115001310031-Voice-Connection-Errors"
+    ]
+  },
+  {
+    "id": "discord-advanced-voice-region",
+    "title": "Voice putus hanya pada satu channel dan Region Override",
+    "questions": [
+      "Kenapa suara putus-putus hanya di satu voice room?",
+      "Bagaimana admin tes Region Override voice Discord?",
+      "Apakah region voice bisa diganti tanpa ubah seluruh server?"
+    ],
+    "answer": "Bandingkan satu voice channel yang bermasalah dengan channel lain atau panggilan DM. Bila banyak peserta terpengaruh hanya pada satu channel, admin yang mengelolanya dapat mencoba Region Override sementara di pengaturan channel suara dan meminta semua peserta menguji ulang. Catat region awal agar bisa dikembalikan jika tidak membantu. Bila hanya satu peserta terpengaruh di banyak channel, bandingkan jaringan dan perangkat peserta itu.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/1500007645701-Voice-Regions-on-Discord-FAQ",
+      "https://support.discord.com/hc/en-us/articles/115001310031-Voice-Connection-Errors",
+      "https://support.discord.com/hc/en-us/articles/360045138471-Discord-Voice-and-Video-Troubleshooting-Guide"
+    ]
+  },
+  {
+    "id": "discord-advanced-stream-2004",
+    "title": "Discord Go Live error 2004 dan paket hilang",
+    "questions": [
+      "Discord screenshare keluar kode 2004 packet loss",
+      "Go Live buram dan error 2004, cek apa?",
+      "Penonton melihat stream patah-patah dan kode 2004"
+    ],
+    "answer": "Kode 2004 menunjuk kehilangan paket saat streaming. Turunkan resolusi atau frame rate Go Live, hentikan unggahan besar sementara, lalu coba lagi di koneksi stabil. Jika banyak penonton melihat stream yang sama tersendat, mulai pemeriksaan pada koneksi pengirim. Jika hanya satu penonton bermasalah, bandingkan koneksi dan perangkat penonton. Catat kode, siapa yang terdampak, serta kualitas stream sebelum dan sesudah tes.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/30952914470807-Discord-Audio-and-Video-Error-Codes-Troubleshooting-Guide",
+      "https://support.discord.com/hc/en-us/articles/360040816151-Go-Live-and-Screen-Share"
+    ]
+  },
+  {
+    "id": "discord-advanced-stream-1001",
+    "title": "Kode 1001 saat Go Live tidak menangkap suara aplikasi",
+    "questions": [
+      "Discord error 1001 sound sharing",
+      "Layar Go Live tampil tapi audio aplikasi tidak masuk dan kode 1001 muncul",
+      "Share screen tanpa suara karena soundshare grant access"
+    ],
+    "answer": "Saat memulai stream, lihat apakah sistem meminta akses untuk membagikan suara aplikasi. Beri akses melalui dialog resmi sistem, pilih ulang jendela aplikasi, lalu mulai stream baru. Pastikan kombinasi perangkat dan klien mendukung audio capture. Discord mendokumentasikan dukungan pada aplikasi Windows, aplikasi macOS, Chrome, dan klien seluler yang kompatibel. Untuk macOS, periksa syarat versi dan izin sistem pada panduan khusus.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/30952914470807-Discord-Audio-and-Video-Error-Codes-Troubleshooting-Guide",
+      "https://support.discord.com/hc/en-us/articles/360040816151-Go-Live-and-Screen-Share",
+      "https://support.discord.com/hc/en-us/articles/1500006741102-macOS-Screen-Share-with-Audio"
+    ]
+  },
+  {
+    "id": "discord-advanced-mic-1002",
+    "title": "Kode 1002 atau Noise Suppression/Krisp membuat mic terpotong",
+    "questions": [
+      "Discord muncul noise canceller error 1002",
+      "Mic bersuara robot setelah nyalakan Krisp",
+      "Awal dan akhir kata hilang sejak noise suppression aktif"
+    ],
+    "answer": "Di User Settings → Voice & Video, lakukan Mic Test dengan mikrofon yang benar. Matikan Noise Suppression atau Krisp sementara dan bandingkan rekaman pendek yang sama. Jika suara baru normal setelah dimatikan, periksa tingkat input, perangkat, dan fitur penghilang bising lain pada sistem atau headset sebelum menguji ulang Krisp. Untuk 1002 yang terus muncul, catat versi aplikasi dan perangkat audio.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/30952914470807-Discord-Audio-and-Video-Error-Codes-Troubleshooting-Guide",
+      "https://support.discord.com/hc/en-us/articles/360045138471-Discord-Voice-and-Video-Troubleshooting-Guide"
+    ]
+  },
+  {
+    "id": "discord-advanced-mic-1003",
+    "title": "Kode 1003, level input rendah, dan pengujian mikrofon",
+    "questions": [
+      "Discord audio input rate mismatch error 1003",
+      "Mic kepotong dan Mic Test tidak menangkap suara normal",
+      "Bagaimana cek error 1003 saat Discord Voice?"
+    ],
+    "answer": "Buka Voice & Video dan pilih perangkat Input yang sebenarnya dipakai, lalu jalankan Mic Test. Periksa level input pada pengaturan audio sistem dan bandingkan perangkat lain bila tersedia. Jika mikrofon bekerja di aplikasi lain tetapi gagal khusus Discord, catat kode 1003 serta tipe perangkat, lalu ikuti panduan audio resmi. Jangan mengganti banyak pengaturan sekaligus agar hasil tes bisa dibandingkan.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/30952914470807-Discord-Audio-and-Video-Error-Codes-Troubleshooting-Guide",
+      "https://support.discord.com/hc/en-us/articles/360045138471-Discord-Voice-and-Video-Troubleshooting-Guide"
+    ]
+  },
+  {
+    "id": "discord-advanced-mac-screen-recording",
+    "title": "Akses Screen Recording macOS untuk Discord",
+    "questions": [
+      "Share screen di Mac hitam karena izin Screen Recording",
+      "Discord macOS tidak menampilkan pilihan jendela untuk Go Live",
+      "Go Live Mac minta Screen and System Audio Recording"
+    ],
+    "answer": "Buka pengaturan Privacy & Security macOS dan cari izin perekaman layar atau perekaman layar dan audio sistem. Beri izin untuk aplikasi Discord yang sedang digunakan, tutup dan buka kembali jika diminta, lalu coba membagikan satu jendela biasa. Untuk gambar normal tetapi suara aplikasi hilang, cek juga kompatibilitas audio share macOS.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/26459694693783-How-to-Screen-Share-on-MacOS",
+      "https://support.discord.com/hc/en-us/articles/1500006741102-macOS-Screen-Share-with-Audio",
+      "https://support.discord.com/hc/en-us/articles/360040816151-Go-Live-and-Screen-Share"
+    ]
+  },
+  {
+    "id": "discord-advanced-mobile-screen-share",
+    "title": "Screen share Discord di Android atau iOS tidak ada suara",
+    "questions": [
+      "Kenapa screenshare HP tidak mengirim audio game?",
+      "Discord live layar Android lancar tapi aplikasi yang dibagikan bisu",
+      "Layar aplikasi tertentu hitam saat screenshare mobile"
+    ],
+    "answer": "Mulai berbagi layar dari voice Discord dan setujui prompt berbagi layar sistem. Uji dengan aplikasi biasa untuk membedakan masalah izin sistem dari batas aplikasi sumber. Discord mendokumentasikan audio share Android pada Android 10 atau lebih baru, dengan pengecualian untuk aplikasi yang membatasi penangkapan suara. Aplikasi yang melindungi konten bisa membatasi gambar. Jika Discord meminta izin atau konfirmasi, ikuti dialog resmi di perangkat.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/360058862134--Mobile-Screenshare-FAQ",
+      "https://support.discord.com/hc/en-us/articles/360040816151-Go-Live-and-Screen-Share"
+    ]
+  },
+  {
+    "id": "discord-advanced-ps-voice",
+    "title": "Voice Discord di PlayStation tidak muncul atau gagal ditransfer",
+    "questions": [
+      "Di PS5 tidak ada pilihan gabung Discord voice",
+      "Discord sudah link PSN tapi opsi Join on PlayStation hilang",
+      "Transfer voice Discord ke PlayStation gagal"
+    ],
+    "answer": "Perbarui perangkat lunak PS5 dan periksa koneksi PlayStation Network di User Settings → Connections Discord. Pastikan akun PSN yang terhubung sama dengan yang dipakai pada konsol. Coba panggilan voice dari perangkat asal sebelum memilih Join on PlayStation atau membuka Discord dari antarmuka yang didukung PS5. Catat pesan galat transfer dan konsol yang digunakan bila panggilan pada perangkat asal normal.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/4419534960919-Discord-and-PlayStation-Network-Connection-FAQ",
+      "https://support.discord.com/hc/en-us/articles/38025123604631-Minimum-Client-Version-Requirements-for-Voice-Chat"
+    ]
+  },
+  {
+    "id": "discord-advanced-xbox-voice",
+    "title": "Voice Discord di Xbox gagal tersambung meski akun terhubung",
+    "questions": [
+      "Xbox tidak menampilkan voice Discord padahal GamerTag sudah ditautkan",
+      "Panggilan Discord tidak bisa ditransfer ke Xbox",
+      "Xbox Discord voice tertolak karena parental controls"
+    ],
+    "answer": "Cek pembaruan Xbox dan periksa bahwa akun Xbox yang dipasangkan adalah akun pada konsol. Akun yang ditautkan pada versi lama mungkin perlu ditautkan ulang sesuai panduan Discord. Uji panggilan sebelum dipindahkan ke Xbox dan periksa pengaturan privasi atau izin komunikasi akun Xbox bila akses ditolak. Simpan pesan galat untuk support Discord atau Xbox sesuai tahap yang gagal.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/360003953831-Discord-and-Xbox-Connection-FAQ",
+      "https://support.discord.com/hc/en-us/articles/38025123604631-Minimum-Client-Version-Requirements-for-Voice-Chat"
+    ]
+  },
+  {
+    "id": "discord-advanced-search-scope",
+    "title": "Pencarian pesan Discord kosong karena filter atau lokasi",
+    "questions": [
+      "Search Discord error, chat lama tidak muncul pakai in:",
+      "Kenapa hasil pencarian Discord kosong hanya saat filter From?",
+      "Bagaimana cari lampiran lama dari bot di Discord?"
+    ],
+    "answer": "Buka server atau DM tempat pesan dikirim. Uji kata yang pasti ada pada pesan yang terlihat, lalu tambah satu filter seperti In, From, Before, After, atau Has dari saran Discord. Cek hak melihat channel dan membaca riwayat. Jika pesan terlihat langsung tetapi hasil pencarian kosong tanpa filter, bandingkan klien web atau perangkat lain dan catat contoh pesan yang bisa dilihat.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/115000468588-How-to-Use-Search-on-Discord",
+      "https://support.discord.com/hc/en-us/articles/10543994968087-Channel-Permissions-Settings-101",
+      "https://support.discord.com/hc/en-us/articles/31623498041623-Discord-Troubleshooting-Guide"
+    ]
+  },
+  {
+    "id": "discord-advanced-attachment-expired",
+    "title": "Tautan lampiran Discord lama gagal, pesan baru masih normal",
+    "questions": [
+      "URL CDN Discord foto lama 403 atau expired",
+      "Link attachment Discord putus saat dibuka dari luar server",
+      "Kenapa link file yang disalin dari Discord sebelumnya sekarang tidak bisa dibuka?"
+    ],
+    "answer": "Kembali ke pesan asli di channel atau DM yang bisa diakses dan coba buka lampiran dari sana. Bila pesan atau lampiran sudah dihapus atau akses channel berubah, minta pengirim membagikan ulang lewat jalur yang sesuai. Tautan CDN yang disalin dapat punya masa berlaku sehingga URL lama yang gagal sendiri belum membuktikan Discord sedang gangguan. Jika lampiran baru juga gagal, bandingkan perangkat dan jaringan.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/25444343291031-File-Attachments-FAQ",
+      "https://support.discord.com/hc/en-us/articles/360033930671-Images-Not-Loading-and-Other-Connection-Errors",
+      "https://docs.discord.com/developers/reference#signed-attachment-cdn-urls"
+    ]
+  },
+  {
+    "id": "discord-advanced-linked-roles",
+    "title": "Linked Role Discord tidak didapat setelah menghubungkan akun",
+    "questions": [
+      "Sudah connect akun tapi Linked Role tetap terkunci",
+      "Di mana menu Linked Roles untuk role verifikasi komunitas?",
+      "Kenapa role channel meminta Connections padahal saya sudah login Discord?"
+    ],
+    "answer": "Buka User Settings → Connections untuk mengecek akun yang dihubungkan, lalu buka Linked Roles pada menu server dan lihat persyaratan role yang diminta. Koneksi yang terpasang perlu memenuhi kriteria role tersebut. Bila persyaratan terlihat sudah terpenuhi, kirim nama role dan tampilan syarat ke admin server. Jangan kirim password atau token layanan yang ditautkan.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/8063233404823-Connections-Linked-Roles-Community-Members",
+      "https://support.discord.com/hc/en-us/articles/10388356626711-Connections-Linked-Roles-Admins"
+    ]
+  },
+  {
+    "id": "discord-advanced-temporary-invite",
+    "title": "Anggota keluar setelah putus koneksi karena undangan sementara",
+    "questions": [
+      "Member Discord hilang setelah logout padahal tidak di-kick",
+      "Apa arti Grant Temporary Membership di link invite?",
+      "Undangan temporary membership membuat member harus join ulang"
+    ],
+    "answer": "Periksa apakah undangan dibuat dengan Grant Temporary Membership. Discord dapat mengeluarkan anggota sementara setelah mereka putus koneksi jika belum mendapat role. Jika keanggotaan seharusnya permanen, moderator dapat mengirim undangan yang sesuai atau memberi role sesuai aturan server. Bandingkan riwayat moderasi bila tidak yakin penyebabnya.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/208866998-Invites-101",
+      "https://support.discord.com/hc/en-us/articles/214836687-Discord-Roles-and-Permissions"
+    ]
+  },
+  {
+    "id": "discord-advanced-highlights",
+    "title": "Notifikasi Highlights tetap muncul tanpa mention langsung",
+    "questions": [
+      "Mengapa Discord mengirim Highlights padahal tidak di-mention?",
+      "Cara mematikan notifikasi highlight Discord cuma dari satu server",
+      "Notifikasi role dan @everyone beda dengan Highlights?"
+    ],
+    "answer": "Buka pengaturan notifikasi server yang mengirim alert. Periksa pengaturan Highlights dan pengaturan untuk menekan @everyone, @here, atau mention role secara terpisah. Untuk satu channel, cek override notifikasinya. Pada ponsel, sistem operasi juga menentukan cara banner atau suara muncul. Mulai dari satu server dan uji agar notifikasi server lain tetap sesuai kebutuhan.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/5304469213079-Highlights-Notifications",
+      "https://support.discord.com/hc/en-us/articles/215253258-Notifications-Settings-101",
+      "https://support.discord.com/hc/en-us/articles/218892547--Mobile-Notifications-Settings-101"
+    ]
+  },
+  {
+    "id": "discord-advanced-limited-access",
+    "title": "Banner merah Limited Access Discord mencegah undangan dan DM baru",
+    "questions": [
+      "Discord bilang Limited Access atau something looks off with your account",
+      "Akun bisa buka server lama tapi tidak bisa join server baru atau mulai DM",
+      "Bagaimana menindaklanjuti Regain Access Discord?"
+    ],
+    "answer": "Periksa banner resmi di klien Discord. Limited Access dapat membatasi bergabung ke server baru dan memulai DM. Gunakan jalur Regain Access dari notifikasi Discord atau hubungi Discord Support dari situs resmi. Jika ada tanda akun diambil alih, amankan akun dengan prosedur akun kompromi. Hindari tautan pemulihan dari DM yang mengaku staf dan jangan kirim password, OTP, atau backup code.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/6461420677527-Limited-Access-FAQ",
+      "https://support.discord.com/hc/en-us/articles/24160905919511-My-Discord-Account-was-Hacked-or-Compromised"
+    ]
+  },
+  {
+    "id": "discord-advanced-email-changed",
+    "title": "Email Discord diganti orang lain dan perlu pemulihan akun",
+    "questions": [
+      "Saya dapat email Discord alamat saya diganti padahal bukan saya",
+      "Link Discord Email Address changed untuk balikin email akun",
+      "Pemulihan email Discord yang diganti hacker gagal"
+    ],
+    "answer": "Ikuti panduan resmi Discord untuk pemberitahuan perubahan alamat email. Jika pesan asli memiliki tautan pemulihan yang masih berlaku, pastikan alamat menuju domain Discord yang resmi, lalu ikuti langkah di sana. Jika tidak bisa dipulihkan atau tautan kedaluwarsa, gunakan formulir akun kompromi Discord. Setelah mendapat akses kembali, cek metode login dan akses aplikasi yang tidak dikenal.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/27299669812375-My-Discord-Email-was-Changed-and-I-Want-to-Undo-It",
+      "https://support.discord.com/hc/en-us/articles/24160905919511-My-Discord-Account-was-Hacked-or-Compromised"
+    ]
+  },
+  {
+    "id": "discord-advanced-passkey",
+    "title": "Passkey atau security key Discord ditolak saat masuk",
+    "questions": [
+      "Discord passkey tidak muncul setelah ganti HP",
+      "Security key Discord gagal dipakai, masih bisa login?",
+      "Discord minta biometric lama untuk passwordless login"
+    ],
+    "answer": "Cek perangkat atau pengelola kata sandi yang menyimpan passkey dan pilih opsi login alternatif resmi yang masih bisa digunakan. Jika masih masuk di perangkat tepercaya, periksa pengaturan autentikasi akun sebelum menghapus passkey yang rusak dan mendaftarkannya ulang. Pertahankan metode pemulihan yang masih berfungsi. Jangan bagikan kunci, kode MFA, atau backup code kepada orang lain.",
+    "sources": [
+      "https://support.discord.com/hc/en-us/articles/25966860846231-Security-Keys-Passkeys-and-Passwordless-Login-on-Discord",
+      "https://support.discord.com/hc/en-us/articles/360057027354-How-to-Log-In-to-your-Discord-Account"
+    ]
+  }
+]

@@ -1,8 +1,8 @@
 {
-  "draft_documents_validated": 299,
+  "draft_documents_validated": 340,
   "draft_documents_indexed": 0,
-  "total": 98,
-  "passed": 98,
+  "total": 139,
+  "passed": 139,
   "by_category": {
     "dashboard": "9/9",
     "server": "5/5",
@@ -14,7 +14,9 @@
     "wallet": "5/5",
     "game": "17/17",
     "discord": "22/22",
-    "diagnosis": "3/3"
+    "diagnosis": "3/3",
+    "discord-lanjutan": "23/23",
+    "bot-lanjutan": "18/18"
   },
   "failures": [],
   "forbidden_doc_hits": []
