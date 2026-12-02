@@ -30,6 +30,11 @@ CLARIFY_TEXTS = (
 )
 
 
+# Pengalihan "lunak": admin diberi tanda perhatian, tetapi AI tetap menjawab pertanyaan berikutnya.
+# Pengalihan "keras" (pelanggan minta manusia, atau model menilai soal pembayaran/keamanan) menahan AI.
+SOFT_HANDOFFS = frozenset(
+    {"needs_human:no_source", "needs_human:unclear", "needs_human:bad_output"}
+)
 CLARIFY_MARK = (
     "[klarifikasi] "  # hanya di catatan draf lokal, tidak pernah dikirim ke pelanggan
 )

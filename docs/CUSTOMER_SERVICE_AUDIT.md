@@ -169,6 +169,13 @@ Tangkapan tersanitasi dari `message.received` nyata (2026-12-02) menunjukkan ben
 - **Risiko yang diterima:** dokumen yang salah atau usang (harga, jadwal, kebijakan) langsung dijawab ke pelanggan tanpa peringatan. Pagar yang tersisa: AI hanya boleh menjawab dari konteks, tautan dan harga di jawaban harus ada di sumber, dan tidak ada sumber berarti klarifikasi lalu admin.
 - Berkas lama berstatus `draft` di folder knowledge sekarang ikut aktif. Periksa dengan `findstr /s /m /c:"status: draft" data\customer-service\knowledge\*.md` sebelum memperbarui layanan.
 
+### 5.16 Temuan uji nyata: satu pengalihan mengunci AI selamanya
+
+- Uji `allowlist` pertama (tangkapan layar WhatsApp Founder): setelah satu balasan "dicatat untuk ditinjau admin", tiga pertanyaan berikutnya (yang seharusnya terjawab) tidak dibalas sama sekali. Penyebab: setiap pengalihan mengubah percakapan ke `paused`, dan hanya `cli resume` yang membukanya. Ini bertentangan dengan keputusan produk "AI menjawab dulu sebisanya, handover baru berjalan saat admin membalas".
+- Perbaikan: **pengalihan lunak** (`needs_human:no_source`, `:unclear`, `:bad_output`) hanya menyalakan tanda perhatian untuk admin, mode tetap `ai`. **Pengalihan keras** (pelanggan minta manusia, atau model menilai soal pembayaran/keamanan) tetap menahan AI, tetapi kini ikut dilepas oleh `CS_HUMAN_IDLE_RESUME_HOURS`; tanda perhatian tetap ada sehingga permintaan manusia tidak hilang. Jeda manual (`admin_pause`) tetap tidak pernah dilepas otomatis.
+- Bukti kode tertinggal: balasan pengalihan pada tangkapan layar tidak berlabel AI, artinya layanan di PC berjalan dengan versi sebelum label AI (PR #9).
+- Pelajaran: kegagalan seperti ini hanya terlihat pada percakapan berurutan dengan pengiriman nyata; tes satu pesan tidak menangkapnya. Tes regresi kini mengirim dua pertanyaan berurutan.
+
 ## 6. Risiko yang belum selesai
 
 1. **Integrasi belum terbukti pada payload nyata.** Seluruh bukti handover memakai fixture sintetis. Jika webhook nyata tidak memuat `sender_type` (sesuai dokumentasi), semua pesan keluar non-AI menjeda AI, yang aman tetapi bisa menjeda terlalu sering (mis. pesan lewat API pihak lain, broadcast).

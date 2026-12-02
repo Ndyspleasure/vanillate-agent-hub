@@ -73,12 +73,12 @@ class AnswerSafety(ProcessorBase):
             )
             _, sender = self.run_with("Bagaimana cara mengundang bot?", reply)
             self.assertNotIn(fake, [m[1] for m in sender.sent])
-            self.assertEqual(self.mode(), "paused")
+            self.assertSoftHandoff()
 
     def test_irrelevant_question_never_reaches_model(self):
         ollama, sender = self.run_with("resep nasi goreng enak", self.reply)
         self.assertEqual(ollama.calls, 0)
-        self.assertEqual(self.mode(), "paused")
+        self.assertSoftHandoff()
 
     def test_model_may_decline_with_needs_human(self):
         reply = json.dumps(
