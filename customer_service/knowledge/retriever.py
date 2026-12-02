@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import datetime
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -26,7 +25,7 @@ class Hit:
 
 
 def reindex(db: Database, root: Path) -> dict:
-    """Indeks ulang dokumen approved yang berubah; hapus yang tidak lagi approved."""
+    """Indeks ulang dokumen aktif yang berubah; hapus yang sudah tidak aktif (dihapus, diawali _, atau retired)."""
     docs, errors = load_all(root)
     approved = {d.path: d for d in docs if d.status == "approved"}
     stats = {"indexed": 0, "unchanged": 0, "removed": 0, "errors": errors}
@@ -200,30 +199,20 @@ def _coverage(terms: list[str], tokens: set[str]) -> tuple[float, bool]:
     return (matched / total if total else 0.0), specific
 
 
-def _cutoff(max_age_days: int | None) -> str | None:
-    if not max_age_days:
-        return None
-    return (datetime.date.today() - datetime.timedelta(days=max_age_days)).isoformat()
-
-
-def search(
-    db: Database, text: str, limit: int = 5, max_age_days: int | None = None
-) -> list[Hit]:
-    """FTS5 untuk kandidat, lalu saring dengan cakupan istilah. Dokumen usang tidak dipakai."""
+def search(db: Database, text: str, limit: int = 5) -> list[Hit]:
+    """FTS5 untuk kandidat, lalu saring dengan cakupan istilah."""
     query = build_query(text)
     terms = query_terms(text)
     if not query:
         return []
-    cutoff = _cutoff(max_age_days)
     sql = (
         "SELECT c.chunk_id, c.doc_id, c.heading, c.body, c.last_verified_at, d.source "
         "FROM chunks_fts f JOIN knowledge_chunks c ON c.chunk_id=f.chunk_id "
         "JOIN knowledge_docs d ON d.doc_id=c.doc_id "
         "WHERE chunks_fts MATCH ? AND d.status='approved' "
-        + ("AND d.last_verified_at>=? " if cutoff else "")
         + "ORDER BY bm25(chunks_fts, 0, 3.0, 1.0, 1.0) LIMIT 30"
     )
-    params = (query, cutoff) if cutoff else (query,)
+    params = (query,)
     with db.connect() as conn:
         rows = conn.execute(sql, params).fetchall()
     scored = []
@@ -247,13 +236,3 @@ def search(
         )
         for _, _, r in scored[:limit]
     ]
-
-
-def stale_documents(db: Database, max_age_days: int) -> list[str]:
-    cutoff = _cutoff(max_age_days)
-    with db.connect() as conn:
-        rows = conn.execute(
-            "SELECT doc_id FROM knowledge_docs WHERE status='approved' AND last_verified_at<?",
-            (cutoff,),
-        ).fetchall()
-    return [r["doc_id"] for r in rows]

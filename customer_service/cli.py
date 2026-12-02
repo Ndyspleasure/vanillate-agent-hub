@@ -63,16 +63,16 @@ def preflight(s: Settings, db: Database) -> list[tuple[str, str]]:
     from .knowledge import loader
 
     docs, errors = loader.load_all(s.knowledge_dir)
-    approved = [d for d in docs if d.status == "approved"]
+    active = [d for d in docs if d.status == "approved"]
     check(
         not errors,
         "dokumen knowledge valid",
         f"{len(errors)} dokumen knowledge bermasalah",
     )
     check(
-        bool(approved),
-        f"{len(approved)} dokumen approved",
-        "belum ada dokumen approved (semua jawaban akan dieskalasikan)",
+        bool(active),
+        f"{len(active)} dokumen knowledge aktif",
+        "belum ada dokumen knowledge aktif (semua jawaban akan dieskalasikan)",
         "WARN",
     )
     with db.connect() as c:

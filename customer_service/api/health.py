@@ -6,7 +6,6 @@ import time
 from fastapi import APIRouter, Request
 from fastapi.concurrency import run_in_threadpool
 
-from ..knowledge import retriever
 from ..queue import store
 
 router = APIRouter()
@@ -24,7 +23,6 @@ def _snapshot(app):
         "checkpoints": {},
         "attention": 0,
         "oldest_attention": None,
-        "stale_docs": [],
     }
     try:
         with app.db.connect() as c:
@@ -41,9 +39,6 @@ def _snapshot(app):
             out["ambiguous"] = c.execute(
                 "SELECT COUNT(*) n FROM outbound WHERE status='ambiguous'"
             ).fetchone()["n"]
-        out["stale_docs"] = retriever.stale_documents(
-            app.db, app.settings.knowledge_max_age_days
-        )
     except sqlite3.Error:
         pass
     return out
@@ -72,8 +67,6 @@ async def ready(request: Request):
         alarms.append("attention_waiting")
     if snap.get("ambiguous"):
         alarms.append("ambiguous_outbound")
-    if snap["stale_docs"]:
-        alarms.append("stale_knowledge")
     return {
         "status": "ready" if all(checks.values()) else "degraded",
         "checks": checks,
@@ -81,7 +74,6 @@ async def ready(request: Request):
         "queue": snap["queue"],
         "attention_waiting": snap["attention"],
         "oldest_attention_at": oldest,
-        "stale_documents": snap["stale_docs"],
         "outbound_mode": s.outbound_mode,
         "last_event_at": cp.get("last_event_at"),
         "last_reply_at": cp.get("last_reply_at"),

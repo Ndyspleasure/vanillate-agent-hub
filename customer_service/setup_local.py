@@ -1,4 +1,4 @@
-"""Penyiapan awal di komputer lokal: folder data, template knowledge (draft), dan .env aman.
+"""Penyiapan awal di komputer lokal: folder data, template contoh knowledge (tidak aktif), dan .env aman.
 
 Tidak mengisi secret apa pun. Hanya membuat CS_ADMIN_TOKEN acak (tinggal di berkas lokal, tidak dicetak).
 Tidak pernah menimpa .env atau dokumen knowledge yang sudah ada.
@@ -49,12 +49,14 @@ def run_setup(data_dir: Path, package_dir: Path) -> list[str]:
 
     copied = 0
     for template in sorted((package_dir / "knowledge_templates").glob("*.md")):
-        target = data_dir / "knowledge" / template.name
+        # Folder berawalan "_" tidak pernah dipakai AI: template berisi teks isian, bukan fakta.
+        target = data_dir / "knowledge" / "_contoh" / template.name
+        target.parent.mkdir(parents=True, exist_ok=True)
         if not target.exists():
             shutil.copyfile(template, target)
             copied += 1
     notes.append(
-        f"{copied} template knowledge disalin (semua berstatus draft, tidak dipakai menjawab sebelum disetujui)"
+        f"{copied} template contoh disalin ke knowledge/_contoh (tidak dipakai AI; salin dan isi sebagai dokumen baru di folder knowledge)"
     )
 
     env_path = data_dir / ".env"

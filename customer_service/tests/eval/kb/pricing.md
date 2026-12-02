@@ -1,7 +1,5 @@
 ---
 title: Harga dan Paket (SINTETIS)
-status: approved
-last_verified_at: {{FRESH}}
 source: synthetic
 owner: test
 ---

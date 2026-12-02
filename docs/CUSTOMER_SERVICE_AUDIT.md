@@ -162,6 +162,13 @@ Tangkapan tersanitasi dari `message.received` nyata (2026-12-02) menunjukkan ben
 - **`CS_MAX_CLARIFICATIONS` (bawaan 2, 0 = langsung alihkan).** Bila tidak ada sumber yang cocok, AI bertanya balik lebih dulu dengan teks tetap (1: minta penjelasan, 2: minta teks yang muncul), lalu dialihkan ke admin. Model juga boleh bertanya sendiri lewat `clarify=true` (tanpa tautan, harga, atau permintaan data sensitif; maks 300 karakter, harus berupa pertanyaan). Hitungan berurutan, direset oleh jawaban. Penanda `[klarifikasi]` hanya di catatan draf lokal, tidak dikirim ke pelanggan.
 - **Belum terbukti:** pertanyaan klarifikasi dari model 3B (jalur `clarify`) hanya diuji dengan model tiruan. Pertanyaan di luar topik (mis. cuaca) juga mendapat klarifikasi dua kali sebelum dialihkan.
 
+### 5.15 Sistem draft dan verifikasi knowledge dihapus
+
+- Keputusan Founder: knowledge ditulis sendiri oleh Founder, jadi setiap dokumen di `data/customer-service/knowledge/` langsung aktif. `status` (draft/approved), kewajiban `last_verified_at`, batas usia dokumen (`CS_KNOWLEDGE_MAX_AGE_DAYS`), alarm `stale_knowledge`, dan atribut `diverifikasi` pada konteks AI dihapus. Front matter opsional.
+- Satu-satunya cara agar berkas tidak dipakai AI: nama berkas atau folder berawalan `_`, atau `status: retired`. `cli setup` menyalin 8 template berisi teks isian ke `knowledge/_contoh/` agar placeholder tidak pernah aktif tanpa sengaja.
+- **Risiko yang diterima:** dokumen yang salah atau usang (harga, jadwal, kebijakan) langsung dijawab ke pelanggan tanpa peringatan. Pagar yang tersisa: AI hanya boleh menjawab dari konteks, tautan dan harga di jawaban harus ada di sumber, dan tidak ada sumber berarti klarifikasi lalu admin.
+- Berkas lama berstatus `draft` di folder knowledge sekarang ikut aktif. Periksa dengan `findstr /s /m /c:"status: draft" data\customer-service\knowledge\*.md` sebelum memperbarui layanan.
+
 ## 6. Risiko yang belum selesai
 
 1. **Integrasi belum terbukti pada payload nyata.** Seluruh bukti handover memakai fixture sintetis. Jika webhook nyata tidak memuat `sender_type` (sesuai dokumentasi), semua pesan keluar non-AI menjeda AI, yang aman tetapi bisa menjeda terlalu sering (mis. pesan lewat API pihak lain, broadcast).
