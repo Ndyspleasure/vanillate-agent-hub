@@ -379,7 +379,7 @@ class KeyAndHeaderAllowlist(unittest.TestCase):
         p = out["payload"]
         event = parse_event(
             out["headers"]["x-sambungan-event"],
-            out["headers"]["x-sambungan-delivery"],
+            out["headers"].get("x-sambungan-delivery", ""),
             None,
             p,
         )

@@ -185,7 +185,8 @@ class Sanitizer(unittest.TestCase):
         self.assertEqual(
             len(p["data"]), len(self.RAW["data"])
         )  # struktur sama: field asing dipseudonimkan
-        self.assertEqual(out["headers"]["x-sambungan-delivery"], p["event_id"])
+        self.assertNotIn("x-sambungan-delivery", out["headers"])  # tidak dikarang
+        self.assertEqual(out["delivery_header"], "absent")
 
     def test_sanitized_payload_still_parses(self):
         out = sanitize.sanitize_payload(self.RAW)
@@ -449,6 +450,261 @@ class UnknownShapeDiagnostics(TempCase):
         self.assertEqual(r.status_code, 200)
         self.assertEqual(list(self.cap.glob("*invalid-*.json")), [])
         self.assertEqual(len(list(self.cap.glob("*message_received.json"))), 1)
+
+
+class DeliveryHeaderHandling(TempCase):
+    """Header X-Sambungan-Delivery tidak lagi menolak event: dicatat, dan event_id payload menjadi kunci dedup."""
+
+    def setUp(self):
+        super().setUp()
+        self.cap = self.settings.data_dir / "captures"
+        s = replace(self.settings, capture_dir=self.cap)
+        ollama = mock.AsyncMock()
+        ollama.available.return_value = False
+        self.client = TestClient(
+            create_app(s, ollama=ollama, sender=mock.Mock(), start_worker=False)
+        )
+        self.client.__enter__()
+        self.addCleanup(self.client.__exit__, None, None, None)
+
+    def post(self, payload, delivery="__ok__"):
+        raw = json.dumps(payload).encode()
+        h = headers(payload, raw)
+        if delivery is None:
+            h.pop("x-sambungan-delivery")
+        elif delivery != "__ok__":
+            h["x-sambungan-delivery"] = delivery
+        return self.client.post("/webhooks/sambungan", content=raw, headers=h)
+
+    def counter(self, name):
+        with self.db.connect() as c:
+            row = c.execute(
+                "SELECT value FROM checkpoints WHERE name=?", (name,)
+            ).fetchone()
+        return int(row["value"]) if row else 0
+
+    def test_parser_records_header_status(self):
+        p = make_payload("message_received.json", "d1", "m1")
+        for sent, expected in (("d1", "match"), ("lain", "differs"), ("", "absent")):
+            self.assertEqual(
+                parse_event(p["event_type"], sent, None, p).delivery_header, expected
+            )
+
+    def test_empty_event_id_is_still_rejected(self):
+        p = make_payload("message_received.json", "", "m1")
+        with self.assertRaises(Exception) as cm:
+            parse_event(p["event_type"], "", None, p)
+        self.assertEqual(str(cm.exception), "event_id")
+
+    def test_event_header_mismatch_is_still_rejected(self):
+        p = make_payload("message_received.json", "d2", "m2")
+        with self.assertRaises(Exception) as cm:
+            parse_event("message.sent", "d2", None, p)
+        self.assertEqual(str(cm.exception), "header event tidak cocok")
+
+    def test_event_with_different_or_missing_delivery_header_is_processed_and_logged(
+        self,
+    ):
+        for i, delivery in enumerate(("nilai-lain-dari-event-id", None)):
+            p = make_payload("message_received.json", f"dh{i}", f"dm{i}")
+            with self.assertLogs("cs.webhook", level="WARNING") as logs:
+                r = self.post(p, delivery)
+            self.assertEqual((r.status_code, r.json()["outcome"]), (200, "queued"))
+            self.assertTrue(any("X-Sambungan-Delivery" in line for line in logs.output))
+        self.assertEqual(self.counter("delivery_header_anomalies"), 2)
+        self.assertEqual(self.counter("invalid_events"), 0)
+        with self.db.connect() as c:
+            self.assertEqual(
+                c.execute("SELECT COUNT(*) n FROM jobs").fetchone()["n"], 2
+            )
+
+    def test_matching_header_logs_no_anomaly(self):
+        r = self.post(make_payload("message_received.json", "dh9", "dm9"))
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(self.counter("delivery_header_anomalies"), 0)
+
+    def test_retry_with_changing_delivery_header_is_still_deduplicated_by_event_id(
+        self,
+    ):
+        p = make_payload("message_received.json", "same-event", "same-msg")
+        self.assertEqual(self.post(p, "attempt-1").json()["outcome"], "queued")
+        self.assertEqual(self.post(p, "attempt-2").json()["outcome"], "duplicate")
+        with self.db.connect() as c:
+            self.assertEqual(
+                c.execute("SELECT COUNT(*) n FROM jobs").fetchone()["n"], 1
+            )
+
+    def test_sanitizer_reports_header_state_without_fabricating(self):
+        raw = {
+            "event_type": "message.received",
+            "event_id": "EVT-REAL-1",
+            "timestamp": "2026-12-02T10:30:00.000Z",
+            "data": {
+                "message_id": "m",
+                "customer_id": "c",
+                "channel": "whatsapp",
+                "direction": "inbound",
+                "message_type": "text",
+            },
+        }
+        absent = sanitize.sanitize_payload(
+            raw, {"X-Sambungan-Event": "message.received"}
+        )
+        self.assertEqual(absent["delivery_header"], "absent")
+        self.assertNotIn("x-sambungan-delivery", absent["headers"])
+        differs = sanitize.sanitize_payload(
+            raw,
+            {
+                "X-Sambungan-Delivery": "BUKAN-EVENT-ID",
+                "X-Sambungan-Event": "message.received",
+            },
+        )
+        self.assertEqual(differs["delivery_header"], "differs")
+        self.assertEqual(differs["headers"]["x-sambungan-delivery"], "<disamarkan>")
+        match = sanitize.sanitize_payload(raw, {"X-Sambungan-Delivery": "EVT-REAL-1"})
+        self.assertEqual(match["delivery_header"], "match")
+        self.assertEqual(
+            match["headers"]["x-sambungan-delivery"], match["payload"]["event_id"]
+        )
+        for out in (absent, differs, match):
+            self.assertNotIn("EVT-REAL-1", json.dumps(out))
+            self.assertNotIn("BUKAN-EVENT-ID", json.dumps(out))
+
+    PAYLOAD = {"event_type": "message.received", "event_id": "e", "data": {}}
+
+    def test_unregistered_x_sambungan_header_names_are_pseudonymized_even_with_personal_data(
+        self,
+    ):
+        hdrs = {
+            "X-Sambungan-Attempt": "3",
+            "X-Sambungan-Customer-6281233334444": "6281233334444",
+            "X-Sambungan-Budi-Santoso": "Budi",
+            "X-Sambungan-Signature": "SIGRAHASIA",
+            "X-Orang-Budi": "Budi",
+        }
+        out = sanitize.sanitize_payload(self.PAYLOAD, hdrs)
+        text = json.dumps(out)
+        for leaked in (
+            "6281233334444",
+            "budi-santoso",
+            "customer-628",
+            "attempt",
+            "x-orang-budi",
+            "sigrahasia",
+        ):
+            self.assertNotIn(leaked, text.lower())
+        self.assertNotIn("x-sambungan-signature", out["headers"])
+        self.assertTrue(sum(k.startswith("x-redacted-") for k in out["headers"]) >= 4)
+        self.assertEqual(sanitize.assert_clean(self.PAYLOAD, text, hdrs), [])
+
+    def test_assert_clean_catches_a_leaked_provider_style_header_name(self):
+        hdrs = {"X-Sambungan-Customer-6281233334444": "x"}
+        leaks = sanitize.assert_clean(
+            self.PAYLOAD, '{"x-sambungan-customer-6281233334444": "<disamarkan>"}', hdrs
+        )
+        self.assertEqual(leaks, ["header:x-sambungan-customer-6281233334444"])
+
+    def test_registered_header_name_is_kept_but_its_value_stays_hidden(self):
+        hdrs = {"X-Sambungan-Attempt": "3"}
+        out = sanitize.sanitize_payload(
+            self.PAYLOAD, hdrs, extra_headers=("x-sambungan-attempt",)
+        )
+        self.assertEqual(out["headers"]["x-sambungan-attempt"], "<disamarkan>")
+        self.assertEqual(
+            sanitize.assert_clean(
+                self.PAYLOAD,
+                json.dumps(out),
+                hdrs,
+                extra_headers=("x-sambungan-attempt",),
+            ),
+            [],
+        )
+
+    def test_allow_header_accepts_only_letter_only_provider_names(self):
+        import io
+        from contextlib import redirect_stderr
+
+        with tempfile.TemporaryDirectory() as d:
+            src, dst = Path(d) / "in.json", Path(d) / "out.json"
+            src.write_text(json.dumps(self.PAYLOAD))
+            for bad in (
+                "x-sambungan-customer-6281233334444",
+                "x-sambungan-budi@example.com",
+                "x-orang-budi",
+                "X-Sambungan-Attempt",
+                "x-sambungan-",
+            ):
+                with redirect_stderr(io.StringIO()):
+                    self.assertEqual(
+                        sanitize.main([str(src), str(dst), "--allow-header", bad]),
+                        2,
+                        bad,
+                    )
+            self.assertEqual(
+                sanitize.main(
+                    [str(src), str(dst), "--allow-header", "x-sambungan-attempt"]
+                ),
+                0,
+            )
+
+    def test_capture_allow_headers_setting_is_validated(self):
+        base = Settings(data_dir=Path(tempfile.mkdtemp()))
+        replace(
+            base, capture_allow_headers=frozenset({"x-sambungan-attempt"})
+        ).validate()
+        for bad in (
+            "x-sambungan-customer-6281233334444",
+            "x-sambungan-a@b",
+            "x-lain-header",
+        ):
+            with self.assertRaises(ValueError, msg=bad):
+                replace(base, capture_allow_headers=frozenset({bad})).validate()
+
+    def test_webhook_capture_hides_personal_header_names_and_logs_only_safe_ones(self):
+        p = make_payload("message_received.json", "hc1", "hm1")
+        raw = json.dumps(p).encode()
+        h = headers(p, raw)
+        h["X-Sambungan-Attempt"] = "2"
+        h["X-Sambungan-Customer-6281233334444"] = "6281233334444"
+        with self.assertLogs("cs.webhook", level="INFO") as logs:
+            self.assertEqual(
+                self.client.post(
+                    "/webhooks/sambungan", content=raw, headers=h
+                ).status_code,
+                200,
+            )
+        joined = "\n".join(logs.output)
+        self.assertIn(
+            "x-sambungan-attempt", joined
+        )  # nama aman tampil di log lokal agar bisa didaftarkan
+        self.assertIn("+1 nama lain disamarkan", joined)
+        self.assertNotIn("6281233334444", joined)
+        text = next(self.cap.glob("*message_received.json")).read_text()
+        self.assertNotIn("6281233334444", text)
+        self.assertNotIn("x-sambungan-attempt", text)
+
+    def test_webhook_capture_keeps_registered_header_name(self):
+        cap = self.settings.data_dir / "captures2"
+        s = replace(
+            self.settings,
+            capture_dir=cap,
+            capture_allow_headers=frozenset({"x-sambungan-attempt"}),
+        )
+        ollama = mock.AsyncMock()
+        ollama.available.return_value = False
+        with TestClient(
+            create_app(s, ollama=ollama, sender=mock.Mock(), start_worker=False)
+        ) as client:
+            p = make_payload("message_received.json", "hc2", "hm2")
+            raw = json.dumps(p).encode()
+            h = headers(p, raw)
+            h["X-Sambungan-Attempt"] = "2"
+            self.assertEqual(
+                client.post("/webhooks/sambungan", content=raw, headers=h).status_code,
+                200,
+            )
+        saved = json.loads(next(cap.glob("*message_received.json")).read_text())
+        self.assertEqual(saved["headers"]["x-sambungan-attempt"], "<disamarkan>")
 
 
 class RetentionAndBackup(TempCase):

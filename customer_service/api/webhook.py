@@ -42,19 +42,41 @@ def _count(db, name: str):
 
 def _capture(settings, headers, payload, reason: str | None = None) -> None:
     """Simpan bentuk payload TERSANITASI (tanpa nomor, nama, isi, atau ID asli) untuk fixture nyata."""
-    from ..sanitize import assert_clean, sanitize_payload
+    from ..sanitize import (
+        KNOWN_HEADERS,
+        SAFE_HEADER_NAME,
+        assert_clean,
+        sanitize_payload,
+    )
 
     directory = settings.capture_dir
     directory.mkdir(parents=True, exist_ok=True)
     if len(list(directory.glob("*.json"))) >= CAPTURE_LIMIT:
         return
     raw_headers = dict(headers)
-    result = sanitize_payload(payload, raw_headers)
+    allowed = settings.capture_allow_headers
+    result = sanitize_payload(payload, raw_headers, extra_headers=allowed)
+    # Bantuan lokal untuk Founder (hanya di log PC ini): nama header x-sambungan-... yang belum terdaftar dan
+    # berbentuk aman (huruf saja). Nama lain hanya dihitung. Daftarkan lewat CS_CAPTURE_ALLOW_HEADERS bila perlu.
+    unknown = [
+        str(n).lower()
+        for n in raw_headers
+        if str(n).lower().startswith("x-sambungan-")
+        and str(n).lower() not in KNOWN_HEADERS | allowed
+        and str(n).lower() != "x-sambungan-signature"
+    ]
+    if unknown:
+        names = [n for n in unknown if SAFE_HEADER_NAME.fullmatch(n)]
+        log.info(
+            "header x-sambungan-* belum terdaftar: %s (+%d nama lain disamarkan)",
+            ", ".join(sorted(names)) or "-",
+            len(unknown) - len(names),
+        )
     if reason:  # alasan parser menolak: nama pemeriksaan saja, tanpa nilai apa pun dari pelanggan
         result["parse_error"] = reason
     text = json.dumps(result, indent=2, ensure_ascii=False)
     if assert_clean(
-        payload, text, raw_headers
+        payload, text, raw_headers, extra_headers=allowed
     ):  # pagar terakhir: jangan tulis bila ada yang bocor
         log.warning("tangkapan dibatalkan: sanitasi tidak bersih")
         return
@@ -119,6 +141,12 @@ async def receive(request: Request):
             except OSError:
                 log.warning("gagal menyimpan tangkapan tersanitasi")
         return Response(status_code=202)
+    if event.delivery_header != "match":
+        log.warning(
+            "header X-Sambungan-Delivery %s; event diproses memakai event_id payload",
+            event.delivery_header,
+        )
+        await run_in_threadpool(_count, app.db, "delivery_header_anomalies")
     if app.settings.capture_dir:
         try:
             await run_in_threadpool(_capture, app.settings, request.headers, parsed)
