@@ -25,11 +25,37 @@ def require_admin(request: Request) -> str:
     return "admin:api"
 
 
+@router.get("/attention")
+def attention(request: Request, actor: str = Depends(require_admin)):
+    """Antrean percakapan yang butuh admin. Inilah indikator 'pelanggan butuh bantuan'."""
+    with request.app.state.cs.db.connect() as c:
+        rows = c.execute(
+            "SELECT customer_id, mode, attention_reason, attention_at, "
+            "CASE WHEN phone IS NULL THEN NULL ELSE substr(phone,1,4)||'****'||substr(phone,-2) END AS phone_masked "
+            "FROM conversations WHERE needs_attention=1 ORDER BY attention_at"
+        ).fetchall()
+    return [dict(r) for r in rows]
+
+
+@router.post("/conversations/{customer_id}/ack")
+def acknowledge(
+    customer_id: str, request: Request, actor: str = Depends(require_admin)
+):
+    """Admin menandai sudah melihat. Tidak mengubah mode AI."""
+    app = request.app.state.cs
+    with app.db.transaction() as c:
+        if manager.get(c, customer_id) is None:
+            raise HTTPException(status_code=404)
+        manager.clear_attention(c, customer_id)
+        app.db.audit(c, actor, "attention_ack", customer_id)
+    return {"customer_id": customer_id, "acknowledged": True}
+
+
 @router.get("/conversations")
 def conversations(request: Request, actor: str = Depends(require_admin)):
     with request.app.state.cs.db.connect() as c:
         rows = c.execute(
-            "SELECT customer_id, mode, mode_reason, mode_changed_at, last_inbound_at, last_outbound_at, "
+            "SELECT customer_id, mode, mode_reason, mode_changed_at, needs_attention, attention_reason, last_inbound_at, last_outbound_at, "
             "CASE WHEN phone IS NULL THEN NULL ELSE substr(phone,1,4)||'****'||substr(phone,-2) END AS phone_masked "
             "FROM conversations ORDER BY COALESCE(last_inbound_at,0) DESC LIMIT 200"
         ).fetchall()

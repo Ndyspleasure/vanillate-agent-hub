@@ -29,6 +29,7 @@ class CsState:
     ollama: OllamaClient
     sender: SambunganClient
     limiter: webhook.RateLimiter
+    fail_limiter: webhook.RateLimiter
 
 
 def create_app(
@@ -38,6 +39,7 @@ def create_app(
     start_worker: bool = True,
 ) -> FastAPI:
     settings = settings or Settings.from_env()
+    settings.validate()
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
@@ -54,13 +56,19 @@ def create_app(
             settings.api_base, settings.api_key, settings.whatsapp_phone_number_id
         )
         app.state.cs = CsState(
-            settings, db, oc, sc, webhook.RateLimiter(settings.rate_limit_per_minute)
+            settings,
+            db,
+            oc,
+            sc,
+            webhook.RateLimiter(settings.rate_limit_per_minute),
+            webhook.RateLimiter(30),
         )
         stop, task = asyncio.Event(), None
         if start_worker:
 
             def tick():
                 if settings.api_key:
+                    reconcile.mark_stale_sending(db)
                     reconcile.reconcile_history(db, sc)
                     reconcile.reconcile_ambiguous(db, sc)
                 if settings.retention_days:

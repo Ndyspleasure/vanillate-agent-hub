@@ -17,6 +17,9 @@ CREATE TABLE conversations (
   mode_changed_at INTEGER,
   last_inbound_at INTEGER,
   last_outbound_at INTEGER,
+  needs_attention INTEGER NOT NULL DEFAULT 0,  -- 1 = admin perlu melihat percakapan ini
+  attention_reason TEXT,
+  attention_at INTEGER,
   created_at INTEGER NOT NULL
 );
 CREATE TABLE messages (
@@ -60,6 +63,12 @@ CREATE TABLE outbound (
   updated_at INTEGER NOT NULL
 );
 CREATE INDEX outbound_customer ON outbound(customer_id, created_at);
+-- Pesan keluar yang webhooknya tiba saat pengiriman AI sedang berlangsung. Asalnya belum terbukti.
+CREATE TABLE pending_outbound (
+  message_id TEXT PRIMARY KEY,
+  customer_id TEXT NOT NULL,
+  created_at INTEGER NOT NULL
+);
 CREATE TABLE knowledge_docs (
   path TEXT PRIMARY KEY,
   doc_id TEXT NOT NULL UNIQUE,
@@ -78,7 +87,7 @@ CREATE TABLE knowledge_chunks (
   body TEXT NOT NULL,
   last_verified_at TEXT
 );
-CREATE VIRTUAL TABLE chunks_fts USING fts5(chunk_id UNINDEXED, heading, body, tokenize='unicode61 remove_diacritics 2');
+CREATE VIRTUAL TABLE chunks_fts USING fts5(chunk_id UNINDEXED, heading, body, stems, tokenize='unicode61 remove_diacritics 2');
 CREATE TABLE audit_log (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   at INTEGER NOT NULL,

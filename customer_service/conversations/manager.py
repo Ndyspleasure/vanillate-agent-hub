@@ -36,10 +36,34 @@ def touch_outbound(conn, customer_id: str, ts: int) -> None:
     )
 
 
+def set_attention(
+    conn, customer_id: str, reason: str, keep_existing: bool = False
+) -> None:
+    """Tandai bahwa admin perlu melihat percakapan. Inilah satu-satunya indikator 'butuh bantuan'."""
+    if keep_existing:
+        conn.execute(
+            "UPDATE conversations SET needs_attention=1, attention_reason=COALESCE(attention_reason, ?), "
+            "attention_at=COALESCE(attention_at, ?) WHERE customer_id=?",
+            (reason, now(), customer_id),
+        )
+    else:
+        conn.execute(
+            "UPDATE conversations SET needs_attention=1, attention_reason=?, attention_at=? WHERE customer_id=?",
+            (reason, now(), customer_id),
+        )
+
+
+def clear_attention(conn, customer_id: str) -> None:
+    conn.execute(
+        "UPDATE conversations SET needs_attention=0, attention_reason=NULL, attention_at=NULL WHERE customer_id=?",
+        (customer_id,),
+    )
+
+
 def set_mode(
     db: Database, conn, customer_id: str, mode: str, reason: str, actor: str
 ) -> bool:
-    """Ubah mode dan catat audit. Mengembalikan True bila berubah."""
+    """Ubah mode dan catat audit. Admin yang menangani atau melanjutkan AI menutup tanda perhatian."""
     if mode not in MODES:
         raise ValueError(mode)
     row = get(conn, customer_id)
@@ -51,6 +75,12 @@ def set_mode(
         "UPDATE conversations SET mode=?, mode_reason=?, mode_actor=?, mode_changed_at=? WHERE customer_id=?",
         (mode, reason, actor, now(), customer_id),
     )
+    if (
+        mode in ("ai", "human_active")
+        and not reason.startswith("unverified")
+        and reason != "admin_during_send"
+    ):
+        clear_attention(conn, customer_id)
     db.audit(conn, actor, f"mode:{row['mode']}->{mode}", customer_id, reason)
     return True
 

@@ -31,7 +31,7 @@ def context_text(hits: list[Hit]) -> str:
 
 def build_messages(question: str, history, hits: list[Hit]) -> list[dict]:
     context = "\n\n".join(
-        f'<sumber id="{h.chunk_id}" diverifikasi="{h.last_verified_at}">\n# {h.heading}\n{h.body}\n</sumber>'
+        f'<sumber id="{h.chunk_id}" diverifikasi="{h.last_verified_at}">\n# {clean(h.heading, 200)}\n{clean(h.body, 2000)}\n</sumber>'
         for h in hits
     )
     past = "\n".join(

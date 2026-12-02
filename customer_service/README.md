@@ -35,12 +35,34 @@ Hanya `status: approved` (wajib `last_verified_at`) yang diindeks. Indeks ulang 
 | Jeda atau lanjutkan AI | `python -m customer_service.cli pause\|resume <customer_id>` |
 | Hapus data satu pelanggan | `python -m customer_service.cli delete <customer_id>` |
 | Ekspor satu pelanggan | `python -m customer_service.cli export <customer_id>` |
-| Backup online (verifikasi integritas) | `python -m customer_service.cli backup` |
+| Backup online (diverifikasi, izin pemilik, dirotasi `CS_BACKUP_KEEP`) | `python -m customer_service.cli backup` |
+| Pulihkan backup (layanan harus berhenti) | `python -m customer_service.cli restore <berkas>` |
+| Antrean butuh admin | `python -m customer_service.cli attention` |
 | Retensi manual | `python -m customer_service.cli purge --days N` |
 | Kesehatan | `GET http://127.0.0.1:8090/health/ready` |
 
 API admin (`/admin/*`) memakai `Authorization: Bearer $CS_ADMIN_TOKEN` dan tidak boleh diekspos tunnel.
 Middleware tambahan menolak (404) setiap permintaan berheader Cloudflare ke jalur selain `/webhooks/sambungan`.
+
+## Indikator admin (butuh bantuan)
+
+Setiap percakapan yang diserahkan ke admin (permintaan manusia, pembayaran, sumber tidak cukup, keluaran model ditolak,
+job gagal, balasan tidak terkirim, atau pesan keluar yang asalnya tidak terbukti) ditandai `needs_attention`
+SEBELUM pelanggan diberi tahu. Lihat lewat `python -m customer_service.cli attention`, `GET /admin/attention`,
+dan `GET /health/ready` (`attention_waiting`, alarm `attention_waiting` bila lebih dari 15 menit).
+Tandai sudah dilihat dengan `cli ack <id>` atau lanjutkan AI dengan `cli resume <id>`.
+**Tidak ada notifikasi push**: admin harus membuka salah satu indikator itu. Teks ke pelanggan hanya menyatakan
+pertanyaan "dicatat untuk ditinjau admin", tanpa janji waktu.
+
+## Evaluasi retrieval
+
+`python -m customer_service.eval --kb data/customer-service/knowledge --cases kasus.json` (format di `eval.py`).
+Dataset uji sintetis ada di `customer_service/tests/eval/`. Dokumen yang terakhir diverifikasi lebih dari
+`CS_KNOWLEDGE_MAX_AGE_DAYS` hari tidak dipakai menjawab dan muncul di `/health/ready` (`stale_documents`).
+
+## Mengambil payload nyata
+
+Lihat [`docs/CUSTOMER_SERVICE_CAPTURE.md`](../docs/CUSTOMER_SERVICE_CAPTURE.md).
 
 ## Rollback
 

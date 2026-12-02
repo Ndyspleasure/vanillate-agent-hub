@@ -1,0 +1,41 @@
+name: ci
+
+# Menguji Agent Hub (hub/, tests/) dan Customer Service (customer_service/) bersama.
+# Workflow ini tidak menyentuh deploy Vercel atau proyek lain.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            customer_service/requirements.txt
+      - name: Install
+        run: |
+          pip install -r requirements.txt -r customer_service/requirements.txt
+          pip install ruff==0.14.5
+      - name: Verifikasi SQLite FTS5
+        run: python -c "import sqlite3; c=sqlite3.connect(':memory:'); c.execute('create virtual table t using fts5(a)'); print(sqlite3.sqlite_version)"
+      - name: Lint
+        run: ruff check hub tests customer_service
+      - name: Format
+        run: ruff format --check hub tests customer_service
+      - name: Unit test (Agent Hub dan Customer Service)
+        run: python -m unittest -v

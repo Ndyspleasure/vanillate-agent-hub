@@ -1,7 +1,8 @@
 # Customer Service: audit Tahap 0 dan status implementasi
 
 **Tanggal:** 2 Desember 2026. **Spesifikasi:** [CUSTOMER_SERVICE_SPEC.md](CUSTOMER_SERVICE_SPEC.md).
-**Cakupan pekerjaan ini:** Tahap 0 sampai 5 selesai di kode dan tes. Tahap 6 (staging, produksi terbatas) **belum dimulai** dan menunggu Founder.
+**Cakupan:** Tahap 0 sampai 5 selesai di kode dan tes, lalu diaudit ulang dan diperkuat (bagian 5). Tahap 6 (staging, produksi terbatas) **belum dimulai** dan menunggu Founder.
+**Status teknis:** layak ditinjau dan siap masuk uji staging terbatas. **Belum** layak produksi (lihat bagian 6 dan 7).
 Tidak ada pesan terkirim ke pelanggan, tidak ada onboarding ulang WhatsApp, tidak ada perubahan pada VPS Discord bot, Vercel, atau DNS.
 
 ## 1. Temuan audit Tahap 0
@@ -30,13 +31,13 @@ Keputusan implementasi (sesuai aturan "pilih perilaku aman"):
 2. `sender_type` `business_app` atau `agent` (bila ada, misalnya dari riwayat) = takeover terbukti, mode `human_active`.
 3. **Semua keluaran lain yang asalnya tidak terbukti = AI dijeda** (`human_active`, alasan `unverified_outbound`). Konsekuensinya: pesan keluar dari sumber lain (API pihak ketiga, broadcast) juga menjeda AI untuk pelanggan itu sampai admin menekan resume.
 
-Fixture di `customer_service/tests/fixtures/` disusun dari dokumentasi dan **bukan** tangkapan payload nyata (lihat README di folder itu). Bagian integrasi yang bergantung pada bentuk payload nyata ditandai di blocker 1.
+Fixture di `customer_service/tests/fixtures/synthetic/` disusun dari dokumentasi dan **bukan** bukti integrasi produksi. Payload nyata tersanitasi akan masuk ke `fixtures/real/` lewat prosedur [CUSTOMER_SERVICE_CAPTURE.md](CUSTOMER_SERVICE_CAPTURE.md); sampai ada, empat tes kontraknya tampil SKIPPED.
 
 ## 2. Status per tahap
 
 | Tahap | Status | Bukti |
 |---|---|---|
-| 0 Audit dan fixture | Selesai sebagian: audit dokumentasi dan paket selesai, fixture sintetis dibuat. Payload nyata belum ada (blocker 1). | Dokumen ini |
+| 0 Audit dan fixture | Audit dokumentasi dan paket selesai. Prosedur dan alat capture siap (`CS_CAPTURE_DIR`, `sanitize`). **Payload nyata belum diambil** (blocker 1). | Dokumen ini, `CUSTOMER_SERVICE_CAPTURE.md` |
 | 1 Fondasi lokal | Selesai | `customer_service/` (config, schema SQLite terpisah, FTS5, loader dan chunker, health, template draft), `test_knowledge` |
 | 2 Webhook dan antrean | Selesai | HMAC, validasi header dan struktur, idempotensi ganda, commit sebelum ACK, 503 saat DB gagal, batas ukuran, rate limit, `test_webhook` |
 | 3 Ollama dan RAG | Selesai (belum dibenchmark di komputer Founder) | Retrieval approved-only, JSON terstruktur, validasi `source_ids`, penjaga klaim (harga dan URL harus ada di sumber), eskalasi deterministik, `test_processor` |
@@ -58,36 +59,75 @@ Fixture di `customer_service/tests/fixtures/` disusun dari dokumentasi dan **buk
 | 8 | Ollama offline tidak memberi jawaban palsu | Terbukti (tes, job tetap queued lalu failed terlihat) |
 | 9 | Source ID dari retrieval | Terbukti (tes) |
 | 10 | Tanpa sumber = eskalasi | Terbukti (tes) |
-| 11 | Balasan admin menghentikan AI | Terbukti di tes dengan fixture sintetis. **Perlu dibuktikan dengan payload nyata** |
+| 11 | Balasan admin menghentikan AI | Terbukti di tes (termasuk balapan dan teks identik) dengan fixture sintetis. **Perlu dibuktikan dengan payload nyata** |
 | 12 | Resume privat dan terautentikasi | Terbukti (tes CLI dan API dengan token) |
 | 13 | Tidak ada teks bebas setelah 24 jam | Terbukti (tes) |
 | 14 | 429, timeout, ambigu aman | Terbukti (tes dengan transport tiruan) |
 | 15 | Data dapat dihapus sesuai retensi | Mekanisme ada dan teruji (hapus per pelanggan, ekspor, purge). Periode retensi menunggu Founder |
-| 16 | Backup dan restore | Backup online + cek integritas teruji. **Uji restore di PC Founder belum dilakukan** |
+| 16 | Backup dan restore | Backup online, verifikasi, izin pemilik, rotasi, dan restore ke lokasi baru (FTS utuh) teruji. **Uji restore di PC Founder belum dilakukan** |
 | 17 | Tunnel tidak mengekspos apa pun selain webhook | Contoh `cloudflared.example.yml` dan penjaga aplikasi (404 untuk lalu lintas Cloudflare ke jalur lain) teruji. **Belum diuji dengan tunnel sungguhan** |
 | 18 | Restart PC tanpa perintah manual | **Belum diuji** (butuh Windows Founder) |
 | 19 | Tidak ada perubahan VPS Discord bot | Terpenuhi |
 | 20 | Laporan ke Founder | Dokumen ini dan ringkasan PR |
 
-## 4. Risiko dan batasan yang diketahui
+## 4. Biaya
 
-* **Retrieval masih longgar**: kata umum seperti "bot" bisa mencocokkan dokumen yang tidak relevan. Perlindungan berlapis (model boleh menyatakan `needs_human`, validasi sumber, klaim harga dan URL harus ada di konteks), tetapi kualitas harus dievaluasi dengan knowledge asli sebelum produksi.
-* **Jeda AI terlalu agresif oleh desain** saat asal pesan keluar tidak terbukti (lihat bagian 1).
-* **Jendela balapan kecil**: admin yang membalas persis saat AI sedang memanggil API kirim bisa menghasilkan dua balasan. Gerbang diperiksa tepat sebelum kirim dan ditandai ulang lewat takeover, tetapi tidak ada kunci terdistribusi.
-* **Satu worker, satu proses**: tidak ada antrean multi-instance. Cukup untuk 16 GB RAM dan beban awal.
-* **Belum ada benchmark Ollama** (latensi, RAM puncak, kualitas) karena Ollama dan model Founder tidak tersedia di lingkungan ini.
-* Dokumen knowledge asli, harga, dan kebijakan **sengaja belum diisi** (tidak ada tebakan).
+Tidak ada biaya baru: Python, SQLite, Ollama lokal, Cloudflare Tunnel, GitHub Actions (repo ini). Sambungan BASIC sudah berjalan (Rp25.000 per bulan). Tidak ada pembelian atau perubahan paket.
 
-## 5. Biaya
+## 5. Audit ulang dan penyempurnaan (iterasi kedua)
 
-Tidak ada biaya baru: Python, SQLite, Ollama lokal, Cloudflare Tunnel. Sambungan BASIC sudah berjalan (Rp25.000 per bulan). Tidak ada pembelian atau perubahan paket.
+### 5.1 CI GitHub
+`.github/workflows/ci.yml` (baru; sebelumnya repo tidak punya workflow, jadi tidak ada workflow lain yang diubah dan proyek Vercel tidak disentuh). Pada `pull_request` dan `push` ke `main`: Python 3.12, pasang dependensi Agent Hub dan Customer Service, cek FTS5, `ruff check`, `ruff format --check`, lalu `python -m unittest -v` yang menjalankan tes Agent Hub lama dan Customer Service sekaligus.
 
-## 6. Blocker dan keputusan Founder
+### 5.2 Handover: audit pemakaian content hash
+**Temuan:** versi awal menganggap pesan keluar sebagai milik AI bila isinya sama dengan pengiriman yang sedang berlangsung. Itu salah: admin yang mengirim teks identik akan dianggap AI, sehingga takeover terlewat.
+**Perbaikan:**
+- Bukti kepemilikan hanya `message_id` yang dikembalikan API kita. Isi pesan **tidak pernah** cukup.
+- Webhook yang tiba saat pengiriman AI berlangsung dan idnya belum dikenal masuk `pending_outbound`, bukan diputuskan dari isi. Setelah respons API: id yang cocok dilepas sebagai milik AI, **sisanya terbukti bukan milik kita** sehingga AI dijeda (`admin_during_send`) dan percakapan ditandai.
+- Pengiriman ambigu hanya diselesaikan bila Message History menunjukkan `sender_type=business` (asal API), isi cocok sebagai penyaring kandidat, dan id belum dipakai. Pesan `business_app` atau `agent` berisi sama **tidak** dianggap balasan AI dan menjadi takeover.
+- Selama ada pengiriman yang hasilnya belum pasti, AI tidak membalas lagi untuk pelanggan itu (`pending_reconciliation`).
+- Proses mati setelah memanggil API: baris `sending` yang tertinggal diubah menjadi ambigu, tidak dikirim ulang, direkonsiliasi, dan bila tidak terbukti terkirim admin ditandai `reply_not_delivered`.
+- Tes: pesan manual berisi identik, admin mengirim saat AI mengirim (berhasil, dibatasi laju, dengan teks identik), webhook sebelum respons API, balasan admin sebelum gerbang, crash sesudah API call, `sender_type` hilang.
 
-1. **Payload nyata.** Tangkap dari dashboard Sambungan (Developers, Webhooks, uji kirim atau log) payload `message.received`, `message.sent` (dari WhatsApp Business app **dan** dari API) serta `message.failed`, sanitasi nomor dan isi, lalu simpan sebagai fixture. Terutama: apakah webhook `message.sent` membawa penanda asal (mis. `sender_type`). Tanpa ini, perilaku "jeda bila tidak terbukti" tetap aman tetapi mungkin terlalu sering menjeda.
-2. **Secret dan model.** Isi `data/customer-service/.env` di komputer (webhook secret, API key, `CS_ADMIN_TOKEN`, `CS_OLLAMA_MODEL` sesuai model yang terpasang). Secret tidak pernah dikirim lewat chat atau Git.
-3. **Retensi dan penghapusan di Sambungan.** Konfirmasi masa retensi dan prosedur penghapusan di sisi provider (paket menunjukkan 30 hari) dan setujui periode retensi lokal (usulan 30 hari) sebelum `CS_RETENTION_DAYS` diisi.
-4. **Isi knowledge.** Verifikasi dan setujui dokumen (harga, paket, kebijakan, kontak) sebelum `status: approved`.
-5. **Rute tunnel.** Setujui hostname webhook publik dan pembuatan tunnel (belum dibuat; tidak mengubah DNS dari sesi ini).
-6. **Staging.** Setujui daftar nomor penguji (`CS_ALLOWLIST`) dan mulai Tahap 6. Peralihan `CS_OUTBOUND_MODE` dari `off` ke `allowlist` lalu `live` hanya atas persetujuan Founder.
-7. **Template di luar jendela 24 jam** tetap di luar MVP kecuali Founder meminta fase berikutnya.
+### 5.3 Indikator admin dan janji eskalasi
+**Temuan:** versi awal memberi tahu pelanggan "diteruskan ke admin" dan menjeda AI, tetapi tidak ada apa pun yang memberi tahu admin. Itu janji eskalasi yang tidak terjadi.
+**Perbaikan:** percakapan ditandai `needs_attention` (alasan dan waktu) **sebelum** pelanggan diberi teks, juga saat outbound mati. Terlihat di `cli attention`, `GET /admin/attention`, dan `/health/ready` (jumlah, alarm `attention_waiting` setelah 15 menit, `ambiguous_outbound`). Teks ke pelanggan diubah menjadi "dicatat untuk ditinjau admin" tanpa janji waktu. **Tidak ada notifikasi push:** admin harus melihat indikator itu, dan ini dicatat sebagai risiko (bagian 6).
+
+### 5.4 Knowledge dan RAG
+FTS5 tetap, tanpa vector database atau API embedding. Peningkatan: pengakar kata ringan yang diindeks di FTS5 ("pembayaran" cocok dengan "bayar"), sinonim kecil, bobot rendah untuk kata umum ("bot"), dan saringan cakupan istilah sehingga dokumen yang hanya cocok pada satu kata umum tidak dikembalikan. Dokumen yang `last_verified_at` melebihi `CS_KNOWLEDGE_MAX_AGE_DAYS` (90) tidak dipakai menjawab dan dilaporkan di `/health/ready`. Tanggal verifikasi dokumen approved divalidasi (YYYY-MM-DD). Isi dokumen dibersihkan dari tag pembatas prompt.
+**Dataset evaluasi** (`tests/eval/`, 27 kasus sintetis: produk, harga, FAQ, troubleshooting, tidak relevan, injection, draft) dan `python -m customer_service.eval` yang juga bisa dijalankan terhadap knowledge asli: hasil 27/27, tanpa dokumen usang atau draft yang bocor. Sebelum iterasi ini dua kasus gagal (kata berimbuhan), dan perbaikannya diverifikasi oleh dataset yang sama. Uji tambahan: harga dan URL karangan, model menolak (`needs_human`), pertanyaan tidak relevan tidak memanggil model, hanya dokumen usang menyebabkan eskalasi, injection di pesan dan di dokumen knowledge, kata sandi/OTP diminta model ditolak. Template tetap `draft` (tes menjaga ini, dan tidak ada dokumen approved ber-front matter di repo di luar data uji).
+
+### 5.5 Keamanan dan operasional
+- **Pembatas laju:** sebelumnya banjir tanda tangan palsu dapat menghabiskan kuota dan menolak event sah. Kini tanda tangan diverifikasi dulu; kegagalan punya pembatas sendiri (30 per menit, lalu 429), event sah tidak terpengaruh (tes membanjiri 200 tanda tangan palsu).
+- **Validasi konfigurasi saat start:** retensi harus bilangan bulat >= 1, token admin >= 16 karakter, host harus loopback, data dir tidak boleh folder `state` Agent Hub, mode `allowlist` butuh daftar nomor, mode selain `off` butuh secret, mode `live` menolak start tanpa `CS_LIVE_APPROVAL`. Secret tidak muncul di `repr` atau log (tes memeriksa log).
+- **Retensi:** `purge_expired` menolak nilai tidak sah, tidak menghapus percakapan yang masih punya pengiriman ambigu, dan ikut membersihkan audit lama. `delete_customer` kini juga melepas ID pelanggan dari `audit_log` (sebelumnya tertinggal).
+- **Backup:** diverifikasi `integrity_check`, izin pemilik saja (POSIX; di Windows lewat ACL folder), dirotasi (`CS_BACKUP_KEEP`), dan perintah `restore` memeriksa integritas dan versi skema serta menyimpan cadangan pengaman sebelum menimpa. Catatan: backup lama tetap memuat data yang sudah dihapus per pelanggan sampai terotasi.
+- **Pemisahan DB:** tes memastikan paket tidak mengimpor `hub`, tidak merujuk `hub.sqlite3`, dan data dir tidak boleh menunjuk ke state Agent Hub. `hub/` tidak diubah.
+- **Secret:** tes memindai pola kunci di repo; `.env.example` hanya berisi nilai kosong atau `off`; `data/`, `.env`, `*.sqlite3`, `backups/` di `.gitignore`.
+- **Idempotensi outbound:** satu baris `outbound` per job (UNIQUE) dibuat sebelum API dipanggil; 429 menghapus baris itu (tidak ada pesan terkirim) lalu mencoba lagi; ambigu tidak pernah dikirim ulang.
+- Nomor Coexistence dan konfigurasi Sambungan tidak diubah. Outbound tetap `off`.
+
+## 6. Risiko yang belum selesai
+
+1. **Integrasi belum terbukti pada payload nyata.** Seluruh bukti handover memakai fixture sintetis. Jika webhook nyata tidak memuat `sender_type` (sesuai dokumentasi), semua pesan keluar non-AI menjeda AI, yang aman tetapi bisa menjeda terlalu sering (mis. pesan lewat API pihak lain, broadcast).
+2. **Tidak ada notifikasi push untuk admin.** Indikator hanya terlihat bila admin membuka CLI, endpoint admin, atau memeriksa kesehatan. Tanpa pemantauan, pelanggan bisa menunggu lama. Saluran notifikasi (mis. WhatsApp ke admin, Discord, toast Windows) butuh keputusan Founder.
+3. **Jendela balapan kecil tersisa:** admin yang mengirim setelah gerbang terakhir dicek tetapi sebelum API menerima pesan AI bisa menghasilkan dua balasan. Dideteksi sesudahnya (AI dijeda dan ditandai), tetapi tidak dapat dicegah tanpa kunci di sisi Sambungan.
+4. **Pengiriman ambigu bergantung pada `sender_type=business` di Message History.** Bila nilainya berbeda pada akun nyata, pengiriman ambigu tidak pernah terselesaikan otomatis dan berakhir `reply_not_delivered` bagi admin (aman, tetapi manual).
+5. **Kualitas retrieval belum teruji pada knowledge asli.** 27/27 berlaku pada dataset sintetis kecil yang saya susun sendiri (risiko menyesuaikan diri dengan data uji). Pengakar kata dan sinonim bersifat heuristik berbahasa Indonesia. Wajib dievaluasi ulang dengan pertanyaan pelanggan nyata (dengan persetujuan) sebelum produksi.
+6. **Kualitas jawaban model belum diukur:** belum ada benchmark Ollama (latensi, RAM, kualitas) di komputer Founder. Penjaga struktur dan klaim ada, tetapi jawaban benar secara semantik tidak dapat dijamin oleh validator.
+7. **Belum diuji di Windows Founder:** restart PC, autostart PM2, tunnel sungguhan, restore backup, ACL berkas. Izin berkas 0600 hanya berlaku di POSIX.
+8. **Retensi:** periode lokal belum disetujui (otomatis mati). Kebijakan penghapusan di Sambungan belum diverifikasi (paket menunjukkan 30 hari).
+9. **Skema database tahap awal (versi 1) diubah di tempat** selama iterasi ini karena belum ada database produksi. Setelah dipakai, perubahan berikutnya wajib lewat migrasi.
+10. Template untuk pesan di luar jendela 24 jam tetap di luar MVP.
+11. Satu proses dan satu worker; tidak ada failover.
+
+## 7. Keputusan dan tindakan Founder
+
+1. **Ambil payload nyata** mengikuti [CUSTOMER_SERVICE_CAPTURE.md](CUSTOMER_SERVICE_CAPTURE.md) dan laporkan apakah `message.sent` memuat penanda pengirim.
+2. Isi `data/customer-service/.env` di PC (webhook secret, API key, token admin >= 16 karakter, nama model Ollama yang terpasang). Secret tidak lewat chat atau Git.
+3. Setujui hostname webhook dan pembuatan tunnel (belum dibuat; DNS tidak diubah).
+4. Putuskan saluran notifikasi admin (risiko 2).
+5. Verifikasi dan setujui knowledge (harga, paket, kebijakan, kontak); template tetap draft sampai itu.
+6. Setujui periode retensi lokal dan konfirmasi kebijakan hapus di Sambungan.
+7. Setujui nomor penguji untuk Tahap 6. `CS_OUTBOUND_MODE` tetap `off` sampai persetujuan tertulis Founder; mode `live` tambahan menolak start tanpa `CS_LIVE_APPROVAL`.
+8. Uji di Windows: restart PC, autostart, dan restore backup.

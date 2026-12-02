@@ -11,7 +11,7 @@ from customer_service.sambungan import signatures
 from customer_service.sambungan.schemas import parse_event
 from customer_service.storage.database import Database
 
-FIXTURES = Path(__file__).parent / "fixtures"
+FIXTURES = Path(__file__).parent / "fixtures" / "synthetic"
 SECRET = "test-secret"
 PHONE = "628000000001"
 
@@ -65,8 +65,8 @@ class TempCase(unittest.TestCase):
         self.settings = Settings(
             data_dir=root,
             webhook_secret=SECRET,
-            api_key="k",
-            admin_token="admin-token",
+            api_key="test-api-key-0123456",
+            admin_token="admin-token-0123456789",
             ollama_model="m",
             outbound_mode=self.outbound_mode,
             allowlist=frozenset({PHONE}),

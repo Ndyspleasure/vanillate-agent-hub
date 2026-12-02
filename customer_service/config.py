@@ -54,6 +54,15 @@ class Settings:
     )  # nomor E.164 tanpa plus, hanya untuk mode allowlist
     retention_days: int | None = None  # None = penghapusan otomatis mati
     reconcile_interval: int = 300
+    knowledge_max_age_days: int = (
+        90  # dokumen yang terakhir diverifikasi lebih lama tidak dipakai menjawab
+    )
+    attention_alarm_minutes: int = 15
+    backup_keep: int = 7
+    live_approval: str = field(default="", repr=False)  # wajib terisi untuk mode live
+    capture_dir: Path | None = (
+        None  # bila diisi: simpan bentuk payload TERSANITASI untuk fixture nyata
+    )
 
     @property
     def db_path(self) -> Path:
@@ -67,17 +76,56 @@ class Settings:
     def backup_dir(self) -> Path:
         return self.data_dir / "backups"
 
+    def validate(self) -> None:
+        """Tolak konfigurasi berbahaya sebelum layanan menerima apa pun."""
+        if self.outbound_mode not in OUTBOUND_MODES:
+            raise ValueError(f"outbound_mode harus salah satu dari {OUTBOUND_MODES}")
+        if self.retention_days is not None and self.retention_days < 1:
+            raise ValueError("CS_RETENTION_DAYS harus bilangan bulat >= 1")
+        if self.admin_token and len(self.admin_token) < 16:
+            raise ValueError("CS_ADMIN_TOKEN minimal 16 karakter")
+        if self.host not in ("127.0.0.1", "localhost", "::1"):
+            raise ValueError(
+                "CS_HOST harus loopback; jangan membuka layanan ke jaringan"
+            )
+        if (
+            self.ollama_concurrency < 1
+            or self.job_max_attempts < 1
+            or self.knowledge_max_age_days < 1
+        ):
+            raise ValueError("batas numerik harus >= 1")
+        resolved = self.data_dir.resolve()
+        if resolved.name == "state" or (resolved / "hub.sqlite3").exists():
+            raise ValueError(
+                "CS_DATA_DIR tidak boleh menunjuk ke folder database Agent Hub"
+            )
+        if self.outbound_mode != "off":
+            if not (self.webhook_secret and self.api_key):
+                raise ValueError(
+                    "mode outbound selain off butuh webhook secret dan API key"
+                )
+            if self.outbound_mode == "allowlist" and not self.allowlist:
+                raise ValueError("mode allowlist butuh CS_ALLOWLIST yang tidak kosong")
+            if self.outbound_mode == "live" and not self.live_approval:
+                raise ValueError(
+                    "mode live butuh CS_LIVE_APPROVAL (persetujuan Founder tercatat)"
+                )
+
     @classmethod
     def from_env(cls) -> "Settings":
         data_dir = Path(os.environ.get("CS_DATA_DIR", "data/customer-service"))
         load_env_file(data_dir / ".env")
         mode = os.environ.get("CS_OUTBOUND_MODE", "off")
-        if mode not in OUTBOUND_MODES:
-            raise ValueError(f"CS_OUTBOUND_MODE harus salah satu dari {OUTBOUND_MODES}")
         retention = os.environ.get("CS_RETENTION_DAYS")
         allow = os.environ.get("CS_ALLOWLIST", "")
-        return cls(
+        capture = os.environ.get("CS_CAPTURE_DIR")
+        settings = cls(
             data_dir=data_dir,
+            knowledge_max_age_days=_int("CS_KNOWLEDGE_MAX_AGE_DAYS", 90),
+            attention_alarm_minutes=_int("CS_ATTENTION_ALARM_MINUTES", 15),
+            backup_keep=_int("CS_BACKUP_KEEP", 7),
+            live_approval=os.environ.get("CS_LIVE_APPROVAL", ""),
+            capture_dir=Path(capture) if capture else None,
             host=os.environ.get("CS_HOST", "127.0.0.1"),
             port=_int("CS_PORT", 8090),
             webhook_secret=os.environ.get("CS_SAMBUNGAN_WEBHOOK_SECRET", ""),
@@ -102,3 +150,5 @@ class Settings:
             retention_days=int(retention) if retention else None,
             reconcile_interval=_int("CS_RECONCILE_INTERVAL", 300),
         )
+        settings.validate()
+        return settings

@@ -13,7 +13,10 @@ GREETING = re.compile(
     re.I,
 )
 
-HANDOFF_TEXT = "Terima kasih. Pertanyaan kamu saya teruskan ke admin Vanillate ya. Mohon tunggu balasan dari admin."
+HANDOFF_TEXT = (
+    "Terima kasih. Pertanyaanmu sudah dicatat untuk ditinjau admin Vanillate. "
+    "Saya belum bisa memastikan kapan admin membalas."
+)
 GREETING_TEXT = "Halo! Saya asisten virtual Vanillate. Ada yang bisa saya bantu?"
 MEDIA_TEXT = "Maaf, saya belum bisa membaca gambar, suara, atau berkas. Boleh jelaskan kebutuhanmu lewat teks?"
 

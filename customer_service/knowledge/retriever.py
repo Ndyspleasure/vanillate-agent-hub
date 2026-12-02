@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import datetime
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -10,7 +11,7 @@ from .loader import load_all
 
 _STOP = set(
     "yang dan di ke dari untuk dengan atau ini itu ada apa apakah bagaimana gimana bisa saya aku kamu "
-    "kak min admin mau ingin tanya nanya dong ya nih sih kah the and for how what can does".split()
+    "kak kalian kami anda min admin mau ingin tanya nanya tanyakan dong ya nih sih kah the and for how what can does halo hai selamat pagi siang sore malam terima kasih makasih tolong mohon boleh gan sis om".split()
 )
 
 
@@ -72,8 +73,13 @@ def reindex(db: Database, root: Path) -> dict:
                     ),
                 )
                 conn.execute(
-                    "INSERT INTO chunks_fts(chunk_id,heading,body) VALUES (?,?,?)",
-                    (chunk.chunk_id, chunk.heading, chunk.body),
+                    "INSERT INTO chunks_fts(chunk_id,heading,body,stems) VALUES (?,?,?,?)",
+                    (
+                        chunk.chunk_id,
+                        chunk.heading,
+                        chunk.body,
+                        stem_text(f"{chunk.heading} {chunk.body}"),
+                    ),
                 )
             stats["indexed"] += 1
         if not errors:
@@ -91,24 +97,130 @@ def _drop(conn, doc_id: str) -> None:
     )  # chunks ikut via CASCADE
 
 
-def build_query(text: str) -> str | None:
+GENERIC = {
+    "bot",
+    "vanillate",
+    "layanan",
+    "fitur",
+    "produk",
+    "aplikasi",
+    "cara",
+}  # kata umum, bobot rendah
+SYNONYMS = {
+    "harga": ["biaya", "tarif", "bayar"],
+    "biaya": ["harga", "tarif"],
+    "tarif": ["harga", "biaya"],
+    "undang": ["invite", "tambah"],
+    "invite": ["undang"],
+    "error": ["galat", "gagal", "masalah"],
+    "gagal": ["error", "masalah"],
+    "langganan": ["paket", "berlangganan"],
+    "batal": ["berhenti", "stop"],
+    "kontak": ["hubungi", "admin"],
+}
+MIN_COVERAGE = 0.4
+_PREFIXES = (
+    "meng",
+    "meny",
+    "mem",
+    "men",
+    "me",
+    "peng",
+    "pem",
+    "pen",
+    "pe",
+    "ber",
+    "ter",
+    "di",
+    "ke",
+    "se",
+)
+_SUFFIXES = ("kan", "nya", "lah", "kah", "an", "i")
+
+
+def stem(word: str) -> str:
+    """Pengakar ringan, konservatif. Cukup untuk mencocokkan 'mengundang' dengan 'undang'."""
+    for suffix in _SUFFIXES:
+        if word.endswith(suffix) and len(word) - len(suffix) >= 4:
+            word = word[: -len(suffix)]
+            break
+    for prefix in _PREFIXES:
+        minimum = (
+            5 if len(prefix) <= 2 else 4
+        )  # awalan pendek rawan memotong kata dasar ("server")
+        if word.startswith(prefix) and len(word) - len(prefix) >= minimum:
+            return word[len(prefix) :]
+    return word
+
+
+def stem_text(text: str) -> str:
+    return " ".join(stem(w) for w in re.findall(r"[a-z0-9]{3,}", text.lower()))
+
+
+def query_terms(text: str) -> list[str]:
     words = [w for w in re.findall(r"[a-z0-9]{3,}", text.lower()) if w not in _STOP]
-    unique = list(dict.fromkeys(words))[:12]
-    return " OR ".join(f'"{w}"' for w in unique) if unique else None
+    return list(dict.fromkeys(stem(w) for w in words))[:12]
 
 
-def search(db: Database, text: str, limit: int = 5) -> list[Hit]:
+def build_query(text: str) -> str | None:
+    variants: list[str] = []
+    for term in query_terms(text):
+        variants.append(term)
+        variants.extend(stem(v) for v in SYNONYMS.get(term, []))
+    variants = list(dict.fromkeys(variants))
+    return " OR ".join(f'"{v}"*' for v in variants) if variants else None
+
+
+def _coverage(terms: list[str], tokens: set[str]) -> tuple[float, bool]:
+    """Bobot istilah query yang muncul di chunk, dan apakah ada istilah non-umum yang cocok."""
+    total = matched = 0.0
+    specific = False
+    for term in terms:
+        weight = 0.3 if term in GENERIC else 1.0
+        total += weight
+        options = [term] + [stem(v) for v in SYNONYMS.get(term, [])]
+        if any(tok.startswith(o) for o in options for tok in tokens):
+            matched += weight
+            specific = specific or term not in GENERIC
+    return (matched / total if total else 0.0), specific
+
+
+def _cutoff(max_age_days: int | None) -> str | None:
+    if not max_age_days:
+        return None
+    return (datetime.date.today() - datetime.timedelta(days=max_age_days)).isoformat()
+
+
+def search(
+    db: Database, text: str, limit: int = 5, max_age_days: int | None = None
+) -> list[Hit]:
+    """FTS5 untuk kandidat, lalu saring dengan cakupan istilah. Dokumen usang tidak dipakai."""
     query = build_query(text)
+    terms = query_terms(text)
     if not query:
         return []
+    cutoff = _cutoff(max_age_days)
+    sql = (
+        "SELECT c.chunk_id, c.doc_id, c.heading, c.body, c.last_verified_at, d.source "
+        "FROM chunks_fts f JOIN knowledge_chunks c ON c.chunk_id=f.chunk_id "
+        "JOIN knowledge_docs d ON d.doc_id=c.doc_id "
+        "WHERE chunks_fts MATCH ? AND d.status='approved' "
+        + ("AND d.last_verified_at>=? " if cutoff else "")
+        + "ORDER BY bm25(chunks_fts, 0, 3.0, 1.0, 1.0) LIMIT 30"
+    )
+    params = (query, cutoff) if cutoff else (query,)
     with db.connect() as conn:
-        rows = conn.execute(
-            "SELECT c.chunk_id, c.doc_id, c.heading, c.body, c.last_verified_at, d.source "
-            "FROM chunks_fts f JOIN knowledge_chunks c ON c.chunk_id=f.chunk_id "
-            "JOIN knowledge_docs d ON d.doc_id=c.doc_id "
-            "WHERE chunks_fts MATCH ? AND d.status='approved' ORDER BY bm25(chunks_fts, 0, 3.0, 1.0) LIMIT ?",
-            (query, limit),
-        ).fetchall()
+        rows = conn.execute(sql, params).fetchall()
+    scored = []
+    for rank, r in enumerate(rows):
+        raw = f"{r['heading']} {r['body']}"
+        tokens = set(re.findall(r"[a-z0-9]+", raw.lower())) | set(
+            stem_text(raw).split()
+        )
+        coverage, specific = _coverage(terms, tokens)
+        if coverage >= MIN_COVERAGE and (specific or all(t in GENERIC for t in terms)):
+            scored.append((-coverage, rank, r))
+    scored.sort(key=lambda x: (x[0], x[1]))
     return [
         Hit(
             r["chunk_id"],
@@ -118,5 +230,15 @@ def search(db: Database, text: str, limit: int = 5) -> list[Hit]:
             r["last_verified_at"] or "",
             r["source"] or "",
         )
-        for r in rows
+        for _, _, r in scored[:limit]
     ]
+
+
+def stale_documents(db: Database, max_age_days: int) -> list[str]:
+    cutoff = _cutoff(max_age_days)
+    with db.connect() as conn:
+        rows = conn.execute(
+            "SELECT doc_id FROM knowledge_docs WHERE status='approved' AND last_verified_at<?",
+            (cutoff,),
+        ).fetchall()
+    return [r["doc_id"] for r in rows]

@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from pathlib import Path
 
 from . import maintenance
 from .config import Settings
@@ -22,6 +23,9 @@ def main(argv=None) -> int:
     for name in ("pause", "resume", "delete", "export"):
         sub.add_parser(name).add_argument("customer_id")
     sub.add_parser("backup")
+    sub.add_parser("attention")
+    sub.add_parser("ack").add_argument("customer_id")
+    sub.add_parser("restore").add_argument("file")
     purge = sub.add_parser("purge")
     purge.add_argument("--days", type=int, required=True)
     a = p.parse_args(argv)
@@ -59,7 +63,25 @@ def main(argv=None) -> int:
             else "tidak ditemukan"
         )
     elif a.cmd == "backup":
-        print(maintenance.backup(db, s.backup_dir))
+        print(maintenance.backup(db, s.backup_dir, s.backup_keep))
+    elif a.cmd == "attention":
+        with db.connect() as c:
+            rows = c.execute(
+                "SELECT customer_id, mode, attention_reason FROM conversations WHERE needs_attention=1 ORDER BY attention_at"
+            ).fetchall()
+        for r in rows:
+            print(r["customer_id"], r["mode"], r["attention_reason"])
+        print(f"{len(rows)} percakapan butuh admin")
+    elif a.cmd == "ack":
+        with db.transaction() as c:
+            manager.clear_attention(c, a.customer_id)
+            db.audit(c, actor, "attention_ack", a.customer_id)
+        print("ok")
+    elif a.cmd == "restore":
+        print(
+            "Pastikan layanan berhenti. Cadangan pengaman:",
+            maintenance.restore(Path(a.file), s.db_path, s.backup_dir),
+        )
     elif a.cmd == "purge":
         print(json.dumps(maintenance.purge_expired(db, a.days)))
     return 0

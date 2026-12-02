@@ -86,6 +86,8 @@ def record_inbound(
         if conv["mode"] == "ai"
         else ("skipped", f"mode_{conv['mode']}")
     )
+    if conv["mode"] == "paused":  # pelanggan masih menunggu dan AI tidak akan menjawab
+        manager.set_attention(conn, e_customer, "customer_waiting", keep_existing=True)
     conn.execute(
         "INSERT INTO jobs(message_id, customer_id, status, reason, created_at, updated_at) VALUES (?,?,?,?,?,?)",
         (message_id, e_customer, status, reason, now(), now()),
@@ -116,7 +118,7 @@ def _outbound(db, conn, e: Event) -> str:
         return "ignored"
     manager.ensure(conn, e.customer_id, e.phone, e.ts)
     verdict = handover.handle_outbound(
-        db, conn, e.customer_id, e.message_id, e.content, e.sender_type
+        db, conn, e.customer_id, e.message_id, e.sender_type, e.ts
     )
     conn.execute(
         "INSERT OR IGNORE INTO messages(message_id, customer_id, direction, sender_type, message_type, content, has_media, status, ts, origin) "
@@ -132,7 +134,7 @@ def _outbound(db, conn, e: Event) -> str:
         ),
     )
     manager.touch_outbound(conn, e.customer_id, e.ts)
-    return "recorded" if verdict == "own" else "takeover"
+    return "recorded" if verdict in ("own", "pending") else "takeover"
 
 
 def claim_next(db: Database, max_attempts: int):
@@ -219,6 +221,12 @@ def retry_later(
                 "UPDATE jobs SET status='failed', reason=?, lease_until=NULL, updated_at=? WHERE id=?",
                 (category, now(), job_id),
             )
+            cust = conn.execute(
+                "SELECT customer_id FROM jobs WHERE id=?", (job_id,)
+            ).fetchone()["customer_id"]
+            manager.set_attention(
+                conn, cust, f"job_failed:{category}"
+            )  # pelanggan tak terjawab: admin harus tahu
             return "failed"
         conn.execute(
             "UPDATE jobs SET status='queued', reason=?, run_after=?, lease_until=NULL, updated_at=? WHERE id=?",

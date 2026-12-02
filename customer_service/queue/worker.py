@@ -68,7 +68,11 @@ class Processor:
         if rules.is_greeting(text):
             return await self._deliver(job, rules.GREETING_TEXT, pause=None)
         hits = await asyncio.to_thread(
-            retriever.search, self.db, text, self.s.retrieval_limit
+            retriever.search,
+            self.db,
+            text,
+            self.s.retrieval_limit,
+            self.s.knowledge_max_age_days,
         )
         if not hits:
             return await self._deliver(
@@ -105,6 +109,13 @@ class Processor:
         await self._deliver(job, answer.answer, pause=None, llm_ms=llm_ms)
 
     # ---- gerbang kirim -------------------------------------------------
+    def _flag(self, cid: str, reason: str) -> None:
+        """Catat dulu bahwa admin perlu melihat percakapan, SEBELUM pelanggan diberi tahu apa pun."""
+        with self.db.transaction() as c:
+            conv = manager.get(c, cid)
+            if conv is not None and conv["mode"] == "ai":
+                manager.set_attention(c, cid, reason)
+
     async def _deliver(
         self, job, text: str, pause: str | None, llm_ms: int | None = None
     ) -> None:
@@ -114,6 +125,8 @@ class Processor:
             "llm_ms": llm_ms,
             "draft": text,
         }
+        if pause:
+            await asyncio.to_thread(self._flag, cid, pause)
         if self.s.outbound_mode == "off":
             return store.finish(self.db, jid, "skipped", "outbound_disabled", **extra)
         with self.db.transaction() as conn:
@@ -129,13 +142,13 @@ class Processor:
         try:
             result = await asyncio.to_thread(self.sender.send_text, cid, text)
         except RateLimited as exc:
-            await asyncio.to_thread(self._drop_outbound, jid)
+            await asyncio.to_thread(self._end_unsent, jid, cid, None)
             await asyncio.to_thread(
                 self._retry, jid, "rate_limited", int(exc.retry_after)
             )
             return
         except Rejected as exc:
-            await asyncio.to_thread(self._mark_outbound, jid, "failed")
+            await asyncio.to_thread(self._end_unsent, jid, cid, "failed")
             status, why = (
                 ("skipped", "window_closed")
                 if "window" in exc.code.lower()
@@ -144,7 +157,7 @@ class Processor:
             return store.finish(self.db, jid, status, why, **extra)
         except (Ambiguous, SambunganError):
             # Hasil tidak pasti: JANGAN kirim ulang. Rekonsiliasi lewat riwayat.
-            await asyncio.to_thread(self._mark_outbound, jid, "ambiguous")
+            await asyncio.to_thread(self._mark_ambiguous, jid)
             return store.finish(self.db, jid, "failed", "send_ambiguous", **extra)
         await asyncio.to_thread(self._record_sent, job, result.message_id, text, pause)
         store.finish(self.db, jid, "sent", None, **extra)
@@ -164,32 +177,44 @@ class Processor:
             return "invalid_text"
         if conn.execute("SELECT 1 FROM outbound WHERE job_id=?", (jid,)).fetchone():
             return "already_replied"
+        if handover.in_flight(conn, conv["customer_id"]):
+            return "pending_reconciliation"  # ada pengiriman lain yang hasilnya belum pasti
+        if conn.execute(
+            "SELECT 1 FROM pending_outbound WHERE customer_id=?", (conv["customer_id"],)
+        ).fetchone():
+            return "unverified_outbound_pending"
+        inbound_ts = conn.execute(
+            "SELECT ts FROM messages m JOIN jobs j USING(message_id) WHERE j.id=?",
+            (jid,),
+        ).fetchone()["ts"]
         newer = conn.execute(
-            "SELECT 1 FROM messages WHERE customer_id=? AND direction='outbound' AND origin<>'ai' AND ts>=? "
+            "SELECT 1 FROM messages WHERE customer_id=? AND direction='outbound' AND ts>=? "
             "AND message_id NOT IN (SELECT message_id FROM outbound WHERE message_id IS NOT NULL)",
-            (
-                conv["customer_id"],
-                conn.execute(
-                    "SELECT ts FROM messages m JOIN jobs j USING(message_id) WHERE j.id=?",
-                    (jid,),
-                ).fetchone()["ts"],
-            ),
+            (conv["customer_id"], inbound_ts),
         ).fetchone()
         if newer:
             return "business_replied"
         return None
 
-    def _drop_outbound(self, jid: int):
+    def _end_unsent(self, jid: int, cid: str, status: str | None):
+        """API memastikan tidak ada pesan terkirim. Pesan keluar lain yang tiba selama itu bukan milik kita."""
         with self.db.transaction() as c:
-            c.execute(
-                "DELETE FROM outbound WHERE job_id=? AND status='sending'", (jid,)
-            )
+            if status:
+                c.execute(
+                    "UPDATE outbound SET status=?, updated_at=? WHERE job_id=?",
+                    (status, now(), jid),
+                )
+            else:
+                c.execute(
+                    "DELETE FROM outbound WHERE job_id=? AND status='sending'", (jid,)
+                )
+            handover.settle_pending(self.db, c, cid, set())
 
-    def _mark_outbound(self, jid: int, status: str):
+    def _mark_ambiguous(self, jid: int):
         with self.db.transaction() as c:
             c.execute(
-                "UPDATE outbound SET status=?, updated_at=? WHERE job_id=?",
-                (status, now(), jid),
+                "UPDATE outbound SET status='ambiguous', updated_at=? WHERE job_id=?",
+                (now(), jid),
             )
 
     def _record_sent(self, job, message_id: str, text: str, pause: str | None):
@@ -205,7 +230,9 @@ class Processor:
                 (message_id, cid, text, now()),
             )
             manager.touch_outbound(c, cid, now())
-            if pause:
+            handover.settle_pending(self.db, c, cid, {message_id})
+            conv = manager.get(c, cid)
+            if pause and conv["mode"] == "ai":
                 manager.set_mode(self.db, c, cid, "paused", pause, "system:ai")
             self.db.checkpoint_set(c, "last_reply_at", str(now()))
 

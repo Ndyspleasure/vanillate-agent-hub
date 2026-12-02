@@ -109,7 +109,7 @@ class WebhookTests(TempCase):
         self.assertEqual(self.jobs(), [])
 
     def test_tunnel_traffic_cannot_reach_admin_or_health(self):
-        auth = {"authorization": "Bearer admin-token"}
+        auth = {"authorization": "Bearer admin-token-0123456789"}
         self.assertEqual(
             self.client.get("/admin/conversations", headers=auth).status_code, 200
         )
@@ -133,7 +133,7 @@ class WebhookTests(TempCase):
 
     def test_admin_pause_resume_audited_and_delete(self):
         self.post(make_payload("message_received.json", "evt-1", "m1"))
-        auth = {"authorization": "Bearer admin-token"}
+        auth = {"authorization": "Bearer admin-token-0123456789"}
         self.assertEqual(
             self.client.post(
                 "/admin/conversations/cust_synthetic_1/pause", headers=auth

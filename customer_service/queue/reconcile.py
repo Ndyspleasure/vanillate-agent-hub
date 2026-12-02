@@ -66,7 +66,7 @@ def reconcile_history(db: Database, client) -> dict:
             elif direction == "outbound":
                 manager.ensure(conn, cid, contact.get("phone_number"), ts)
                 verdict = handover.handle_outbound(
-                    db, conn, cid, mid, content, item.get("sender_type")
+                    db, conn, cid, mid, item.get("sender_type"), ts
                 )
                 conn.execute(
                     "INSERT OR IGNORE INTO messages(message_id, customer_id, direction, sender_type, message_type, content, status, ts, origin) "
@@ -74,7 +74,7 @@ def reconcile_history(db: Database, client) -> dict:
                     (mid, cid, item.get("sender_type"), mtype, content, ts),
                 )
                 manager.touch_outbound(conn, cid, ts)
-                if verdict != "own":
+                if verdict in ("human", "unverified"):
                     stats["takeover"] += 1
     with db.transaction() as c:
         db.checkpoint_set(c, "history_since", str(newest))
@@ -82,11 +82,27 @@ def reconcile_history(db: Database, client) -> dict:
     return stats
 
 
+def mark_stale_sending(db: Database, older_than: int = 120) -> int:
+    """Pengiriman yang tertinggal 'sending' (proses mati setelah memanggil API) hasilnya tidak diketahui."""
+    with db.transaction() as c:
+        return c.execute(
+            "UPDATE outbound SET status='ambiguous', updated_at=? WHERE status='sending' AND created_at<?",
+            (now(), now() - older_than),
+        ).rowcount
+
+
 def reconcile_ambiguous(db: Database, client, give_up_after: int = 900) -> dict:
-    """Cocokkan pengiriman ambigu dengan riwayat. Tidak pernah mengirim ulang."""
+    """Cocokkan pengiriman ambigu dengan riwayat. Tidak pernah mengirim ulang.
+
+    Syarat cocok: arah keluar, `sender_type` == 'business' (asal API), isi sama, dan id belum dipakai.
+    Pesan manual berisi sama (`business_app` atau `agent`) TIDAK dianggap pesan AI.
+    """
     out = {"sent": 0, "failed": 0, "pending": 0}
+    mark_stale_sending(db)
     with db.connect() as c:
-        rows = c.execute("SELECT * FROM outbound WHERE status='ambiguous'").fetchall()
+        rows = c.execute(
+            "SELECT * FROM outbound WHERE status='ambiguous' ORDER BY id"
+        ).fetchall()
     for row in rows:
         try:
             items = list(
@@ -97,26 +113,36 @@ def reconcile_ambiguous(db: Database, client, give_up_after: int = 900) -> dict:
         except SambunganError:
             out["pending"] += 1
             continue
-        match = next(
-            (
-                i
-                for i in items
-                if str(i.get("direction", "")).lower() == "outbound"
-                and handover.content_hash(i.get("content")) == row["content_hash"]
-            ),
-            None,
-        )
         with db.transaction() as conn:
+            claimed = {
+                r["message_id"]
+                for r in conn.execute(
+                    "SELECT message_id FROM outbound WHERE message_id IS NOT NULL"
+                )
+            }
+            match = next(
+                (
+                    i
+                    for i in items
+                    if str(i.get("direction", "")).lower() == "outbound"
+                    and str(i.get("sender_type", "")).lower() == handover.API_SENDER
+                    and handover.content_hash(i.get("content")) == row["content_hash"]
+                    and str(i.get("id")) not in claimed
+                ),
+                None,
+            )
             if match:
+                mid = str(match["id"])
                 conn.execute(
                     "UPDATE outbound SET message_id=?, status='sent', updated_at=? WHERE id=?",
-                    (str(match["id"]), now(), row["id"]),
+                    (mid, now(), row["id"]),
                 )
                 if row["job_id"]:
                     conn.execute(
                         "UPDATE jobs SET status='sent', reason='reconciled', updated_at=? WHERE id=?",
                         (now(), row["job_id"]),
                     )
+                handover.settle_pending(db, conn, row["customer_id"], {mid})
                 out["sent"] += 1
             elif now() - row["created_at"] > give_up_after:
                 conn.execute(
@@ -127,9 +153,11 @@ def reconcile_ambiguous(db: Database, client, give_up_after: int = 900) -> dict:
                     conn,
                     "system:reconcile",
                     "send_not_delivered",
-                    row["customer_id"],
+                    None,
                     f"outbound={row['id']}",
                 )
+                manager.set_attention(conn, row["customer_id"], "reply_not_delivered")
+                handover.settle_pending(db, conn, row["customer_id"], set())
                 out["failed"] += 1
             else:
                 out["pending"] += 1

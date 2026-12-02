@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import datetime
 import hashlib
 import re
 from dataclasses import dataclass
@@ -42,10 +43,13 @@ def parse_document(path: Path, root: Path) -> Document:
         raise KnowledgeError(f"{path.name}: status '{status}' tidak valid")
     if not meta.get("title"):
         raise KnowledgeError(f"{path.name}: title wajib")
-    if status == "approved" and not meta.get("last_verified_at"):
-        raise KnowledgeError(
-            f"{path.name}: dokumen approved wajib punya last_verified_at"
-        )
+    if status == "approved":
+        try:
+            datetime.date.fromisoformat(meta.get("last_verified_at", ""))
+        except ValueError as exc:
+            raise KnowledgeError(
+                f"{path.name}: dokumen approved wajib punya last_verified_at format YYYY-MM-DD"
+            ) from exc
     return Document(
         path=path.relative_to(root).as_posix(),
         doc_id=path.stem,

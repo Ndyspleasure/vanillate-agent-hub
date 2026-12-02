@@ -13,6 +13,7 @@ from ..sambungan import signatures
 from ..sambungan.schemas import InvalidEvent, parse_event
 
 router = APIRouter()
+CAPTURE_LIMIT = 50  # jumlah maksimum berkas tangkapan agar folder tidak membengkak
 log = logging.getLogger("cs.webhook")
 
 
@@ -38,11 +39,24 @@ def _count(db, name: str):
         db.bump(c, name)
 
 
+def _capture(settings, headers, payload) -> None:
+    """Simpan bentuk payload TERSANITASI (tanpa nomor, nama, isi, atau ID asli) untuk fixture nyata."""
+    from ..sanitize import sanitize_payload
+
+    directory = settings.capture_dir
+    directory.mkdir(parents=True, exist_ok=True)
+    if len(list(directory.glob("*.json"))) >= CAPTURE_LIMIT:
+        return
+    result = sanitize_payload(payload, dict(headers))
+    name = f"{int(time.time() * 1000)}-{str(payload.get('event_type', 'unknown')).replace('.', '_')}.json"
+    (directory / name).write_text(
+        json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+
+
 @router.post("/webhooks/sambungan")
 async def receive(request: Request):
     app = request.app.state.cs
-    if not app.limiter.allow():
-        return Response(status_code=429, headers={"Retry-After": "30"})
     declared = request.headers.get("content-length")
     if declared and declared.isdigit() and int(declared) > app.settings.max_body_bytes:
         return Response(status_code=413)
@@ -53,20 +67,31 @@ async def receive(request: Request):
             return Response(status_code=413)
     signature = request.headers.get("x-sambungan-signature", "")
     if not signatures.verify(app.settings.webhook_secret, raw, signature):
+        # Pembatas khusus kegagalan: banjir tanda tangan palsu tidak boleh menghalangi event sah.
         await run_in_threadpool(_count, app.db, "signature_failures")
         log.warning("webhook ditolak: signature tidak valid")
+        if not app.fail_limiter.allow():
+            return Response(status_code=429, headers={"Retry-After": "60"})
         return Response(status_code=401)
+    if not app.limiter.allow():
+        return Response(status_code=429, headers={"Retry-After": "30"})
     try:
+        parsed = json.loads(raw)
         event = parse_event(
             request.headers.get("x-sambungan-event", ""),
             request.headers.get("x-sambungan-delivery", ""),
             request.headers.get("x-sambungan-idempotency-key"),
-            json.loads(raw),
+            parsed,
         )
     except (InvalidEvent, ValueError):
         # Tanda tangan sah tetapi bentuk tak dikenal: 2xx agar provider tidak mengulang tanpa henti.
         await run_in_threadpool(_count, app.db, "invalid_events")
         return Response(status_code=202)
+    if app.settings.capture_dir:
+        try:
+            await run_in_threadpool(_capture, app.settings, request.headers, parsed)
+        except OSError:
+            log.warning("gagal menyimpan tangkapan tersanitasi")
     try:
         outcome = await run_in_threadpool(store.ingest_event, app.db, event)
     except (sqlite3.Error, OSError):
