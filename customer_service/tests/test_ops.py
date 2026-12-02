@@ -337,6 +337,120 @@ class WebhookHardening(TempCase):
         self.assertEqual(json.loads(text)["provenance"], "sanitized-real-capture")
 
 
+class UnknownShapeDiagnostics(TempCase):
+    """Payload bertanda tangan sah tetapi bentuknya tidak dikenal parser: harus terlihat penyebabnya, tanpa bocor."""
+
+    def setUp(self):
+        super().setUp()
+        self.cap = self.settings.data_dir / "captures"
+        s = replace(self.settings, capture_dir=self.cap)
+        ollama = mock.AsyncMock()
+        ollama.available.return_value = False
+        self.client = TestClient(
+            create_app(s, ollama=ollama, sender=mock.Mock(), start_worker=False)
+        )
+        self.client.__enter__()
+        self.addCleanup(self.client.__exit__, None, None, None)
+
+    def post(self, payload, **override):
+        raw = json.dumps(payload).encode()
+        h = headers(payload, raw)
+        h.update(override)
+        return self.client.post("/webhooks/sambungan", content=raw, headers=h)
+
+    def counter(self, name):
+        with self.db.connect() as c:
+            row = c.execute(
+                "SELECT value FROM checkpoints WHERE name=?", (name,)
+            ).fetchone()
+        return int(row["value"]) if row else 0
+
+    def test_unknown_shape_is_acknowledged_logged_counted_and_captured_sanitized(self):
+        p = make_payload(
+            "message_received.json",
+            "u1",
+            "m1",
+            content="ISI-RAHASIA-PELANGGAN",
+            customer_phone="628123456789",
+        )
+        p["timestamp"] = 1796219782  # epoch angka, bukan teks ISO
+        with self.assertLogs("cs.webhook", level="WARNING") as logs:
+            r = self.post(p)
+        self.assertEqual(r.status_code, 202)
+        self.assertEqual(self.counter("invalid_events"), 1)
+        self.assertTrue(any("timestamp" in line for line in logs.output))
+        files = list(self.cap.glob("*invalid-*.json"))
+        self.assertEqual(len(files), 1)
+        text = files[0].read_text()
+        self.assertEqual(json.loads(text)["parse_error"], "timestamp")
+        for forbidden in ("ISI-RAHASIA-PELANGGAN", "628123456789", SECRET):
+            self.assertNotIn(forbidden, text)
+            self.assertNotIn(forbidden, "\n".join(logs.output))
+
+    def test_other_rejection_reasons_are_named(self):
+        def post_mutated(mutate, tag):
+            p = make_payload("message_received.json", f"u-{tag}", f"m-{tag}")
+            hdr_source = json.loads(json.dumps(p))
+            mutate(p)
+            raw = json.dumps(p).encode()
+            return self.client.post(
+                "/webhooks/sambungan", content=raw, headers=headers(hdr_source, raw)
+            )
+
+        cases = {
+            "message_id": lambda p: p["data"].update(message_id=12345),
+            "customer_id": lambda p: p["data"].pop("customer_id"),
+            "struktur": lambda p: p.pop("data"),
+        }
+        for reason, mutate in cases.items():
+            self.assertEqual(post_mutated(mutate, reason).status_code, 202, reason)
+        reasons = sorted(
+            json.loads(f.read_text())["parse_error"]
+            for f in self.cap.glob("*invalid-*.json")
+        )
+        self.assertEqual(reasons, ["customer_id", "message_id", "struktur"])
+
+    def test_header_mismatch_reason_and_non_json_body(self):
+        p = make_payload("message_received.json", "u2", "m2")
+        self.assertEqual(
+            self.post(p, **{"x-sambungan-event": "message.sent"}).status_code, 202
+        )
+        self.assertEqual(
+            json.loads(next(self.cap.glob("*invalid-*.json")).read_text())[
+                "parse_error"
+            ],
+            "header event tidak cocok",
+        )
+        raw = b"bukan json sama sekali"
+        h = headers(p, raw)
+        self.assertEqual(
+            self.client.post("/webhooks/sambungan", content=raw, headers=h).status_code,
+            202,
+        )
+        self.assertEqual(self.counter("invalid_events"), 2)
+        self.assertEqual(
+            len(list(self.cap.glob("*.json"))), 1
+        )  # tubuh bukan JSON: tidak ada yang bisa disanitasi
+
+    def test_nothing_is_stored_as_a_message_or_job_for_unknown_shape(self):
+        p = make_payload("message_received.json", "u3", "m3")
+        p["timestamp"] = 1
+        self.post(p)
+        with self.db.connect() as c:
+            for table in ("messages", "jobs", "conversations", "webhook_events"):
+                self.assertEqual(
+                    c.execute(f"SELECT COUNT(*) n FROM {table}").fetchone()["n"],
+                    0,
+                    table,
+                )
+
+    def test_valid_event_still_returns_200_and_is_captured_without_error_marker(self):
+        r = self.post(make_payload("message_received.json", "ok1", "okm1"))
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(list(self.cap.glob("*invalid-*.json")), [])
+        self.assertEqual(len(list(self.cap.glob("*message_received.json"))), 1)
+
+
 class RetentionAndBackup(TempCase):
     def seed(self, n=3):
         for i in range(n):

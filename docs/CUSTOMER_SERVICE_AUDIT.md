@@ -119,6 +119,10 @@ FTS5 tetap, tanpa vector database atau API embedding. Peningkatan: pengakar kata
 - **Mutation check:** 11 mutasi (nilai bawaan status, delivered/read pada respons awal, status history tidak diperiksa di kedua jalur, kunci generik, header tidak dipseudonimkan, `assert_clean` mengabaikan kunci/nama header/nilai header, `message.failed` dini diabaikan) semuanya terdeteksi tes.
 - **Persiapan staging baca-saja:** `docs/CUSTOMER_SERVICE_STAGING.md` dan `python -m customer_service.cli preflight` (menolak lanjut bila outbound tidak OFF, secret hilang, atau knowledge bermasalah).
 
+### 5.8 Temuan staging pertama: payload nyata tidak cocok dengan parser
+Pada staging baca-saja (2026-12-02) Sambungan mengirim `message.received`, `message.sent`, dan `message.delivered` dari nomor Support. Layanan menerima dan memverifikasi tanda tangan, tetapi menjawab 202 karena parser menolak bentuknya (tanda tangan sah, bentuk tidak dikenal). Artinya asumsi dari dokumentasi belum cocok dengan payload nyata, sesuai peringatan di bagian 1 dan 6. Tidak ada pesan terkirim ke pelanggan dan tidak ada pesan, job, atau percakapan yang tersimpan dari event itu.
+Perbaikan alat diagnosis: penolakan parser kini dicatat di log dengan **nama pemeriksaan yang gagal** (mis. `timestamp`, `message_id`, `header event tidak cocok`; tidak pernah nilai dari pelanggan), dan, bila `CS_CAPTURE_DIR` aktif, bentuk payload TERSANITASI ikut disimpan dengan penanda `parse_error`. Parser belum diubah: bentuk nyata harus dilihat dulu, tidak ditebak.
+
 ## 6. Risiko yang belum selesai
 
 1. **Integrasi belum terbukti pada payload nyata.** Seluruh bukti handover memakai fixture sintetis. Jika webhook nyata tidak memuat `sender_type` (sesuai dokumentasi), semua pesan keluar non-AI menjeda AI, yang aman tetapi bisa menjeda terlalu sering (mis. pesan lewat API pihak lain, broadcast).

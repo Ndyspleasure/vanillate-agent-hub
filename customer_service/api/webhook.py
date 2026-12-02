@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 import logging
 import sqlite3
 import time
@@ -39,7 +40,7 @@ def _count(db, name: str):
         db.bump(c, name)
 
 
-def _capture(settings, headers, payload) -> None:
+def _capture(settings, headers, payload, reason: str | None = None) -> None:
     """Simpan bentuk payload TERSANITASI (tanpa nomor, nama, isi, atau ID asli) untuk fixture nyata."""
     from ..sanitize import assert_clean, sanitize_payload
 
@@ -49,13 +50,24 @@ def _capture(settings, headers, payload) -> None:
         return
     raw_headers = dict(headers)
     result = sanitize_payload(payload, raw_headers)
+    if reason:  # alasan parser menolak: nama pemeriksaan saja, tanpa nilai apa pun dari pelanggan
+        result["parse_error"] = reason
     text = json.dumps(result, indent=2, ensure_ascii=False)
     if assert_clean(
         payload, text, raw_headers
     ):  # pagar terakhir: jangan tulis bila ada yang bocor
         log.warning("tangkapan dibatalkan: sanitasi tidak bersih")
         return
-    name = f"{int(time.time() * 1000)}-{str(payload.get('event_type', 'unknown')).replace('.', '_')}.json"
+    kind = (
+        result["payload"].get("event_type")
+        if isinstance(result["payload"], dict)
+        else None
+    )
+    kind = (
+        re.sub(r"[^a-z0-9]+", "_", str(kind or "unknown").lower()).strip("_")
+        or "unknown"
+    )
+    name = f"{int(time.time() * 1000)}-{'invalid-' if reason else ''}{kind}.json"
     (directory / name).write_text(text + "\n", encoding="utf-8")
 
 
@@ -82,15 +94,30 @@ async def receive(request: Request):
         return Response(status_code=429, headers={"Retry-After": "30"})
     try:
         parsed = json.loads(raw)
+    except ValueError:
+        parsed = None
+    try:
+        if parsed is None:
+            raise InvalidEvent("json")
         event = parse_event(
             request.headers.get("x-sambungan-event", ""),
             request.headers.get("x-sambungan-delivery", ""),
             request.headers.get("x-sambungan-idempotency-key"),
             parsed,
         )
-    except (InvalidEvent, ValueError):
+    except InvalidEvent as exc:
         # Tanda tangan sah tetapi bentuk tak dikenal: 2xx agar provider tidak mengulang tanpa henti.
+        # Alasan hanya berisi nama pemeriksaan (mis. "timestamp"), tidak pernah nilai dari pelanggan.
+        reason = str(exc)[:60]
+        log.warning("event bertanda tangan sah tetapi tidak dikenali: %s", reason)
         await run_in_threadpool(_count, app.db, "invalid_events")
+        if app.settings.capture_dir and isinstance(parsed, (dict, list)):
+            try:
+                await run_in_threadpool(
+                    _capture, app.settings, request.headers, parsed, reason
+                )
+            except OSError:
+                log.warning("gagal menyimpan tangkapan tersanitasi")
         return Response(status_code=202)
     if app.settings.capture_dir:
         try:
