@@ -117,9 +117,10 @@ KNOWN_HEADERS = {
     "host",
     "connection",
 }
-SAMBUNGAN_HEADER = re.compile(
-    r"x-sambungan-[a-z0-9-]{1,40}"
-)  # awalan milik penyedia: aman dipertahankan namanya
+# Bentuk yang boleh DIDAFTARKAN Founder lewat --allow-header atau CS_CAPTURE_ALLOW_HEADERS setelah diperiksa:
+# hanya huruf (tanpa angka, titik, atau @), jadi nomor telepon atau email tidak mungkin lolos sebagai nama.
+# Bentuk ini BUKAN pengecualian otomatis; nama header yang belum didaftarkan tetap dipseudonimkan.
+SAFE_HEADER_NAME = re.compile(r"x-sambungan-[a-z]{2,20}(?:-[a-z]{2,20}){0,2}")
 ID_KEYS = re.compile(r"(^id$|_id$)")
 PHONE_KEYS = {"customer_phone", "phone_number", "phone"}
 CONTENT_KEYS = {"content", "caption", "text", "body"}
@@ -140,12 +141,13 @@ SAFE_KEY = re.compile(
 
 
 class Sanitizer:
-    def __init__(self, extra_keys=()):
+    def __init__(self, extra_keys=(), extra_headers=()):
         self._salt = secrets.token_hex(
             8
         )  # acak per eksekusi: pseudonim tidak dapat dibalik
         self.redacted_enum_keys: set[str] = set()
         self.known = KNOWN_KEYS | set(extra_keys)
+        self.known_headers = KNOWN_HEADERS | set(extra_headers)
         self.pseudonymized_keys = 0
 
     def _hash(self, value: str, n: int = 12) -> str:
@@ -199,18 +201,20 @@ class Sanitizer:
         return self.value(key, node)
 
     def header_name(self, name: str) -> str:
-        if is_known_header(name):
+        if is_known_header(name, self.known_headers):
             return name
         self.pseudonymized_keys += 1
         return "x-redacted-" + self._hash(name, 8)
 
 
-def is_known_header(name: str) -> bool:
-    return name in KNOWN_HEADERS or bool(SAMBUNGAN_HEADER.fullmatch(name))
+def is_known_header(name: str, known=KNOWN_HEADERS) -> bool:
+    return name in known
 
 
-def sanitize_payload(payload, headers: dict | None = None, extra_keys=()) -> dict:
-    s = Sanitizer(extra_keys)
+def sanitize_payload(
+    payload, headers: dict | None = None, extra_keys=(), extra_headers=()
+) -> dict:
+    s = Sanitizer(extra_keys, extra_headers)
     clean = s.walk("", payload)
     out_headers = {}
     for raw_name, val in (headers or {}).items():
@@ -254,7 +258,11 @@ def sanitize_payload(payload, headers: dict | None = None, extra_keys=()) -> dic
 
 
 def assert_clean(
-    original, sanitized_text: str, headers: dict | None = None, extra_keys=()
+    original,
+    sanitized_text: str,
+    headers: dict | None = None,
+    extra_keys=(),
+    extra_headers=(),
 ) -> list[str]:
     """Kembalikan temuan kebocoran: nilai asli (>= 4 karakter), nama kunci tak dikenal, atau header asli.
 
@@ -285,7 +293,7 @@ def assert_clean(
     for raw_name, val in (headers or {}).items():
         name = str(raw_name).lower()
         if (
-            not is_known_header(name)
+            not is_known_header(name, KNOWN_HEADERS | set(extra_headers))
             and name not in DROP_HEADERS
             and json.dumps(name) in sanitized_text
         ):
@@ -311,17 +319,27 @@ def main(argv=None) -> int:
         default=[],
         help="nama field yang sudah diperiksa manual dan aman dipertahankan (hanya huruf kecil, angka, garis bawah)",
     )
+    p.add_argument(
+        "--allow-header",
+        action="append",
+        default=[],
+        help="nama header x-sambungan-... yang sudah diperiksa manual (hanya huruf dan tanda hubung)",
+    )
     a = p.parse_args(argv)
     bad = [k for k in a.allow_key if not SAFE_KEY.match(k)]
     if bad:
         print(f"GAGAL: --allow-key tidak valid: {bad}", file=sys.stderr)
         return 2
+    bad_headers = [h for h in a.allow_header if not SAFE_HEADER_NAME.fullmatch(h)]
+    if bad_headers:
+        print(f"GAGAL: --allow-header tidak valid: {bad_headers}", file=sys.stderr)
+        return 2
     raw = json.loads(a.source.read_text(encoding="utf-8"))
     headers = raw.get("headers") if isinstance(raw, dict) and "payload" in raw else None
     payload = raw["payload"] if headers is not None else raw
-    result = sanitize_payload(payload, headers, a.allow_key)
+    result = sanitize_payload(payload, headers, a.allow_key, a.allow_header)
     text = json.dumps(result, indent=2, ensure_ascii=False)
-    leaks = assert_clean(payload, text, headers, a.allow_key)
+    leaks = assert_clean(payload, text, headers, a.allow_key, a.allow_header)
     if leaks:
         print(f"GAGAL: data asli masih ada di {leaks}", file=sys.stderr)
         return 1

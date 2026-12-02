@@ -570,30 +570,141 @@ class DeliveryHeaderHandling(TempCase):
             self.assertNotIn("EVT-REAL-1", json.dumps(out))
             self.assertNotIn("BUKAN-EVENT-ID", json.dumps(out))
 
-    def test_sanitizer_keeps_provider_header_names_but_hides_values_and_other_names(
+    PAYLOAD = {"event_type": "message.received", "event_id": "e", "data": {}}
+
+    def test_unregistered_x_sambungan_header_names_are_pseudonymized_even_with_personal_data(
         self,
     ):
+        hdrs = {
+            "X-Sambungan-Attempt": "3",
+            "X-Sambungan-Customer-6281233334444": "6281233334444",
+            "X-Sambungan-Budi-Santoso": "Budi",
+            "X-Sambungan-Signature": "SIGRAHASIA",
+            "X-Orang-Budi": "Budi",
+        }
+        out = sanitize.sanitize_payload(self.PAYLOAD, hdrs)
+        text = json.dumps(out)
+        for leaked in (
+            "6281233334444",
+            "budi-santoso",
+            "customer-628",
+            "attempt",
+            "x-orang-budi",
+            "sigrahasia",
+        ):
+            self.assertNotIn(leaked, text.lower())
+        self.assertNotIn("x-sambungan-signature", out["headers"])
+        self.assertTrue(sum(k.startswith("x-redacted-") for k in out["headers"]) >= 4)
+        self.assertEqual(sanitize.assert_clean(self.PAYLOAD, text, hdrs), [])
+
+    def test_assert_clean_catches_a_leaked_provider_style_header_name(self):
+        hdrs = {"X-Sambungan-Customer-6281233334444": "x"}
+        leaks = sanitize.assert_clean(
+            self.PAYLOAD, '{"x-sambungan-customer-6281233334444": "<disamarkan>"}', hdrs
+        )
+        self.assertEqual(leaks, ["header:x-sambungan-customer-6281233334444"])
+
+    def test_registered_header_name_is_kept_but_its_value_stays_hidden(self):
+        hdrs = {"X-Sambungan-Attempt": "3"}
         out = sanitize.sanitize_payload(
-            {"event_type": "message.received", "event_id": "e", "data": {}},
-            {
-                "X-Sambungan-Attempt": "3",
-                "X-Sambungan-Signature": "SIGRAHASIA",
-                "X-Orang-Budi": "Budi",
-                "CF-Ray": "abc",
-            },
+            self.PAYLOAD, hdrs, extra_headers=("x-sambungan-attempt",)
         )
         self.assertEqual(out["headers"]["x-sambungan-attempt"], "<disamarkan>")
-        self.assertNotIn("x-sambungan-signature", out["headers"])
-        self.assertNotIn("x-orang-budi", out["headers"])
-        self.assertTrue(any(k.startswith("x-redacted-") for k in out["headers"]))
         self.assertEqual(
             sanitize.assert_clean(
-                {"event_type": "message.received"},
+                self.PAYLOAD,
                 json.dumps(out),
-                {"X-Sambungan-Attempt": "3", "X-Orang-Budi": "Budi"},
+                hdrs,
+                extra_headers=("x-sambungan-attempt",),
             ),
             [],
         )
+
+    def test_allow_header_accepts_only_letter_only_provider_names(self):
+        import io
+        from contextlib import redirect_stderr
+
+        with tempfile.TemporaryDirectory() as d:
+            src, dst = Path(d) / "in.json", Path(d) / "out.json"
+            src.write_text(json.dumps(self.PAYLOAD))
+            for bad in (
+                "x-sambungan-customer-6281233334444",
+                "x-sambungan-budi@example.com",
+                "x-orang-budi",
+                "X-Sambungan-Attempt",
+                "x-sambungan-",
+            ):
+                with redirect_stderr(io.StringIO()):
+                    self.assertEqual(
+                        sanitize.main([str(src), str(dst), "--allow-header", bad]),
+                        2,
+                        bad,
+                    )
+            self.assertEqual(
+                sanitize.main(
+                    [str(src), str(dst), "--allow-header", "x-sambungan-attempt"]
+                ),
+                0,
+            )
+
+    def test_capture_allow_headers_setting_is_validated(self):
+        base = Settings(data_dir=Path(tempfile.mkdtemp()))
+        replace(
+            base, capture_allow_headers=frozenset({"x-sambungan-attempt"})
+        ).validate()
+        for bad in (
+            "x-sambungan-customer-6281233334444",
+            "x-sambungan-a@b",
+            "x-lain-header",
+        ):
+            with self.assertRaises(ValueError, msg=bad):
+                replace(base, capture_allow_headers=frozenset({bad})).validate()
+
+    def test_webhook_capture_hides_personal_header_names_and_logs_only_safe_ones(self):
+        p = make_payload("message_received.json", "hc1", "hm1")
+        raw = json.dumps(p).encode()
+        h = headers(p, raw)
+        h["X-Sambungan-Attempt"] = "2"
+        h["X-Sambungan-Customer-6281233334444"] = "6281233334444"
+        with self.assertLogs("cs.webhook", level="INFO") as logs:
+            self.assertEqual(
+                self.client.post(
+                    "/webhooks/sambungan", content=raw, headers=h
+                ).status_code,
+                200,
+            )
+        joined = "\n".join(logs.output)
+        self.assertIn(
+            "x-sambungan-attempt", joined
+        )  # nama aman tampil di log lokal agar bisa didaftarkan
+        self.assertIn("+1 nama lain disamarkan", joined)
+        self.assertNotIn("6281233334444", joined)
+        text = next(self.cap.glob("*message_received.json")).read_text()
+        self.assertNotIn("6281233334444", text)
+        self.assertNotIn("x-sambungan-attempt", text)
+
+    def test_webhook_capture_keeps_registered_header_name(self):
+        cap = self.settings.data_dir / "captures2"
+        s = replace(
+            self.settings,
+            capture_dir=cap,
+            capture_allow_headers=frozenset({"x-sambungan-attempt"}),
+        )
+        ollama = mock.AsyncMock()
+        ollama.available.return_value = False
+        with TestClient(
+            create_app(s, ollama=ollama, sender=mock.Mock(), start_worker=False)
+        ) as client:
+            p = make_payload("message_received.json", "hc2", "hm2")
+            raw = json.dumps(p).encode()
+            h = headers(p, raw)
+            h["X-Sambungan-Attempt"] = "2"
+            self.assertEqual(
+                client.post("/webhooks/sambungan", content=raw, headers=h).status_code,
+                200,
+            )
+        saved = json.loads(next(cap.glob("*message_received.json")).read_text())
+        self.assertEqual(saved["headers"]["x-sambungan-attempt"], "<disamarkan>")
 
 
 class RetentionAndBackup(TempCase):

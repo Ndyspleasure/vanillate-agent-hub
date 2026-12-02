@@ -63,6 +63,8 @@ class Settings:
     capture_dir: Path | None = (
         None  # bila diisi: simpan bentuk payload TERSANITASI untuk fixture nyata
     )
+    # Nama header x-sambungan-... yang sudah diperiksa Founder dan boleh dipertahankan di tangkapan.
+    capture_allow_headers: frozenset[str] = frozenset()
 
     @property
     def db_path(self) -> Path:
@@ -82,6 +84,15 @@ class Settings:
             raise ValueError(f"outbound_mode harus salah satu dari {OUTBOUND_MODES}")
         if self.retention_days is not None and self.retention_days < 1:
             raise ValueError("CS_RETENTION_DAYS harus bilangan bulat >= 1")
+        from .sanitize import SAFE_HEADER_NAME
+
+        bad = [
+            h for h in self.capture_allow_headers if not SAFE_HEADER_NAME.fullmatch(h)
+        ]
+        if bad:
+            raise ValueError(
+                "CS_CAPTURE_ALLOW_HEADERS hanya boleh berisi nama x-sambungan-... berhuruf saja"
+            )
         if self.admin_token and len(self.admin_token) < 16:
             raise ValueError("CS_ADMIN_TOKEN minimal 16 karakter")
         if self.host not in ("127.0.0.1", "localhost", "::1"):
@@ -126,6 +137,11 @@ class Settings:
             backup_keep=_int("CS_BACKUP_KEEP", 7),
             live_approval=os.environ.get("CS_LIVE_APPROVAL", ""),
             capture_dir=Path(capture) if capture else None,
+            capture_allow_headers=frozenset(
+                h.strip().lower()
+                for h in os.environ.get("CS_CAPTURE_ALLOW_HEADERS", "").split(",")
+                if h.strip()
+            ),
             host=os.environ.get("CS_HOST", "127.0.0.1"),
             port=_int("CS_PORT", 8090),
             webhook_secret=os.environ.get("CS_SAMBUNGAN_WEBHOOK_SECRET", ""),
