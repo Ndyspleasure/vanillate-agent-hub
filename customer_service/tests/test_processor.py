@@ -4,6 +4,7 @@ import unittest
 
 import httpx
 
+from customer_service.ai import rules as ai_rules
 from customer_service import maintenance
 from customer_service.ai.ollama_client import OllamaClient, OllamaUnavailable
 from customer_service.conversations import manager
@@ -171,7 +172,7 @@ class AnswerFlow(ProcessorBase):
     def test_no_source_escalates(self):
         self.inbound("Apakah ada diskon kapal pesiar musim dingin?")
         ollama, sender = FakeOllama(self.reply), FakeSender()
-        self.run_one(ollama, sender)
+        self.run_one(ollama, sender, max_clarifications=0)
         self.assertEqual(ollama.calls, 0)
         self.assertEqual(self.mode(), "paused")
         self.assertEqual(len(sender.sent), 1)
@@ -340,7 +341,10 @@ class SendFailures(ProcessorBase):
                 c.execute("SELECT status FROM outbound").fetchone()["status"],
                 "ambiguous",
             )
-            content = c.execute("SELECT draft FROM jobs").fetchone()["draft"]
+            content = ai_rules.with_disclaimer(
+                c.execute("SELECT draft FROM jobs").fetchone()["draft"],
+                self.settings.ai_disclaimer,
+            )
         self.run_one(FakeOllama(self.reply), sender)
         self.assertEqual(sender.sent, [])  # tidak ada kirim ulang
 
@@ -594,3 +598,183 @@ class LeaseFollowsTimeout(ProcessorBase):
         self.inbound()
         self.run_one(Spy(self.reply), FakeSender(), ollama_timeout=1800.0)
         self.assertGreaterEqual(seen["span"], 1800 + 120)
+
+
+class AiDisclaimer(ProcessorBase):
+    def test_every_automated_reply_carries_the_ai_label_exactly_once(self):
+        self.inbound()
+        sender = FakeSender()
+        self.run_one(FakeOllama(self.reply), sender)
+        text = (
+            sender.sent[0][-1] if isinstance(sender.sent[0], tuple) else sender.sent[0]
+        )
+        label = "_Jawaban ini dibuat oleh AI, dapat menyebabkan kesalahan._"
+        self.assertTrue(str(text).endswith(label))
+        self.assertEqual(str(text).count(label), 1)
+        self.assertIn("Buka https://vanillate.id/invite", str(text))
+
+    def test_greeting_and_handoff_messages_are_labelled_too(self):
+        label = "dapat menyebabkan kesalahan"
+        for text in ("halo", "tolong sambungkan ke admin"):
+            self.inbound(text)
+            sender = FakeSender()
+            self.run_one(FakeOllama(self.reply), sender)
+            self.assertTrue(sender.sent, text)
+            self.assertIn(label, str(sender.sent[0]))
+
+    def test_label_is_not_duplicated_when_model_already_added_it(self):
+        from customer_service.ai import rules as r
+
+        once = r.with_disclaimer("Halo", "Jawaban ini dibuat oleh AI.")
+        self.assertEqual(r.with_disclaimer(once, "Jawaban ini dibuat oleh AI."), once)
+        self.assertEqual(
+            r.strip_disclaimer(once, "Jawaban ini dibuat oleh AI."), "Halo"
+        )
+
+    def test_history_given_to_model_has_no_label(self):
+        self.inbound()
+        self.run_one(FakeOllama(self.reply), FakeSender())
+        self.inbound("Bagaimana cara mengundang bot lagi?")
+        ollama = FakeOllama(self.reply)
+        self.run_one(ollama, FakeSender())
+        self.assertIsNotNone(ollama.last)
+        joined = " ".join(m["content"] for m in ollama.last)
+        self.assertIn(
+            "Buka https://vanillate.id/invite", joined
+        )  # jawaban lama ada di riwayat
+        self.assertNotIn("dapat menyebabkan kesalahan", joined)  # tetapi tanpa label
+
+
+class ConversationContext(ProcessorBase):
+    def test_follow_up_without_keywords_uses_previous_question_for_retrieval(self):
+        self.inbound("Bagaimana cara mengundang bot?")
+        self.run_one(FakeOllama(self.reply), FakeSender())
+        self.inbound("kalau yang itu gimana?")  # tidak punya kata kunci sendiri
+        ollama, sender = FakeOllama(self.reply), FakeSender()
+        self.run_one(ollama, sender)
+        self.assertEqual(ollama.calls, 1)  # model dipanggil, bukan langsung dialihkan
+        self.assertEqual(self.job(2)["status"], "sent")
+
+    def test_follow_up_with_no_earlier_context_is_still_handed_over(self):
+        self.inbound("kalau yang itu gimana?")
+        ollama = FakeOllama(self.reply)
+        self.run_one(ollama, FakeSender(), max_clarifications=0)
+        self.assertEqual(ollama.calls, 0)
+        with self.db.connect() as c:
+            conv = c.execute("SELECT needs_attention FROM conversations").fetchone()
+        self.assertEqual(conv["needs_attention"], 1)
+
+    def test_unrelated_follow_up_does_not_borrow_old_context(self):
+        self.inbound("Bagaimana cara mengundang bot?")
+        self.run_one(FakeOllama(self.reply), FakeSender())
+        self.inbound("kalo cuaca besok gimana")
+        ollama = FakeOllama(self.reply)
+        self.run_one(ollama, FakeSender(), max_clarifications=0)
+        self.assertEqual(
+            ollama.calls, 0
+        )  # tidak ada sumber: dialihkan, bukan dijawab asal
+        with self.db.connect() as c:
+            self.assertEqual(
+                c.execute("SELECT needs_attention FROM conversations").fetchone()[0], 1
+            )
+
+    def test_history_window_is_limited_by_setting(self):
+        for i in range(8):
+            self.inbound(f"Bagaimana cara mengundang bot nomor {i}?")
+        ollama = FakeOllama(self.reply)
+        for _ in range(8):
+            self.run_one(ollama, FakeSender(), history_messages=3)
+        prompt_text = " ".join(m["content"] for m in ollama.last)
+        self.assertEqual(
+            prompt_text.count("Pelanggan:"), 2
+        )  # pesan terbaru + 2 sebelumnya, tanpa pesan terbaru
+
+
+class ClarifyingQuestions(ProcessorBase):
+    def ask(self, text, **settings):
+        self.inbound(text)
+        ollama, sender = FakeOllama(self.reply), FakeSender()
+        self.run_one(ollama, sender, **settings)
+        return ollama, sender
+
+    def test_unclear_message_gets_a_question_first_and_stays_with_ai(self):
+        ollama, sender = self.ask("Apakah ada diskon kapal pesiar musim dingin?")
+        self.assertEqual(ollama.calls, 0)  # tanpa sumber, model tidak dipanggil
+        sent = sender.sent[0][1]
+        self.assertIn("Maksudnya bagaimana ya?", sent)
+        self.assertIn("dapat menyebabkan kesalahan", sent)  # tetap berlabel AI
+        self.assertEqual(
+            self.mode(), "ai"
+        )  # jawaban pelanggan berikutnya tetap diproses
+        with self.db.connect() as c:
+            self.assertEqual(
+                c.execute("SELECT needs_attention FROM conversations").fetchone()[0], 0
+            )
+        self.assertTrue(self.job()["draft"].startswith("[klarifikasi] "))
+
+    def test_second_unclear_message_asks_for_the_text_then_hands_over(self):
+        sents = []
+        for i in range(3):
+            ollama, sender = self.ask(
+                f"Apakah ada diskon kapal pesiar musim dingin {i}?"
+            )
+            sents.append(sender.sent[0][1])
+            self.run_one(ollama, FakeSender())
+        self.assertIn("Maksudnya bagaimana ya?", sents[0])
+        self.assertIn("tulis teksnya di sini supaya bisa aku cek di database", sents[1])
+        self.assertIn("Pertanyaanmu sudah dicatat", sents[2])  # batas habis: ke admin
+        self.assertEqual(self.mode(), "paused")
+
+    def test_answer_in_between_resets_the_count(self):
+        self.ask("Apakah ada diskon kapal pesiar musim dingin?")
+        self.ask("Bagaimana cara mengundang bot?")  # dijawab dari knowledge
+        _, sender = self.ask("Apakah ada diskon kapal pesiar musim dingin lagi?")
+        self.assertIn("Maksudnya bagaimana ya?", sender.sent[0][1])  # mulai dari awal
+
+    def test_setting_zero_disables_questions(self):
+        _, sender = self.ask(
+            "Apakah ada diskon kapal pesiar musim dingin?", max_clarifications=0
+        )
+        self.assertIn("Pertanyaanmu sudah dicatat", sender.sent[0][1])
+        self.assertEqual(self.mode(), "paused")
+
+    def test_model_may_ask_its_own_question_and_it_counts(self):
+        vague = json.dumps(
+            {
+                "answer": "Yang kamu maksud mengundang bot ke server atau ke akun pribadi?",
+                "source_ids": [],
+                "needs_human": False,
+                "reason": "ambigu",
+                "clarify": True,
+            }
+        )
+        self.inbound("Bagaimana cara mengundang bot?")
+        sender = FakeSender()
+        self.run_one(FakeOllama(vague), sender)
+        self.assertIn("server atau ke akun pribadi?", sender.sent[0][1])
+        self.assertEqual(self.mode(), "ai")
+        self.assertTrue(self.job()["draft"].startswith("[klarifikasi] "))
+
+    def test_model_clarification_with_claims_is_rejected(self):
+        from customer_service.ai.response_schema import (
+            BadModelOutput,
+            parse_and_validate,
+        )
+
+        for bad in (
+            "Maksudnya paket Rp 15.000 atau bukan?",
+            "Buka https://palsu.example lalu apa?",
+            "Silakan kirimkan password kamu?",
+            "tanpa tanda tanya",
+        ):
+            raw = json.dumps(
+                {
+                    "answer": bad,
+                    "source_ids": [],
+                    "needs_human": False,
+                    "reason": "",
+                    "clarify": True,
+                }
+            )
+            with self.assertRaises(BadModelOutput, msg=bad):
+                parse_and_validate(raw, set(), "", 1000)

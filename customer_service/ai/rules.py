@@ -21,6 +21,52 @@ GREETING_TEXT = "Halo! Saya asisten virtual Vanillate. Ada yang bisa saya bantu?
 MEDIA_TEXT = "Maaf, saya belum bisa membaca gambar, suara, atau berkas. Boleh jelaskan kebutuhanmu lewat teks?"
 
 
+# Pertanyaan klarifikasi bila pesan pelanggan tidak jelas atau tidak menemukan sumber. Urutan tetap:
+# pertama minta penjelasan, kedua minta teks yang muncul. Setelah batas, dialihkan ke admin.
+CLARIFY_TEXTS = (
+    "Maksudnya bagaimana ya? Boleh dijelaskan lebih detail apa yang ingin kamu tanyakan?",
+    "Bisa dituliskan teks yang muncul? Mohon tulis teksnya di sini supaya bisa aku cek di database.",
+    "Boleh sebutkan nama fitur atau perintah yang kamu maksud, dan apa yang terjadi saat kamu mencobanya?",
+)
+
+
+CLARIFY_MARK = (
+    "[klarifikasi] "  # hanya di catatan draf lokal, tidak pernah dikirim ke pelanggan
+)
+
+
+def clarification_count(previous_drafts) -> int:
+    """Berapa kali berturut-turut (terbaru dulu) AI sudah bertanya balik tanpa menjawab."""
+    count = 0
+    for draft in previous_drafts:
+        if (draft or "").startswith(CLARIFY_MARK):
+            count += 1
+        else:
+            break
+    return count
+
+
+DEFAULT_DISCLAIMER = "Jawaban ini dibuat oleh AI, dapat menyebabkan kesalahan."
+
+
+def _footer(disclaimer: str) -> str:
+    return f"_{(disclaimer or DEFAULT_DISCLAIMER).strip()}_"
+
+
+def with_disclaimer(text: str, disclaimer: str) -> str:
+    """Tambahkan label AI di bawah setiap pesan otomatis. Tidak pernah dobel."""
+    footer = _footer(disclaimer)
+    body = (text or "").rstrip()
+    return body if body.endswith(footer) else f"{body}\n\n{footer}"
+
+
+def strip_disclaimer(text: str | None, disclaimer: str) -> str:
+    """Buang label dari pesan lama sebelum dipakai sebagai riwayat untuk model."""
+    footer = _footer(disclaimer)
+    body = (text or "").rstrip()
+    return body[: -len(footer)].rstrip() if body.endswith(footer) else (text or "")
+
+
 def wants_human(text: str) -> bool:
     return bool(ESCALATE.search(text or ""))
 

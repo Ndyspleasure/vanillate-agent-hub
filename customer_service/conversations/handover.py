@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import hashlib
 
-from ..storage.database import Database
+from ..storage.database import Database, now
 from . import manager
 
 HUMAN_SENDERS = {"business_app", "agent"}
@@ -91,3 +91,28 @@ def settle_pending(db: Database, conn, customer_id: str, own_ids: set[str]) -> i
     if foreign:
         _pause_unverified(db, conn, customer_id, "admin_during_send")
     return len(foreign)
+
+
+def resume_if_idle(db: Database, conn, customer_id: str, idle_seconds: int) -> bool:
+    """Kembalikan percakapan ke AI bila admin yang memegangnya sudah diam cukup lama.
+
+    Dicek malas saat pelanggan menulis (tanpa timer atau polling). Yang dilepas: penanganan admin terbukti
+    ('admin:*') dan pesan keluar yang tidak bisa dibuktikan milik AI ('unverified*'), karena pada Coexistence
+    pengirim lain selain AI hanyalah admin. Jeda manual (paused) tidak pernah dilepas otomatis.
+    """
+    conv = manager.get(conn, customer_id)
+    if (
+        conv is None
+        or conv["mode"] != "human_active"
+        or not (conv["mode_reason"] or "").startswith(("admin:", "unverified"))
+    ):
+        return False
+    row = conn.execute(
+        "SELECT MAX(ts) AS t FROM messages WHERE customer_id=? AND direction='outbound' "
+        "AND COALESCE(sender_type, '') != 'ai'",
+        (customer_id,),
+    ).fetchone()
+    last_human = max(row["t"] or 0, conv["mode_changed_at"] or 0)
+    if not last_human or now() - last_human < idle_seconds:
+        return False
+    return manager.set_mode(db, conn, customer_id, "ai", "idle_resume", "system:idle")

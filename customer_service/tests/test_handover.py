@@ -2,6 +2,7 @@
 
 import time
 
+from customer_service.ai import rules as ai_rules
 from customer_service.conversations import handover, manager
 from customer_service.queue import reconcile, store
 from customer_service.sambungan.client import Ambiguous, RateLimited, SendResult
@@ -59,7 +60,9 @@ class OriginProof(HandoverBase):
         self.inbound()
         self.run_one(FakeOllama(self.reply), FakeSender(Ambiguous("timeout")))
         self.assertEqual(self.table("outbound")[0]["status"], "ambiguous")
-        draft = self.job()["draft"]
+        draft = ai_rules.with_disclaimer(
+            self.job()["draft"], self.settings.ai_disclaimer
+        )
         manual = {
             "id": "man1",
             "customer_id": "cust_synthetic_1",
@@ -87,7 +90,9 @@ class OriginProof(HandoverBase):
     def test_api_origin_with_matching_text_resolves_ambiguous_send(self):
         self.inbound()
         self.run_one(FakeOllama(self.reply), FakeSender(Ambiguous("timeout")))
-        draft = self.job()["draft"]
+        draft = ai_rules.with_disclaimer(
+            self.job()["draft"], self.settings.ai_disclaimer
+        )
 
         class History:
             def history(self, **_):
@@ -112,7 +117,9 @@ class OriginProof(HandoverBase):
     def test_missing_sender_type_never_resolves_by_text(self):
         self.inbound()
         self.run_one(FakeOllama(self.reply), FakeSender(Ambiguous("timeout")))
-        draft = self.job()["draft"]
+        draft = ai_rules.with_disclaimer(
+            self.job()["draft"], self.settings.ai_disclaimer
+        )
 
         class History:
             def history(self, **_):
@@ -320,3 +327,116 @@ if __name__ == "__main__":
     import unittest
 
     unittest.main()
+
+
+class IdleResume(HandoverBase):
+    HOURS = 3600
+
+    def take_over(self, **data):
+        self.inbound()
+        self.assertEqual(self.manual("m1", "adm1", **data), "takeover")
+        self.assertEqual(self.conv()["mode"], "human_active")
+
+    def age(self, seconds, human_only=False):
+        """Mundurkan jam: pesan admin dan waktu perubahan mode dianggap terjadi `seconds` lalu."""
+        then = int(time.time()) - seconds
+        with self.db.transaction() as c:
+            c.execute(
+                "UPDATE messages SET ts=? WHERE direction='outbound' AND COALESCE(sender_type,'')!='ai'",
+                (then,),
+            )
+            if not human_only:
+                c.execute("UPDATE conversations SET mode_changed_at=?", (then,))
+
+    def customer_writes(self, idle_hours=2):
+        self.inbound("Bagaimana cara mengundang bot lagi?")
+        # ingest memakai pengaturan lewat parameter, sama seperti webhook
+        p = make_payload(
+            "message_received.json", "late", "late1", content="Halo lagi, mau tanya"
+        )
+        return store.ingest_event(self.db, to_event(p), int(idle_hours * self.HOURS))
+
+    def test_proven_admin_takeover_returns_to_ai_after_quiet_period(self):
+        self.take_over(sender_type="business_app")
+        self.assertEqual(self.conv()["mode_reason"], "admin:business_app")
+        self.age(3 * self.HOURS)
+        self.customer_writes(idle_hours=2)
+        self.assertEqual(self.conv()["mode"], "ai")
+
+    def test_returns_to_ai_after_admin_has_been_quiet_long_enough(self):
+        self.take_over()  # payload tanpa sender_type: tercatat unverified_outbound
+        self.age(3 * self.HOURS)
+        self.customer_writes(idle_hours=2)
+        conv = self.conv()
+        self.assertEqual((conv["mode"], conv["mode_reason"]), ("ai", "idle_resume"))
+        self.assertEqual(self.table("jobs")[-1]["status"], "queued")  # AI akan menjawab
+        self.assertTrue(
+            any(
+                a["action"].endswith("human_active->ai")
+                for a in self.table("audit_log")
+            )
+        )
+
+    def test_stays_with_admin_while_still_recent(self):
+        self.take_over()
+        self.age(1 * self.HOURS)
+        self.customer_writes(idle_hours=2)
+        self.assertEqual(self.conv()["mode"], "human_active")
+        self.assertEqual(self.table("jobs")[-1]["reason"], "mode_human_active")
+
+    def test_a_newer_admin_message_restarts_the_clock(self):
+        self.take_over()
+        self.age(5 * self.HOURS)  # pengambilalihan lama
+        self.manual("m2", "adm2")  # admin masih aktif baru saja
+        self.customer_writes(idle_hours=2)
+        self.assertEqual(self.conv()["mode"], "human_active")
+
+    def test_zero_means_never(self):
+        self.take_over()
+        self.age(48 * self.HOURS)
+        self.customer_writes(idle_hours=0)
+        self.assertEqual(self.conv()["mode"], "human_active")
+
+    def test_manual_pause_is_never_released_automatically(self):
+        self.inbound()
+        with self.db.transaction() as c:
+            manager.set_mode(
+                self.db, c, "cust_synthetic_1", "paused", "admin_pause", "cli"
+            )
+            c.execute(
+                "UPDATE conversations SET mode_changed_at=?",
+                (int(time.time()) - 99 * self.HOURS,),
+            )
+        self.customer_writes(idle_hours=2)
+        self.assertEqual(self.conv()["mode"], "paused")
+
+    def test_unattributable_outbound_is_released_the_same_way(self):
+        self.inbound()
+        with self.db.transaction() as c:
+            manager.set_mode(
+                self.db,
+                c,
+                "cust_synthetic_1",
+                "human_active",
+                "unverified_outbound",
+                "system:webhook",
+            )
+            c.execute(
+                "UPDATE conversations SET mode_changed_at=?",
+                (int(time.time()) - 99 * self.HOURS,),
+            )
+        self.customer_writes(idle_hours=2)
+        self.assertEqual(self.conv()["mode"], "ai")
+
+    def test_ai_own_messages_do_not_hold_the_conversation_back(self):
+        # Pesan AI sendiri (sender_type 'ai') tidak dihitung sebagai aktivitas admin.
+        self.take_over()
+        self.age(3 * self.HOURS)
+        with self.db.transaction() as c:
+            c.execute(
+                "INSERT INTO messages(message_id, customer_id, direction, sender_type, message_type, content, status, ts, origin) "
+                "VALUES ('ai_recent','cust_synthetic_1','outbound','ai','text','x','sent',?, 'ai')",
+                (int(time.time()),),
+            )
+        self.customer_writes(idle_hours=2)
+        self.assertEqual(self.conv()["mode"], "ai")
