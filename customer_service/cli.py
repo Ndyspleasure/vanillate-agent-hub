@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -96,11 +97,19 @@ def main(argv=None) -> int:
     sub.add_parser("backup")
     sub.add_parser("attention")
     sub.add_parser("preflight")
+    sub.add_parser("setup")
     sub.add_parser("ack").add_argument("customer_id")
     sub.add_parser("restore").add_argument("file")
     purge = sub.add_parser("purge")
     purge.add_argument("--days", type=int, required=True)
     a = p.parse_args(argv)
+    if a.cmd == "setup":  # sebelum membaca konfigurasi: .env belum tentu ada
+        from .setup_local import run_setup
+
+        data_dir = Path(os.environ.get("CS_DATA_DIR", "data/customer-service"))
+        for line in run_setup(data_dir, Path(__file__).parent):
+            print(line)
+        return 0
     s = Settings.from_env()
     db = Database(s.db_path)
     db.initialize()

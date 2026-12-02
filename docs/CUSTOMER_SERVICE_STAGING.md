@@ -12,6 +12,7 @@ Sambungan selain endpoint webhook yang disetujui Founder. Semua langkah di kompu
 4. Hanya nomor penguji milik Founder atau tim yang dipakai. Jangan arahkan pelanggan nyata ke staging.
 
 ## Urutan
+Penyiapan awal: `python -m customer_service.cli setup` (atau `scripts\cs-setup.ps1` di Windows), lalu isi `CS_SAMBUNGAN_WEBHOOK_SECRET` dan `CS_OLLAMA_MODEL` di `.env`.
 ```sh
 python -m customer_service.cli init
 python -m customer_service.cli preflight        # semua [FAIL] harus hilang; [WARN] dibaca dan diputuskan

@@ -15,6 +15,7 @@ from fastapi.testclient import TestClient
 from customer_service import maintenance, sanitize
 from customer_service.app import create_app
 from customer_service.config import Settings
+from customer_service.knowledge.loader import load_all
 from customer_service.queue import store
 from customer_service.sambungan.schemas import parse_event
 from customer_service.storage.database import Database
@@ -462,3 +463,70 @@ class StagingPreflight(TempCase):
         self.assertEqual(
             [m for lvl, m in preflight(good, self.db) if lvl == "FAIL"], []
         )
+
+
+class LocalSetup(unittest.TestCase):
+    def test_setup_creates_safe_defaults_without_secrets_and_never_overwrites(self):
+        import io
+        import os
+        from contextlib import redirect_stdout
+
+        from customer_service import cli
+        from customer_service.setup_local import run_setup
+
+        with tempfile.TemporaryDirectory() as d:
+            data = Path(d) / "cs"
+            notes = run_setup(data, PKG)
+            env = (data / ".env").read_text()
+            self.assertTrue(
+                all(
+                    (data / n).is_dir()
+                    for n in ("knowledge", "captures", "backups", "logs")
+                )
+            )
+            self.assertEqual(len(list((data / "knowledge").glob("*.md"))), 8)
+            lines = env.splitlines()
+            for expected in (
+                "CS_OUTBOUND_MODE=off",
+                "CS_SAMBUNGAN_API_KEY=",
+                "CS_SAMBUNGAN_WEBHOOK_SECRET=",
+                "CS_OLLAMA_MODEL=",
+                "CS_RETENTION_DAYS=30",
+            ):
+                self.assertIn(expected, lines)
+            token = [
+                ln.split("=", 1)[1]
+                for ln in env.splitlines()
+                if ln.startswith("CS_ADMIN_TOKEN=")
+            ][0]
+            self.assertGreaterEqual(len(token), 32)
+            self.assertNotIn(token, "\n".join(notes))  # token tidak pernah dicetak
+            if os.name == "posix":
+                self.assertEqual((data / ".env").stat().st_mode & 0o077, 0)
+            # template tetap draft
+            self.assertEqual(
+                {d.status for d in load_all(data / "knowledge")[0]}, {"draft"}
+            )
+            # konfigurasi hasilnya valid dan outbound off
+            with mock.patch.dict("os.environ", {"CS_DATA_DIR": str(data)}):
+                s = Settings.from_env()
+            self.assertEqual(
+                (s.outbound_mode, s.api_key, s.retention_days), ("off", "", 30)
+            )
+            # jalankan ulang: tidak menimpa .env maupun dokumen yang sudah diubah
+            (data / ".env").write_text("SENTINEL=1\n")
+            (data / "knowledge" / "pricing.md").write_text("ubahan founder")
+            again = run_setup(data, PKG)
+            self.assertEqual((data / ".env").read_text(), "SENTINEL=1\n")
+            self.assertEqual(
+                (data / "knowledge" / "pricing.md").read_text(), "ubahan founder"
+            )
+            self.assertTrue(any("TIDAK diubah" in n for n in again))
+            # lewat CLI
+            with (
+                mock.patch.dict("os.environ", {"CS_DATA_DIR": str(Path(d) / "cli")}),
+                redirect_stdout(io.StringIO()) as out,
+            ):
+                self.assertEqual(cli.main(["setup"]), 0)
+            self.assertIn(".env dibuat", out.getvalue())
+            self.assertNotRegex(out.getvalue(), r"[A-Za-z0-9_-]{40,}")
