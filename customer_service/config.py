@@ -58,9 +58,6 @@ class Settings:
     )  # nomor E.164 tanpa plus, hanya untuk mode allowlist
     retention_days: int | None = None  # None = penghapusan otomatis mati
     reconcile_interval: int = 300
-    knowledge_max_age_days: int = (
-        90  # dokumen yang terakhir diverifikasi lebih lama tidak dipakai menjawab
-    )
     attention_alarm_minutes: int = 15
     backup_keep: int = 7
     live_approval: str = field(default="", repr=False)  # wajib terisi untuk mode live
@@ -115,11 +112,7 @@ class Settings:
             )
         if self.ollama_timeout < 30:
             raise ValueError("CS_OLLAMA_TIMEOUT minimal 30 detik")
-        if (
-            self.ollama_concurrency < 1
-            or self.job_max_attempts < 1
-            or self.knowledge_max_age_days < 1
-        ):
+        if self.ollama_concurrency < 1 or self.job_max_attempts < 1:
             raise ValueError("batas numerik harus >= 1")
         resolved = self.data_dir.resolve()
         if resolved.name == "state" or (resolved / "hub.sqlite3").exists():
@@ -148,7 +141,6 @@ class Settings:
         capture = os.environ.get("CS_CAPTURE_DIR")
         settings = cls(
             data_dir=data_dir,
-            knowledge_max_age_days=_int("CS_KNOWLEDGE_MAX_AGE_DAYS", 90),
             attention_alarm_minutes=_int("CS_ATTENTION_ALARM_MINUTES", 15),
             backup_keep=_int("CS_BACKUP_KEEP", 7),
             live_approval=os.environ.get("CS_LIVE_APPROVAL", ""),

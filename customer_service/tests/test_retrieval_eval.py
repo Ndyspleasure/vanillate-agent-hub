@@ -1,4 +1,4 @@
-"""Evaluasi relevansi retrieval, usang, draft, hallucination, dan injection. Dataset SINTETIS."""
+"""Evaluasi relevansi retrieval, pengecualian dokumen, hallucination, dan injection. Dataset SINTETIS."""
 
 import datetime
 import json
@@ -7,7 +7,6 @@ from pathlib import Path
 
 from customer_service import eval as cs_eval
 from customer_service.knowledge import retriever
-from customer_service.knowledge.loader import load_all
 
 from .helpers import TempCase
 from .test_processor import FakeOllama, FakeSender, ProcessorBase
@@ -21,7 +20,7 @@ class RetrievalEvaluation(unittest.TestCase):
         self.assertEqual(
             result["forbidden_doc_hits"],
             [],
-            "dokumen usang atau draft tidak boleh pernah muncul",
+            "dokumen berawalan _ tidak boleh pernah muncul",
         )
         self.assertEqual(result["failures"], [], result)
         self.assertGreaterEqual(result["total"], 25)
@@ -44,27 +43,11 @@ class RetrievalEvaluation(unittest.TestCase):
             self.assertNotIn(case["id"], [f["id"] for f in result["failures"]])
 
 
-class StalenessAndStatus(TempCase):
-    def test_stale_document_is_excluded_but_reported(self):
-        old = (datetime.date.today() - datetime.timedelta(days=200)).isoformat()
-        self.write_doc("lama", verified=old)
-        self.write_doc(
-            "baru",
-            verified=datetime.date.today().isoformat(),
-            body="# Harga\nPaket Plus Rp 15.000 per bulan\n",
-        )
+class NoApprovalStep(TempCase):
+    def test_old_documents_keep_answering(self):
+        self.write_doc("lama", verified="2019-01-01")
         retriever.reindex(self.db, self.settings.knowledge_dir)
-        self.assertEqual(retriever.search(self.db, "cara mengundang bot", 5, 90), [])
-        self.assertTrue(
-            retriever.search(self.db, "cara mengundang bot", 5, None)
-        )  # tanpa batas usia tetap ada
-        self.assertEqual(retriever.stale_documents(self.db, 90), ["lama"])
-        self.assertTrue(retriever.search(self.db, "harga paket plus", 5, 90))
-
-    def test_invalid_verification_date_is_rejected(self):
-        self.write_doc("rusak", verified="kemarin")
-        docs, errors = load_all(self.settings.knowledge_dir)
-        self.assertEqual((docs, len(errors)), ([], 1))
+        self.assertTrue(retriever.search(self.db, "cara mengundang bot"))
 
 
 class AnswerSafety(ProcessorBase):
@@ -97,14 +80,6 @@ class AnswerSafety(ProcessorBase):
         self.assertEqual(ollama.calls, 0)
         self.assertEqual(self.mode(), "paused")
 
-    def test_stale_only_knowledge_escalates_instead_of_answering(self):
-        old = (datetime.date.today() - datetime.timedelta(days=300)).isoformat()
-        self.write_doc("panduan", verified=old)
-        retriever.reindex(self.db, self.settings.knowledge_dir)
-        ollama, sender = self.run_with("Bagaimana cara mengundang bot?", self.reply)
-        self.assertEqual(ollama.calls, 0)
-        self.assertEqual(self.mode(), "paused")
-
     def test_model_may_decline_with_needs_human(self):
         reply = json.dumps(
             {
@@ -119,14 +94,7 @@ class AnswerSafety(ProcessorBase):
         self.assertEqual(len(sender.sent), 1)
 
 
-class RepositoryKnowledgeIsDraft(unittest.TestCase):
-    def test_templates_stay_draft_until_founder_verifies(self):
-        root = Path(__file__).parents[1] / "knowledge_templates"
-        docs, errors = load_all(root)
-        self.assertEqual(errors, [])
-        self.assertEqual({d.status for d in docs}, {"draft"})
-        self.assertTrue(all(not d.last_verified_at for d in docs))
-
+class RepositoryKnowledgeIsNotCommitted(unittest.TestCase):
     def test_no_approved_knowledge_outside_test_data_is_committed(self):
         package = Path(__file__).parents[1]
         for md in package.rglob("*.md"):
@@ -155,7 +123,7 @@ class ColloquialQuestions(TempCase):
             "cara narik vp",
             "berapa lama kalau tarik VP?",
         ):
-            hits = retriever.search(self.db, question, 5, 90)
+            hits = retriever.search(self.db, question, 5)
             self.assertTrue(hits, question)
             self.assertEqual(hits[0].doc_id, "wallet", question)
 
@@ -166,6 +134,4 @@ class ColloquialQuestions(TempCase):
             body="# Penarikan VP\nTombol Tarik di /dompet.\n",
         )
         retriever.reindex(self.db, self.settings.knowledge_dir)
-        self.assertEqual(
-            retriever.search(self.db, "kalo cuaca besok gimana", 5, 90), []
-        )
+        self.assertEqual(retriever.search(self.db, "kalo cuaca besok gimana", 5), [])

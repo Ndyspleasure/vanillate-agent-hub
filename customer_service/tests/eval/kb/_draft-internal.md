@@ -1,7 +1,6 @@
 ---
 title: Catatan Internal (SINTETIS, DRAFT)
-status: draft
-last_verified_at: {{FRESH}}
+
 source: synthetic
 owner: test
 ---

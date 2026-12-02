@@ -97,7 +97,6 @@ class Processor:
             self.db,
             text,
             self.s.retrieval_limit,
-            self.s.knowledge_max_age_days,
         )
         if not hits:
             # Pertanyaan lanjutan ("kalau yang itu berapa lama?") tidak punya kata kunci sendiri:
@@ -116,7 +115,6 @@ class Processor:
                     self.db,
                     f"{previous} {text}",
                     self.s.retrieval_limit,
-                    self.s.knowledge_max_age_days,
                 )
         if not hits:
             return await self._clarify_or_handoff(job, None, "needs_human:no_source")

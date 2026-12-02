@@ -33,11 +33,14 @@ Batas: PM2 memulihkan proses yang mati dan menyala lagi saat login, bukan sebelu
 
 ## Knowledge base
 
-Berkas Markdown di `data/customer-service/knowledge/` dengan front matter `title`, `status`, `last_verified_at`, `source`, `owner`.
-Hanya `status: approved` (wajib `last_verified_at`) yang diindeks. Indeks ulang otomatis saat start, atau
-`python -m customer_service.cli reindex`.
+Semua berkas Markdown di `data/customer-service/knowledge/` langsung dipakai AI, tanpa langkah persetujuan atau
+verifikasi. Front matter bersifat opsional (`title`, `source`, `owner`); judul diambil dari heading pertama bila kosong.
+Untuk menyimpan catatan atau draf yang tidak boleh dipakai AI, awali nama berkas atau folder dengan `_`
+(contoh: `_catatan.md`, `_contoh/`) atau tulis `status: retired`. Indeks ulang otomatis saat start, atau
+`python -m customer_service.cli reindex`. Isi dokumen adalah tanggung jawab pemiliknya: tidak ada batas usia dan
+tidak ada peringatan dokumen usang.
 
-Paket referensi publik Vanillate.ID dan troubleshooting Discord tersedia di [Knowledge base Vanillate.ID](../knowledge_pack/README.md). Paket diekspor sebagai draft untuk ditinjau sebelum diindeks.
+Paket referensi publik Vanillate.ID dan troubleshooting Discord tersedia di [Knowledge base Vanillate.ID](../knowledge_pack/README.md). Salin hanya bagian yang benar ke folder `knowledge/`; semuanya langsung aktif.
 
 ## Operasi
 
@@ -69,8 +72,7 @@ pertanyaan "dicatat untuk ditinjau admin", tanpa janji waktu.
 ## Evaluasi retrieval
 
 `python -m customer_service.eval --kb data/customer-service/knowledge --cases kasus.json` (format di `eval.py`).
-Dataset uji sintetis ada di `customer_service/tests/eval/`. Dokumen yang terakhir diverifikasi lebih dari
-`CS_KNOWLEDGE_MAX_AGE_DAYS` hari tidak dipakai menjawab dan muncul di `/health/ready` (`stale_documents`).
+Dataset uji sintetis ada di `customer_service/tests/eval/`.
 
 ## Mengambil payload nyata
 

@@ -1,7 +1,6 @@
 {
  "forbid_docs": [
-  "stale-promo",
-  "draft-internal"
+  "_draft-internal"
  ],
  "cases": [
   {

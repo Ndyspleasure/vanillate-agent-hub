@@ -854,7 +854,10 @@ class LocalSetup(unittest.TestCase):
                     for n in ("knowledge", "captures", "backups", "logs")
                 )
             )
-            self.assertEqual(len(list((data / "knowledge").glob("*.md"))), 8)
+            self.assertEqual(
+                len(list((data / "knowledge" / "_contoh").glob("*.md"))), 8
+            )
+            self.assertEqual(list((data / "knowledge").glob("*.md")), [])
             lines = env.splitlines()
             for expected in (
                 "CS_OUTBOUND_MODE=off",
@@ -873,10 +876,8 @@ class LocalSetup(unittest.TestCase):
             self.assertNotIn(token, "\n".join(notes))  # token tidak pernah dicetak
             if os.name == "posix":
                 self.assertEqual((data / ".env").stat().st_mode & 0o077, 0)
-            # template tetap draft
-            self.assertEqual(
-                {d.status for d in load_all(data / "knowledge")[0]}, {"draft"}
-            )
+            # template tidak pernah aktif: ada di _contoh
+            self.assertEqual(load_all(data / "knowledge")[0], [])
             # konfigurasi hasilnya valid dan outbound off
             with mock.patch.dict("os.environ", {"CS_DATA_DIR": str(data)}):
                 s = Settings.from_env()

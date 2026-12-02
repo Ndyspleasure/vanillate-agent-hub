@@ -8,7 +8,7 @@ Sambungan selain endpoint webhook yang disetujui Founder. Semua langkah di kompu
 1. Hostname dan tunnel webhook disetujui (`customer_service/cloudflared.example.yml`; hanya `POST /webhooks/sambungan`).
 2. `data/customer-service/.env` terisi di komputer: `CS_SAMBUNGAN_WEBHOOK_SECRET`, `CS_ADMIN_TOKEN` (>= 16 karakter),
    `CS_OLLAMA_MODEL` (model yang benar-benar terpasang), `CS_CAPTURE_DIR=data/customer-service/captures`.
-3. Knowledge: dokumen yang akan diuji berstatus `approved` dengan `last_verified_at` terisi (template tetap draft sampai itu).
+3. Knowledge: dokumen di `data/customer-service/knowledge/` langsung aktif (template contoh ada di `_contoh/` dan tidak dipakai).
 4. Hanya nomor penguji milik Founder atau tim yang dipakai. Jangan arahkan pelanggan nyata ke staging.
 
 ## Urutan
