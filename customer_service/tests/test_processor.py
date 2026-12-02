@@ -578,3 +578,19 @@ class Maintenance(ProcessorBase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LeaseFollowsTimeout(ProcessorBase):
+    def test_lease_covers_a_raised_timeout_while_model_is_thinking(self):
+        seen = {}
+        test = self
+
+        class Spy(FakeOllama):
+            async def chat(self, messages):
+                row = test.job()
+                seen["span"] = row["lease_until"] - row["updated_at"]
+                return await super().chat(messages)
+
+        self.inbound()
+        self.run_one(Spy(self.reply), FakeSender(), ollama_timeout=1800.0)
+        self.assertGreaterEqual(seen["span"], 1800 + 120)

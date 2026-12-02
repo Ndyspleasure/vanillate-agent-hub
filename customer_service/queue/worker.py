@@ -40,7 +40,10 @@ class Processor:
 
     async def process_one(self) -> bool:
         job = await asyncio.to_thread(
-            store.claim_next, self.db, self.s.job_max_attempts
+            store.claim_next,
+            self.db,
+            self.s.job_max_attempts,
+            max(store.LEASE_SECONDS, int(self.s.ollama_timeout) + 120),
         )
         if job is None:
             return False
