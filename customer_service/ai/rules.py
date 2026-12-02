@@ -21,6 +21,31 @@ GREETING_TEXT = "Halo! Saya asisten virtual Vanillate. Ada yang bisa saya bantu?
 MEDIA_TEXT = "Maaf, saya belum bisa membaca gambar, suara, atau berkas. Boleh jelaskan kebutuhanmu lewat teks?"
 
 
+# Pertanyaan klarifikasi bila pesan pelanggan tidak jelas atau tidak menemukan sumber. Urutan tetap:
+# pertama minta penjelasan, kedua minta teks yang muncul. Setelah batas, dialihkan ke admin.
+CLARIFY_TEXTS = (
+    "Maksudnya bagaimana ya? Boleh dijelaskan lebih detail apa yang ingin kamu tanyakan?",
+    "Bisa dituliskan teks yang muncul? Mohon tulis teksnya di sini supaya bisa aku cek di database.",
+    "Boleh sebutkan nama fitur atau perintah yang kamu maksud, dan apa yang terjadi saat kamu mencobanya?",
+)
+
+
+CLARIFY_MARK = (
+    "[klarifikasi] "  # hanya di catatan draf lokal, tidak pernah dikirim ke pelanggan
+)
+
+
+def clarification_count(previous_drafts) -> int:
+    """Berapa kali berturut-turut (terbaru dulu) AI sudah bertanya balik tanpa menjawab."""
+    count = 0
+    for draft in previous_drafts:
+        if (draft or "").startswith(CLARIFY_MARK):
+            count += 1
+        else:
+            break
+    return count
+
+
 DEFAULT_DISCLAIMER = "Jawaban ini dibuat oleh AI, dapat menyebabkan kesalahan."
 
 

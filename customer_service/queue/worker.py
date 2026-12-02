@@ -119,9 +119,7 @@ class Processor:
                     self.s.knowledge_max_age_days,
                 )
         if not hits:
-            return await self._deliver(
-                job, rules.HANDOFF_TEXT, pause="needs_human:no_source"
-            )
+            return await self._clarify_or_handoff(job, None, "needs_human:no_source")
         if not await self.ollama.available():
             await asyncio.to_thread(self._retry, jid, "ollama_unavailable")
             return
@@ -150,7 +148,35 @@ class Processor:
             return await self._deliver(
                 job, rules.HANDOFF_TEXT, pause="needs_human:model", llm_ms=llm_ms
             )
+        if answer.clarify:
+            return await self._clarify_or_handoff(
+                job, answer.answer, "needs_human:unclear", llm_ms
+            )
         await self._deliver(job, answer.answer, pause=None, llm_ms=llm_ms)
+
+    def _clarifications_so_far(self, job) -> int:
+        with self.db.connect() as c:
+            rows = c.execute(
+                "SELECT draft FROM jobs WHERE customer_id=? AND id<? AND draft IS NOT NULL "
+                "ORDER BY id DESC LIMIT 6",
+                (job["customer_id"], job["id"]),
+            ).fetchall()
+        return rules.clarification_count(r["draft"] for r in rows)
+
+    async def _clarify_or_handoff(
+        self, job, question: str | None, pause: str, llm_ms: int | None = None
+    ) -> None:
+        """Pesan tidak jelas: tanya balik dulu (terbatas), baru alihkan ke admin."""
+        asked = await asyncio.to_thread(self._clarifications_so_far, job)
+        if asked < self.s.max_clarifications:
+            text = (
+                question
+                or rules.CLARIFY_TEXTS[min(asked, len(rules.CLARIFY_TEXTS) - 1)]
+            )
+            return await self._deliver(
+                job, text, pause=None, llm_ms=llm_ms, clarify=True
+            )
+        await self._deliver(job, rules.HANDOFF_TEXT, pause=pause, llm_ms=llm_ms)
 
     # ---- gerbang kirim -------------------------------------------------
     def _flag(self, cid: str, reason: str) -> None:
@@ -161,7 +187,12 @@ class Processor:
                 manager.set_attention(c, cid, reason)
 
     async def _deliver(
-        self, job, text: str, pause: str | None, llm_ms: int | None = None
+        self,
+        job,
+        text: str,
+        pause: str | None,
+        llm_ms: int | None = None,
+        clarify: bool = False,
     ) -> None:
         jid, cid = job["id"], job["customer_id"]
         full = rules.with_disclaimer(
@@ -170,7 +201,7 @@ class Processor:
         extra = {
             "model": self.ollama.model if llm_ms is not None else None,
             "llm_ms": llm_ms,
-            "draft": text,
+            "draft": (rules.CLARIFY_MARK + text) if clarify else text,
         }
         if pause:
             await asyncio.to_thread(self._flag, cid, pause)

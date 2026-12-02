@@ -71,7 +71,7 @@ class AnswerSafety(ProcessorBase):
     def run_with(self, text, model_reply):
         self.inbound(text)
         ollama, sender = FakeOllama(model_reply), FakeSender()
-        self.run_one(ollama, sender)
+        self.run_one(ollama, sender, max_clarifications=0)  # uji gerbang pengalihan
         return ollama, sender
 
     def test_hallucinated_price_and_url_are_never_sent(self):

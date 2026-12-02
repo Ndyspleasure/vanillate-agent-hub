@@ -153,7 +153,12 @@ async def receive(request: Request):
         except OSError:
             log.warning("gagal menyimpan tangkapan tersanitasi")
     try:
-        outcome = await run_in_threadpool(store.ingest_event, app.db, event)
+        outcome = await run_in_threadpool(
+            store.ingest_event,
+            app.db,
+            event,
+            int(app.settings.human_idle_resume_hours * 3600),
+        )
     except (sqlite3.Error, OSError):
         log.error("gagal commit event %s", event.event_id)
         return Response(status_code=503, headers={"Retry-After": "60"})

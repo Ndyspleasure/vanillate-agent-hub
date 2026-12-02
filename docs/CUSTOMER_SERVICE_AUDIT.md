@@ -155,6 +155,13 @@ Tangkapan tersanitasi dari `message.received` nyata (2026-12-02) menunjukkan ben
 - Pertanyaan lanjutan tanpa kata kunci sendiri mencari sumber bersama pertanyaan pelanggan tepat sebelumnya. Pertanyaan tak terkait ("cuaca besok") tidak meminjam konteks lama dan tetap dialihkan ke admin.
 - Batas: hanya satu pertanyaan sebelumnya yang dipinjam untuk pencarian; riwayat lebih jauh hanya dibaca model, tidak dipakai mencari sumber. Belum diuji pada percakapan nyata.
 
+### 5.14 Kembali ke AI otomatis dan pertanyaan klarifikasi
+
+- **`CS_HUMAN_IDLE_RESUME_HOURS` (bawaan 2, 0 = mati).** Saat pelanggan menulis dan admin sudah diam selama N jam sejak pesan terakhirnya, percakapan kembali ke AI (`idle_resume`, tercatat di audit). Dicek malas saat pesan masuk, tanpa timer dan tanpa polling. Yang dilepas: `admin:*` dan `unverified*`. Jeda manual (`paused`) tidak pernah dilepas otomatis. Pesan AI sendiri tidak dihitung sebagai aktivitas admin.
+- **Mengapa `unverified*` ikut dilepas:** fixture `message.sent` tidak memuat `sender_type`. Bila payload Business App asli juga begitu (belum terbukti), balasan admin selalu tercatat `unverified_outbound`, dan tanpa ini fitur tidak akan pernah jalan.
+- **`CS_MAX_CLARIFICATIONS` (bawaan 2, 0 = langsung alihkan).** Bila tidak ada sumber yang cocok, AI bertanya balik lebih dulu dengan teks tetap (1: minta penjelasan, 2: minta teks yang muncul), lalu dialihkan ke admin. Model juga boleh bertanya sendiri lewat `clarify=true` (tanpa tautan, harga, atau permintaan data sensitif; maks 300 karakter, harus berupa pertanyaan). Hitungan berurutan, direset oleh jawaban. Penanda `[klarifikasi]` hanya di catatan draf lokal, tidak dikirim ke pelanggan.
+- **Belum terbukti:** pertanyaan klarifikasi dari model 3B (jalur `clarify`) hanya diuji dengan model tiruan. Pertanyaan di luar topik (mis. cuaca) juga mendapat klarifikasi dua kali sebelum dialihkan.
+
 ## 6. Risiko yang belum selesai
 
 1. **Integrasi belum terbukti pada payload nyata.** Seluruh bukti handover memakai fixture sintetis. Jika webhook nyata tidak memuat `sender_type` (sesuai dokumentasi), semua pesan keluar non-AI menjeda AI, yang aman tetapi bisa menjeda terlalu sering (mis. pesan lewat API pihak lain, broadcast).

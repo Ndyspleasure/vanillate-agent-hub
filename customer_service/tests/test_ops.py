@@ -1006,3 +1006,35 @@ class OllamaPatience(unittest.TestCase):
         )
         asyncio.run(c.chat([{"role": "user", "content": "hi"}]))
         self.assertEqual(seen["keep_alive"], "30m")
+
+
+class HandoverAndClarifySettings(unittest.TestCase):
+    def load(self, **env):
+        import os
+        from unittest import mock
+
+        base = {"CS_DATA_DIR": tempfile.mkdtemp()}
+        with mock.patch.dict(os.environ, {**base, **env}, clear=False):
+            for k in ("CS_HUMAN_IDLE_RESUME_HOURS", "CS_MAX_CLARIFICATIONS"):
+                if k not in env:
+                    os.environ.pop(k, None)
+            return Settings.from_env()
+
+    def test_defaults_are_two_hours_and_two_questions(self):
+        s = self.load()
+        self.assertEqual((s.human_idle_resume_hours, s.max_clarifications), (2.0, 2))
+
+    def test_zero_turns_each_feature_off_and_is_valid(self):
+        s = self.load(CS_HUMAN_IDLE_RESUME_HOURS="0", CS_MAX_CLARIFICATIONS="0")
+        self.assertEqual((s.human_idle_resume_hours, s.max_clarifications), (0.0, 0))
+        s.validate()
+
+    def test_out_of_range_values_are_rejected(self):
+        for bad in (
+            dict(human_idle_resume_hours=-1.0),
+            dict(human_idle_resume_hours=1000.0),
+            dict(max_clarifications=-1),
+            dict(max_clarifications=6),
+        ):
+            with self.assertRaises(ValueError, msg=str(bad)):
+                replace(Settings(data_dir=Path(tempfile.mkdtemp())), **bad).validate()

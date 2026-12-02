@@ -45,6 +45,8 @@ class Settings:
     rate_limit_per_minute: int = 300
     retrieval_limit: int = 5
     max_answer_chars: int = 1000
+    human_idle_resume_hours: float = 2.0  # 0 = tidak pernah kembali otomatis
+    max_clarifications: int = 2  # 0 = langsung alihkan ke admin bila tidak jelas
     ai_disclaimer: str = "Jawaban ini dibuat oleh AI, dapat menyebabkan kesalahan."
     history_messages: int = 6
     job_max_attempts: int = 4
@@ -103,6 +105,10 @@ class Settings:
             )
         if not self.ai_disclaimer.strip() or len(self.ai_disclaimer) > 200:
             raise ValueError("CS_AI_DISCLAIMER wajib terisi dan maksimal 200 karakter")
+        if not 0 <= self.human_idle_resume_hours <= 720:
+            raise ValueError("CS_HUMAN_IDLE_RESUME_HOURS harus 0 sampai 720 (0 = mati)")
+        if not 0 <= self.max_clarifications <= 5:
+            raise ValueError("CS_MAX_CLARIFICATIONS harus 0 sampai 5")
         if not 2 <= self.history_messages <= 21:
             raise ValueError(
                 "CS_HISTORY_MESSAGES harus 2 sampai 21 (pesan terbaru + riwayat sebelumnya)"
@@ -170,6 +176,10 @@ class Settings:
             ),
             retrieval_limit=_int("CS_RETRIEVAL_LIMIT", 5),
             history_messages=_int("CS_HISTORY_MESSAGES", 6),
+            human_idle_resume_hours=float(
+                os.environ.get("CS_HUMAN_IDLE_RESUME_HOURS") or 2
+            ),
+            max_clarifications=_int("CS_MAX_CLARIFICATIONS", 2),
             max_answer_chars=_int("CS_MAX_ANSWER_CHARS", 1000),
             ai_disclaimer=os.environ.get("CS_AI_DISCLAIMER", "").strip()
             or cls.ai_disclaimer,

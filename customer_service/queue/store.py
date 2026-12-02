@@ -9,7 +9,7 @@ from ..storage.database import Database, now
 LEASE_SECONDS = 720  # harus lebih besar dari CS_OLLAMA_TIMEOUT bawaan (600)
 
 
-def ingest_event(db: Database, event: Event) -> str:
+def ingest_event(db: Database, event: Event, idle_resume_seconds: int = 0) -> str:
     """Simpan event, pesan, dan job dalam SATU transaksi. Dipanggil sebelum ACK 2xx."""
     with db.transaction() as conn:
         dup = conn.execute(
@@ -18,7 +18,7 @@ def ingest_event(db: Database, event: Event) -> str:
         ).fetchone()
         if dup:
             return "duplicate"
-        outcome = _apply(db, conn, event)
+        outcome = _apply(db, conn, event, idle_resume_seconds)
         conn.execute(
             "INSERT INTO webhook_events(delivery_id, idempotency_key, event_type, message_id, customer_id, received_at, outcome) VALUES (?,?,?,?,?,?,?)",
             (
@@ -35,11 +35,11 @@ def ingest_event(db: Database, event: Event) -> str:
         return outcome
 
 
-def _apply(db: Database, conn, e: Event) -> str:
+def _apply(db: Database, conn, e: Event, idle_resume_seconds: int = 0) -> str:
     if e.channel != "whatsapp":
         return "ignored"
     if e.event_type == "message.received":
-        return _inbound(db, conn, e)
+        return _inbound(db, conn, e, idle_resume_seconds)
     if e.event_type == "message.sent":
         return _outbound(db, conn, e)
     if e.event_type == "message.failed":
@@ -89,6 +89,7 @@ def record_inbound(
     has_media,
     ts,
     origin,
+    idle_resume_seconds: int = 0,
 ) -> bool:
     """Sisipkan pesan masuk dan job. False bila message_id sudah ada (duplikat)."""
     manager.ensure(conn, e_customer, phone, ts)
@@ -101,6 +102,8 @@ def record_inbound(
     except sqlite3.IntegrityError:
         return False
     manager.touch_inbound(conn, e_customer, ts)
+    if idle_resume_seconds:
+        handover.resume_if_idle(db, conn, e_customer, idle_resume_seconds)
     conv = manager.get(conn, e_customer)
     status, reason = (
         ("queued", None)
@@ -116,7 +119,7 @@ def record_inbound(
     return True
 
 
-def _inbound(db, conn, e: Event) -> str:
+def _inbound(db, conn, e: Event, idle_resume_seconds: int = 0) -> str:
     if e.direction != "inbound":
         return "ignored"
     created = record_inbound(
@@ -130,6 +133,7 @@ def _inbound(db, conn, e: Event) -> str:
         e.has_media,
         e.ts,
         "webhook",
+        idle_resume_seconds,
     )
     return "queued" if created else "ignored"
 

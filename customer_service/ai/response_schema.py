@@ -11,6 +11,7 @@ JSON_SCHEMA = {
         "source_ids": {"type": "array", "items": {"type": "string"}},
         "needs_human": {"type": "boolean"},
         "reason": {"type": "string"},
+        "clarify": {"type": "boolean"},
     },
     "required": ["answer", "source_ids", "needs_human", "reason"],
     "additionalProperties": False,
@@ -39,6 +40,7 @@ class Answer:
     source_ids: list[str]
     needs_human: bool
     reason: str
+    clarify: bool = False
 
 
 def _norm(text: str) -> str:
@@ -53,7 +55,12 @@ def parse_and_validate(
         obj = json.loads(raw)
     except (TypeError, ValueError) as exc:
         raise BadModelOutput("bukan JSON") from exc
-    if not isinstance(obj, dict) or set(obj) != set(JSON_SCHEMA["properties"]):
+    required = set(JSON_SCHEMA["required"])
+    if (
+        not isinstance(obj, dict)
+        or not required <= set(obj)
+        or not set(obj) <= set(JSON_SCHEMA["properties"])
+    ):
         raise BadModelOutput("kunci tidak sesuai")
     answer, ids, needs, reason = (
         obj["answer"],
@@ -67,9 +74,23 @@ def parse_and_validate(
         raise BadModelOutput("tipe salah")
     if not isinstance(ids, list) or not all(isinstance(i, str) for i in ids):
         raise BadModelOutput("source_ids salah")
+    clarify = obj.get("clarify", False)
+    if not isinstance(clarify, bool):
+        raise BadModelOutput("tipe salah")
     if needs:
         return Answer("", [], True, reason[:200])
     answer = answer.strip()
+    if clarify:
+        # Pertanyaan balik: tidak butuh sumber, tetapi harus benar-benar pertanyaan singkat tanpa klaim apa pun.
+        if not answer or len(answer) > 300 or "?" not in answer:
+            raise BadModelOutput("klarifikasi tidak valid")
+        if (
+            _URL.search(answer)
+            or _MONEY.search(answer)
+            or _SENSITIVE_ASK.search(answer)
+        ):
+            raise BadModelOutput("klarifikasi memuat klaim")
+        return Answer(answer, [], False, reason[:200], True)
     if not answer:
         raise BadModelOutput("jawaban kosong")
     if len(answer) > max_chars:
