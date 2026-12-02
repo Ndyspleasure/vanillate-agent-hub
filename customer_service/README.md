@@ -6,6 +6,13 @@ Status dan temuan audit: [`docs/CUSTOMER_SERVICE_AUDIT.md`](../docs/CUSTOMER_SER
 **Bawaan aman:** `CS_OUTBOUND_MODE=off`. Layanan menerima webhook, menyusun draf jawaban, dan menyimpannya,
 tetapi TIDAK mengirim apa pun ke pelanggan sampai Founder menyetujui staging.
 
+## Penyiapan cepat
+
+Windows: `powershell -ExecutionPolicy Bypass -File scripts\cs-setup.ps1` (belum diuji di Windows oleh pengembang).
+Linux atau macOS (setelah venv dan `pip install`): `python -m customer_service.cli setup`.
+Perintah ini membuat folder data, menyalin template knowledge (draft), dan membuat `.env` dengan token admin acak,
+outbound `off`, retensi 30 hari, dan secret kosong. Tidak pernah menimpa `.env` atau dokumen yang sudah ada.
+
 ## Menjalankan (Windows PowerShell atau Linux)
 
 ```sh
