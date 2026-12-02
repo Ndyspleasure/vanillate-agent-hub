@@ -72,7 +72,15 @@ class Processor:
         jid, cid = job["id"], job["customer_id"]
         with self.db.connect() as c:
             conv = manager.get(c, cid)
-            history = manager.recent_messages(c, cid, self.s.history_messages)
+            history = [
+                {
+                    **dict(r),
+                    "content": rules.strip_disclaimer(
+                        r["content"], self.s.ai_disclaimer
+                    ),
+                }
+                for r in manager.recent_messages(c, cid, self.s.history_messages)
+            ]
         if conv is None or conv["mode"] != "ai":
             return store.finish(
                 self.db, jid, "skipped", f"mode_{conv['mode'] if conv else 'missing'}"
@@ -137,6 +145,9 @@ class Processor:
         self, job, text: str, pause: str | None, llm_ms: int | None = None
     ) -> None:
         jid, cid = job["id"], job["customer_id"]
+        full = rules.with_disclaimer(
+            text, self.s.ai_disclaimer
+        )  # teks yang benar-benar terkirim
         extra = {
             "model": self.ollama.model if llm_ms is not None else None,
             "llm_ms": llm_ms,
@@ -152,12 +163,12 @@ class Processor:
             if reason is None:
                 conn.execute(
                     "INSERT INTO outbound(job_id, customer_id, content_hash, status, created_at, updated_at) VALUES (?,?,?, 'sending',?,?)",
-                    (jid, cid, handover.content_hash(text), now(), now()),
+                    (jid, cid, handover.content_hash(full), now(), now()),
                 )
         if reason:
             return store.finish(self.db, jid, "skipped", reason, **extra)
         try:
-            result = await asyncio.to_thread(self.sender.send_text, cid, text)
+            result = await asyncio.to_thread(self.sender.send_text, cid, full)
         except RateLimited as exc:
             await asyncio.to_thread(self._end_unsent, jid, cid, None)
             await asyncio.to_thread(
@@ -185,12 +196,12 @@ class Processor:
             verdict == "unconfirmed"
         ):  # status belum membuktikan pengiriman: jangan dicatat 'sent'
             outcome = await asyncio.to_thread(
-                self._record_unconfirmed, job, result, text
+                self._record_unconfirmed, job, result, full
             )
             reason = "delivery_failed" if outcome == "failed" else "send_unconfirmed"
             return store.finish(self.db, jid, "failed", reason, **extra)
         outcome = await asyncio.to_thread(
-            self._record_sent, job, result.message_id, text, pause
+            self._record_sent, job, result.message_id, full, pause
         )
         if outcome == "failed":  # message.failed tiba lebih dulu daripada respons API
             return store.finish(self.db, jid, "failed", "delivery_failed", **extra)

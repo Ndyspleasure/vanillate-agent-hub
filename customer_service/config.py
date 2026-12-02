@@ -45,6 +45,7 @@ class Settings:
     rate_limit_per_minute: int = 300
     retrieval_limit: int = 5
     max_answer_chars: int = 1000
+    ai_disclaimer: str = "Jawaban ini dibuat oleh AI, dapat menyebabkan kesalahan."
     history_messages: int = 6
     job_max_attempts: int = 4
     outbound_mode: str = (
@@ -100,6 +101,8 @@ class Settings:
             raise ValueError(
                 "CS_HOST harus loopback; jangan membuka layanan ke jaringan"
             )
+        if not self.ai_disclaimer.strip() or len(self.ai_disclaimer) > 200:
+            raise ValueError("CS_AI_DISCLAIMER wajib terisi dan maksimal 200 karakter")
         if self.ollama_timeout < 30:
             raise ValueError("CS_OLLAMA_TIMEOUT minimal 30 detik")
         if (
@@ -163,6 +166,8 @@ class Settings:
             ),
             retrieval_limit=_int("CS_RETRIEVAL_LIMIT", 5),
             max_answer_chars=_int("CS_MAX_ANSWER_CHARS", 1000),
+            ai_disclaimer=os.environ.get("CS_AI_DISCLAIMER", "").strip()
+            or cls.ai_disclaimer,
             outbound_mode=mode,
             allowlist=frozenset(
                 p.strip().lstrip("+") for p in allow.split(",") if p.strip()

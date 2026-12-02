@@ -2,6 +2,7 @@
 
 import time
 
+from customer_service.ai import rules as ai_rules
 from customer_service.conversations import handover, manager
 from customer_service.queue import reconcile, store
 from customer_service.sambungan.client import Ambiguous, RateLimited, SendResult
@@ -59,7 +60,9 @@ class OriginProof(HandoverBase):
         self.inbound()
         self.run_one(FakeOllama(self.reply), FakeSender(Ambiguous("timeout")))
         self.assertEqual(self.table("outbound")[0]["status"], "ambiguous")
-        draft = self.job()["draft"]
+        draft = ai_rules.with_disclaimer(
+            self.job()["draft"], self.settings.ai_disclaimer
+        )
         manual = {
             "id": "man1",
             "customer_id": "cust_synthetic_1",
@@ -87,7 +90,9 @@ class OriginProof(HandoverBase):
     def test_api_origin_with_matching_text_resolves_ambiguous_send(self):
         self.inbound()
         self.run_one(FakeOllama(self.reply), FakeSender(Ambiguous("timeout")))
-        draft = self.job()["draft"]
+        draft = ai_rules.with_disclaimer(
+            self.job()["draft"], self.settings.ai_disclaimer
+        )
 
         class History:
             def history(self, **_):
@@ -112,7 +117,9 @@ class OriginProof(HandoverBase):
     def test_missing_sender_type_never_resolves_by_text(self):
         self.inbound()
         self.run_one(FakeOllama(self.reply), FakeSender(Ambiguous("timeout")))
-        draft = self.job()["draft"]
+        draft = ai_rules.with_disclaimer(
+            self.job()["draft"], self.settings.ai_disclaimer
+        )
 
         class History:
             def history(self, **_):

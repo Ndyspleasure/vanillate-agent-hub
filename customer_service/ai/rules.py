@@ -21,6 +21,27 @@ GREETING_TEXT = "Halo! Saya asisten virtual Vanillate. Ada yang bisa saya bantu?
 MEDIA_TEXT = "Maaf, saya belum bisa membaca gambar, suara, atau berkas. Boleh jelaskan kebutuhanmu lewat teks?"
 
 
+DEFAULT_DISCLAIMER = "Jawaban ini dibuat oleh AI, dapat menyebabkan kesalahan."
+
+
+def _footer(disclaimer: str) -> str:
+    return f"_{(disclaimer or DEFAULT_DISCLAIMER).strip()}_"
+
+
+def with_disclaimer(text: str, disclaimer: str) -> str:
+    """Tambahkan label AI di bawah setiap pesan otomatis. Tidak pernah dobel."""
+    footer = _footer(disclaimer)
+    body = (text or "").rstrip()
+    return body if body.endswith(footer) else f"{body}\n\n{footer}"
+
+
+def strip_disclaimer(text: str | None, disclaimer: str) -> str:
+    """Buang label dari pesan lama sebelum dipakai sebagai riwayat untuk model."""
+    footer = _footer(disclaimer)
+    body = (text or "").rstrip()
+    return body[: -len(footer)].rstrip() if body.endswith(footer) else (text or "")
+
+
 def wants_human(text: str) -> bool:
     return bool(ESCALATE.search(text or ""))
 

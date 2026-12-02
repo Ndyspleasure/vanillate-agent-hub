@@ -3,6 +3,7 @@
 import json
 import tempfile
 import unittest
+from customer_service.ai import rules as ai_rules
 from pathlib import Path
 
 import httpx
@@ -157,7 +158,9 @@ class HistoryReconciliation(HandoverBase):
         from customer_service.sambungan.client import Ambiguous
 
         self.run_one(FakeOllama(self.reply), FakeSender(Ambiguous("timeout")))
-        draft = self.job()["draft"]
+        draft = ai_rules.with_disclaimer(
+            self.job()["draft"], self.settings.ai_disclaimer
+        )  # isi yang benar-benar terkirim
         no_status = {
             "id": "api1",
             "direction": "OUTBOUND",

@@ -4,6 +4,7 @@ import unittest
 
 import httpx
 
+from customer_service.ai import rules as ai_rules
 from customer_service import maintenance
 from customer_service.ai.ollama_client import OllamaClient, OllamaUnavailable
 from customer_service.conversations import manager
@@ -340,7 +341,10 @@ class SendFailures(ProcessorBase):
                 c.execute("SELECT status FROM outbound").fetchone()["status"],
                 "ambiguous",
             )
-            content = c.execute("SELECT draft FROM jobs").fetchone()["draft"]
+            content = ai_rules.with_disclaimer(
+                c.execute("SELECT draft FROM jobs").fetchone()["draft"],
+                self.settings.ai_disclaimer,
+            )
         self.run_one(FakeOllama(self.reply), sender)
         self.assertEqual(sender.sent, [])  # tidak ada kirim ulang
 
@@ -594,3 +598,48 @@ class LeaseFollowsTimeout(ProcessorBase):
         self.inbound()
         self.run_one(Spy(self.reply), FakeSender(), ollama_timeout=1800.0)
         self.assertGreaterEqual(seen["span"], 1800 + 120)
+
+
+class AiDisclaimer(ProcessorBase):
+    def test_every_automated_reply_carries_the_ai_label_exactly_once(self):
+        self.inbound()
+        sender = FakeSender()
+        self.run_one(FakeOllama(self.reply), sender)
+        text = (
+            sender.sent[0][-1] if isinstance(sender.sent[0], tuple) else sender.sent[0]
+        )
+        label = "_Jawaban ini dibuat oleh AI, dapat menyebabkan kesalahan._"
+        self.assertTrue(str(text).endswith(label))
+        self.assertEqual(str(text).count(label), 1)
+        self.assertIn("Buka https://vanillate.id/invite", str(text))
+
+    def test_greeting_and_handoff_messages_are_labelled_too(self):
+        label = "dapat menyebabkan kesalahan"
+        for text in ("halo", "tolong sambungkan ke admin"):
+            self.inbound(text)
+            sender = FakeSender()
+            self.run_one(FakeOllama(self.reply), sender)
+            self.assertTrue(sender.sent, text)
+            self.assertIn(label, str(sender.sent[0]))
+
+    def test_label_is_not_duplicated_when_model_already_added_it(self):
+        from customer_service.ai import rules as r
+
+        once = r.with_disclaimer("Halo", "Jawaban ini dibuat oleh AI.")
+        self.assertEqual(r.with_disclaimer(once, "Jawaban ini dibuat oleh AI."), once)
+        self.assertEqual(
+            r.strip_disclaimer(once, "Jawaban ini dibuat oleh AI."), "Halo"
+        )
+
+    def test_history_given_to_model_has_no_label(self):
+        self.inbound()
+        self.run_one(FakeOllama(self.reply), FakeSender())
+        self.inbound("Bagaimana cara mengundang bot lagi?")
+        ollama = FakeOllama(self.reply)
+        self.run_one(ollama, FakeSender())
+        self.assertIsNotNone(ollama.last)
+        joined = " ".join(m["content"] for m in ollama.last)
+        self.assertIn(
+            "Buka https://vanillate.id/invite", joined
+        )  # jawaban lama ada di riwayat
+        self.assertNotIn("dapat menyebabkan kesalahan", joined)  # tetapi tanpa label

@@ -143,6 +143,12 @@ Tangkapan tersanitasi dari `message.received` nyata (2026-12-02) menunjukkan ben
 - Pelajaran: kegagalan pencarian terlihat sebagai eskalasi, bukan error. Pantau lewat `cli drafts` (`llm_ms=-`) dan perluas kamus dari pertanyaan nyata.
 - Latensi nyata: 87,6 detik pada permintaan dingin tanpa timeout (batas baru 600 detik).
 
+### 5.12 Label AI pada setiap pesan otomatis
+
+- Setiap pesan otomatis layanan (jawaban, sapaan, teks pengalihan ke admin) diakhiri `_Jawaban ini dibuat oleh AI, dapat menyebabkan kesalahan._` (`CS_AI_DISCLAIMER`, tidak bisa dikosongkan). Pesan admin manusia tidak diberi label.
+- Hash isi pesan untuk rekonsiliasi dan handover dihitung dari teks LENGKAP yang terkirim. Pesan admin yang kebetulan sama dengan jawaban AI tanpa label tidak lagi dikira pesan AI. Riwayat untuk model dibersihkan dari label agar tidak disalin ke jawaban.
+- Belum diuji dengan WhatsApp nyata: format miring `_..._` dan panjang pesan perlu dilihat di ponsel saat uji allowlist.
+
 ## 6. Risiko yang belum selesai
 
 1. **Integrasi belum terbukti pada payload nyata.** Seluruh bukti handover memakai fixture sintetis. Jika webhook nyata tidak memuat `sender_type` (sesuai dokumentasi), semua pesan keluar non-AI menjeda AI, yang aman tetapi bisa menjeda terlalu sering (mis. pesan lewat API pihak lain, broadcast).
