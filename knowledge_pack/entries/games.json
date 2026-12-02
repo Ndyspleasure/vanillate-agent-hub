@@ -1,0 +1,887 @@
+[
+  {
+    "id": "game-hub-mulai",
+    "title": "Membuka Game Hub Discord",
+    "questions": [
+      "Gimana cara main game Vanillate di Discord?",
+      "Game Vanillate ada di mana?",
+      "Ketik apa buat buka daftar game?"
+    ],
+    "answer": "Ketik `/game` di Discord, lalu pilih game dari Game Hub. Kartu pemilih hanya terlihat olehmu. Banyak permainan membuat lobi publik di thread baru dan mengirim penunjuk ke thread itu, sedangkan Tahu Bulat dan Vanillate Story membuka dashboard pribadi. Jika `/game` meminta tutorial, selesaikan `/tutorial` terlebih dahulu lalu buka `/game` lagi.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/commands/game.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/gameHub.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/tutorial-system.md"
+    ]
+  },
+  {
+    "id": "game-hub-izin-thread",
+    "title": "Game Hub gagal membuat ruang permainan",
+    "questions": [
+      "Kenapa bot gagal buat thread game?",
+      "Permission apa buat buka game Vanillate?",
+      "Aku pencet game tapi tidak ada room"
+    ],
+    "answer": "Bila game memerlukan thread, buka dari channel teks server yang sesuai. Minta admin mengecek izin efektif bot pada channel tersebut: Create Public Threads, Send Messages in Threads, dan Embed Links. Periksa juga apakah bot bisa melihat channel dan mengirim pesan awal. Override izin pada channel atau kategori bisa menimpa izin role. Setelah diperbaiki, buka lobi baru dari `/game`. Untuk Tebak Lagu, cek izin Connect dan Speak di voice channel secara terpisah.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/utils/gameThread.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/game-thread-system.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/faqDefaults.js"
+    ]
+  },
+  {
+    "id": "game-hub-channel",
+    "title": "Game diarahkan ke channel tertentu",
+    "questions": [
+      "Kenapa bot menyuruh main di channel lain?",
+      "Kenapa game nggak bisa dimulai di channel ini?",
+      "Di mana admin mengatur channel game?"
+    ],
+    "answer": "Admin dapat menetapkan channel khusus per game di Game Hub pada Vanillate Dashboard. Bila kartu `/game` atau balasan bot menyebut sebuah channel, pindah ke channel itu dan jalankan `/game` lagi. Jika channel hilang atau tidak bisa dibuka, laporkan ke admin untuk memeriksa akses channel dan setelan game. Pembatasan pembukaan game tetap berlaku meski pemain dapat melihat kartu pemilih.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/pengaturan-channel-game.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/utils/gameChannels.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/commands/game.js"
+    ]
+  },
+  {
+    "id": "game-hub-nonaktif",
+    "title": "Game hilang atau tampil Nonaktif",
+    "questions": [
+      "Kenapa game ini hilang dari Game Hub?",
+      "Tombol game dinonaktifkan, apakah serverku rusak?",
+      "Kenapa game Vanillate dikunci padahal sebelumnya ada?"
+    ],
+    "answer": "Jika kartu menampilkan Nonaktif karena setelan server, minta admin mengecek game tersebut di Vanillate Dashboard. Jika bot menyatakan developer menonaktifkan game, tunggu pengumuman atau pembukaan kembali. Setelan channel server tersimpan dan dipakai lagi saat sakelar global dibuka. Game baru seperti Tebak Gambar dan Tebak Kata mempunyai nilai bawaan mati di kode. Ketersediaannya pada servermu perlu dibuktikan dari tampilan `/game` atau pengumuman resmi.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/gameSwitch.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/game-switch.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/pengaturan-channel-game.md"
+    ]
+  },
+  {
+    "id": "game-hub-cooldown",
+    "title": "Cooldown 30 detik ketika membuka game",
+    "questions": [
+      "Katanya tunggu sebelum membuat lobi lagi, berapa lama?",
+      "Kenapa setelah buka UNO aku tidak bisa langsung mulai Werewolf?",
+      "Cooldown game Vanillate berlaku buat siapa?"
+    ],
+    "answer": "Cooldown pembukaan lobi berbasis thread adalah 30 detik per pemain dan berlaku lintas jenis game. Jika pesan menampilkan hitung mundur, tunggu sampai habis lalu coba sekali lagi. Jika balasannya menyebut izin channel, pembatasan game atau game nonaktif, ikuti pesan itu karena menunggu cooldown tidak memperbaiki pengaturan.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/utils/gameCooldown.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/utils/gameSession.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/game-thread-system.md"
+    ]
+  },
+  {
+    "id": "game-hub-lobi-kedaluwarsa",
+    "title": "Lobi atau menu Sambung Kata kedaluwarsa",
+    "questions": [
+      "Kenapa tombol lobi lama tidak berfungsi?",
+      "Kenapa menu Sambung Kata hilang saat didiamkan?",
+      "Bagaimana membuka ulang lobi yang expired?"
+    ],
+    "answer": "Buka `/game` lagi jika kartu/menu lama sudah kedaluwarsa. Menu pemilihan Sambung Kata memulai sesi pribadi dengan batas sekitar 10 menit, sementara lobi permainan memiliki batas berbeda per mode. Lobi PvP Sambung Kata misalnya ditutup bila tidak dimulai dalam 2 menit dan host bisa melihat opsi tambah waktu menjelang tutup. Masuk melalui penunjuk thread yang baru setelah membuat ulang lobi.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/lobbysambungkata.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/ai/answerKeyGame.js"
+    ]
+  },
+  {
+    "id": "game-sk-validasi",
+    "title": "Jawaban Sambung Kata ditolak atau diabaikan",
+    "questions": [
+      "Kenapa kata saya ditolak di Sambung Kata?",
+      "Jawabnya di mana dan formatnya apa?",
+      "Sudah kirim jawaban tapi bot diam"
+    ],
+    "answer": "Ketik satu kata berhuruf saja langsung di thread permainan saat giliranmu. Gunakan awalan persis seperti pada kartu giliran dan kata yang ada di kamus serta belum dipakai dalam match. Pesan dengan lebih dari satu kata dapat diabaikan. Jawaban salah yang diperiksa mengurangi kesempatan. Gunakan menu Kamus di Dashboard Sambung Kata untuk memeriksa awalan bila tidak yakin.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/GameRoom.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/WordValidator.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/ai/answerKeyGame.js"
+    ]
+  },
+  {
+    "id": "game-sk-waktu-nyawa",
+    "title": "Waktu, kesempatan, dan nyawa di Sambung Kata",
+    "questions": [
+      "Berapa detik giliran dan berapa nyawa awal?",
+      "Kenapa nyawaku berkurang hanya karena waktu habis?",
+      "Salah satu kali langsung kalah nggak?"
+    ],
+    "answer": "Pada Sambung Kata PvP, PvB biasa, dan Player vs Server, pemain mulai dengan 5 nyawa dan biasanya punya 30 detik serta 5 kesempatan per giliran. Salah mengurangi 1 kesempatan, lalu saat kesempatan habis kehilangan 1 nyawa dan giliran berpindah. Waktu habis langsung mengurangi 1 nyawa. Extra Time menambah 5 detik dan Shield menahan satu kali kehilangan nyawa. Saat nyawa habis, pemain tereliminasi. Mode Lanjutan Battle Skill menggunakan HP dan Mana.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/config.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/GameRoom.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/ai/answerKey.js"
+    ]
+  },
+  {
+    "id": "game-sk-awalan",
+    "title": "Awalan 1 sampai 3 huruf di Sambung Kata",
+    "questions": [
+      "Kenapa awalannya AN atau NAN bukan satu huruf?",
+      "Dari mana awalan Sambung Kata dihitung?",
+      "Awalan terakhir kok berubah jadi lebih pendek?"
+    ],
+    "answer": "Awalan berasal dari akhiran kata sebelumnya. Kata 1–4 huruf memberi awalan 1 huruf, kata 5–7 huruf hingga 2 huruf, dan kata 8 huruf ke atas hingga 3 huruf. Awalan panjang dipakai bila masih ada minimal 10 pilihan kata yang belum terpakai, lalu dipendekkan jika tidak. Selalu ikuti awalan yang ditampilkan di kartu giliran, lalu cari kata dengan awalan tersebut pada Dashboard → Kamus bila perlu.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/WordValidator.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/ai/answerKey.js"
+    ]
+  },
+  {
+    "id": "game-sk-kamus",
+    "title": "Memeriksa dan mengusulkan kata Sambung Kata",
+    "questions": [
+      "Gimana cek kata di kamus game?",
+      "Kata KBBI saya tidak diterima, cara usul apa?",
+      "Kamus Sambung Kata ada di menu mana?"
+    ],
+    "answer": "Buka `/game` → Sambung Kata → Dashboard → Kamus dan cari berdasarkan awalan 1–3 huruf. Kamus game berisi puluhan ribu kata Indonesia. Kata tak dikenal yang memenuhi jalur pencatatan dapat ditinjau developer. Bila keluhan berulang, kirim contoh kata, awalan, dan Game ID atau waktu via `/help` → Kirim Masukan. Singkatan, nama orang atau merek, kata asing, dan kata gaul umumnya di luar daftar.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/skDashboard/kamus.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/WordValidator.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/ai/answerKey.js"
+    ]
+  },
+  {
+    "id": "game-sk-pvp",
+    "title": "Membuat atau bergabung ke lobi Sambung Kata PvP",
+    "questions": [
+      "Cara PvP Sambung Kata gimana?",
+      "Minimal berapa orang biar host bisa mulai?",
+      "Kapan peserta lain dapat masuk lobi?"
+    ],
+    "answer": "Buka `/game` → Sambung Kata → Player vs Player. Bagikan thread lobi ke pemain yang dapat mengaksesnya lalu minta mereka menekan Gabung. Satu lobi berisi 2–10 peserta. Host menekan Mulai atau menutup lobi. Saat Mulai, ada sekitar 30 detik persiapan sebelum game untuk memasang boost yang tersedia. Tombol lobi untuk bergabung tidak berlaku setelah pertandingan berjalan. Jika muncul pesan larangan, gunakan alasan yang ditampilkan dan hubungi Tim Support bila merasa keliru.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/config.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/lobbysambungkata.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/utils/gameSession.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/ai/answerKeyGame.js"
+    ]
+  },
+  {
+    "id": "game-sk-stop",
+    "title": "Voting hentikan Sambung Kata dan Balapan Ayam",
+    "questions": [
+      "Bisa berhentiin Sambung Kata gimana?",
+      "Kok pertandingan berakhir dengan balapan ayam?",
+      "Suara stop seri bikin match lanjut atau berhenti?"
+    ],
+    "answer": "Pemain aktif dapat memilih pada voting hentikan. Waktu voting 30 detik. Bila mayoritas memilih Hentikan, pertandingan berakhir dan skor menentukan pemenang. Mayoritas Lanjutkan atau suara seri membuat pertandingan berlanjut. Bila pertandingan dihentikan dengan skor teratas seri, Balapan Ayam menentukan pemenangnya.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/lobbysambungkata.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/ai/answerKeyGame.js"
+    ]
+  },
+  {
+    "id": "game-sk-pvb",
+    "title": "Mode Normal Player vs Bot Sambung Kata",
+    "questions": [
+      "Cara lawan bot di Sambung Kata?",
+      "Apa pilihan kesulitan bot Sambung Kata?",
+      "Mode biasa bisa pakai boost?"
+    ],
+    "answer": "Buka `/game` → Sambung Kata → Player vs Bot → Mode Normal. Pertandingan 1 lawan 1 memakai aturan sambung kata, nyawa, waktu, dan boost seperti mode biasa. Pilih Mudah, Normal, Sulit atau Impossible. Semakin tinggi kesulitan, semakin agresif bot mencari pilihan kata yang memberi awalan sulit. Untuk pertarungan HP, Mana, dan Skill, pilih Mode Lanjutan.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/ai/answerKeyGame.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/lobbysambungkata.md"
+    ]
+  },
+  {
+    "id": "game-sk-battle-aturan",
+    "title": "Aturan dan skill Player vs Bot Mode Lanjutan",
+    "questions": [
+      "Kenapa boost tidak muncul di Battle Skill?",
+      "Berapa HP dan Mana mode lanjutan Sambung Kata?",
+      "Kalau menu skill tidak dipilih apa yang terjadi?"
+    ],
+    "answer": "Mode Lanjutan memakai HP, Mana dan Skill, sehingga boost biasa tidak berlaku. HP awal setiap pemain 500 dan HP Bot 600 kali jumlah peserta di tim. Jawaban benar memberi 5 damage dan 10 Mana. Pada 100 Mana, pilih Skill seperti Attack, Recovery, atau Defense. Bila menu Skill dibiarkan 60 detik, permainan memilih Attack otomatis. Bot juga dapat memakai Skill dan serangannya mengenai tim. Setelah ronde 100, Overtime menggandakan damage dasar.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/config.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/BattleRoom.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/ai/answerKey.js"
+    ]
+  },
+  {
+    "id": "game-sk-global",
+    "title": "Global Match Player vs Server dan waktu antrean",
+    "questions": [
+      "Kenapa Player vs Server lama cari lawan?",
+      "Bisa lawan server lain di Sambung Kata?",
+      "Kenapa obrolan thread muncul di server lawan?"
+    ],
+    "answer": "Buka `/game` → Sambung Kata → Player vs Server dan bentuk lobi dengan pemain dari servermu. Bot mencocokkan lobi server lain, dengan gabungan 2–10 pemain. Jika tak bertemu lawan, lobi dapat dibubarkan otomatis setelah 6 jam. Obrolan pertandingan dapat diteruskan ke thread server lawan. Statistiknya memakai rating global terpisah yang bermula dari 1500 dan dapat dilihat di Dashboard → Stats atau peringkat Global Match.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/config.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/lobbysambungkata.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/ai/answerKeyGame.js"
+    ]
+  },
+  {
+    "id": "game-sk-event",
+    "title": "Pemicu event spesial Sambung Kata PvP",
+    "questions": [
+      "Kenapa Traveling Merchant atau Lost Signal tidak muncul?",
+      "Event Sambung Kata muncul di ronde berapa?",
+      "Apakah setiap match dapat AI Challenger?"
+    ],
+    "answer": "Untuk kemunculan biasa di Player vs Player, bot mengundi satu ambang ronde di antara ronde 20–30. Peluang event seperti AI Challenger, Lost Signal, dan Traveling Merchant baru diterapkan ketika ada jawaban valid setelah mencapai ambang itu, dalam jendela sampai ronde 60. Undian hanya sekali dan hasilnya bisa tanpa event. Penjajah adalah event musiman yang bergantung pada periode yang dikonfigurasi.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/events/EventManager.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/ai/answerKey.js"
+    ]
+  },
+  {
+    "id": "game-sk-hadiah-match",
+    "title": "Perhitungan EXP dan Coin Sambung Kata",
+    "questions": [
+      "Berapa EXP dan Coin yang dapat dari Sambung Kata?",
+      "Kenapa hadiah menang dan MVP beda?",
+      "Game mana yang memberi Coin Sambung Kata?"
+    ],
+    "answer": "Dalam perhitungan dasar Sambung Kata, EXP adalah 2 per kata valid, 15 untuk selesai bertanding, 25 untuk menang, dan 10 untuk MVP. Coin adalah 5 untuk selesai, 10 untuk menang, 5 untuk MVP, dan 1 per 10 kata valid. Ada bonus Coin sekali per match untuk kata terpanjang minimal 8 huruf (+1) dan kata berhuruf X, Q, Z, atau V (+2), serta pengubah sesuai mode dan Class. Buka Dashboard → Stats untuk mencocokkan total. Skor UNO atau Werewolf tidak otomatis menjadi Coin Sambung Kata.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/database/progressionManager.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/ai/answerKeyGame.js"
+    ]
+  },
+  {
+    "id": "game-sk-hadiah-belum-masuk",
+    "title": "Hadiah Sambung Kata, quest, atau boost belum masuk",
+    "questions": [
+      "Coin menang habis main belum masuk, harus gimana?",
+      "Saya belum dapat reward atau item dari quest",
+      "MVP tapi saldo Coin tidak berubah"
+    ],
+    "answer": "Periksa pesan hasil pertandingan dan buka kembali Sambung Kata → Dashboard. Untuk Coin atau EXP lihat Stats, untuk boost lihat Inventory, dan untuk hadiah Quest tekan Klaim pada quest yang selesai. Pastikan yang dibuka adalah akun Discord yang dipakai bermain. Jika hasil dan dashboard masih berbeda, laporkan ke Tim Support dengan Game ID, mode, waktu dan zona waktu, hadiah yang muncul, serta tangkapan layar yang sudah menyamarkan informasi pribadi.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/faqDefaults.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/skDashboard/inventory.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/database/questManager.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/database/progressionManager.js"
+    ]
+  },
+  {
+    "id": "game-sk-level-class",
+    "title": "Account Level, Class, dan pergantian Class",
+    "questions": [
+      "Kenapa menu Class terkunci?",
+      "Class apa saja yang terbuka di level tertentu?",
+      "Ganti Class Sambung Kata bayar berapa?"
+    ],
+    "answer": "Account Level naik tiap 300 EXP, dan Class dapat dipilih mulai Account Level 3. Class awal yang tersedia adalah Scholar, Speedster, Guardian, Lucky, dan Hunter. Gambler terbuka pada level 8, Alchemist 12, Linguist 16, dan Berserker 20. Pilihan pertama gratis, perpindahan Class biasa berbiaya 750 Coin. Buka Sambung Kata → Dashboard → Class. EXP akun dan EXP Class aktif dicatat terpisah. Talent dibeli dengan Coin setelah syarat level Class terpenuhi.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/database/progressionManager.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/skDashboard/class.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/ai/answerKeyGame.js"
+    ]
+  },
+  {
+    "id": "game-sk-quest-harian",
+    "title": "Quest harian dan Bonus Chest Sambung Kata",
+    "questions": [
+      "Quest harian Sambung Kata yang harus dikerjakan apa?",
+      "Kenapa bonus chest harian belum masuk?",
+      "Di mana klaim reward quest harian?",
+      "Jam berapa quest harian Sambung Kata reset?"
+    ],
+    "answer": "Buka Sambung Kata → Dashboard → Quest. Target harian mencakup bermain 3 pertandingan, 20 kata valid, menang 1 kali, dan memakai 1 kata minimal 8 huruf. Progres dicatat setelah pertandingan. Pada tiap misi yang selesai tekan Klaim. Saat quest harian terakhir diklaim, sistem otomatis memberi Bonus Chest sebesar 25 Coin. Tanggal quest harian berganti pukul 00.00 UTC (07.00 WIB), jadi klaim sebelum batas itu.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/database/questManager.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/skDashboard/quest.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/ai/answerKeyGame.js"
+    ]
+  },
+  {
+    "id": "game-sk-quest-mingguan",
+    "title": "Quest mingguan, Kilat Kata, dan Golden Key",
+    "questions": [
+      "Cara dapat Golden Key gratis dari quest apa?",
+      "Target mingguan Sambung Kata ada apa saja?",
+      "Apa arti Kilat Kata di Quest?"
+    ],
+    "answer": "Buka Sambung Kata → Dashboard → Quest dan pilih mingguan. Targetnya adalah 200 kata valid, 10 kemenangan, 20 pertandingan, 20 jawaban yang diberikan dalam maksimal 5 detik (Kilat Kata), 50 kata panjang, serta 20 kata berhuruf X, Q, Z, atau V. Klaim setiap quest yang selesai. Kilat Kata memberi Golden Key. Saat quest mingguan terakhir diklaim, Bonus Chest otomatis memberi 100 Coin dan satu boost acak Mystery Box.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/database/questManager.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/skDashboard/quest.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/ai/answerKeyGame.js"
+    ]
+  },
+  {
+    "id": "game-sk-shop",
+    "title": "Shop Sambung Kata dan harga boost",
+    "questions": [
+      "Di mana beli Hint atau Golden Key?",
+      "Berapa harga item Shop Sambung Kata?",
+      "Kenapa tidak bisa beli Golden Key lagi?"
+    ],
+    "answer": "Buka Sambung Kata → Dashboard → Shop. Harga dalam Coin: Hint 150, Reroll 200, Extra Time 250, Shield 300, Extra Life 400, Mystery Box 500, bundel Hint ×5 600, bundel Shield ×3 750, dan Golden Key 350. Jika pembelian gagal, cek Coin di Stats dan pesan bot. Shop menolak pembelian Golden Key saat kamu sudah memegang kunci. Class Alchemist dengan talent yang sesuai dapat memperoleh diskon pada pembelian boost.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/skDashboard/shop.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/ai/answerKeyGame.js"
+    ]
+  },
+  {
+    "id": "game-sk-boost-inventory",
+    "title": "Memeriksa boost dan memasangnya sebelum pertandingan",
+    "questions": [
+      "Saya sudah beli boost kok tidak terpakai di game?",
+      "Inventory boost saya di mana?",
+      "Kapan pakai Hint Shield dan Extra Life?"
+    ],
+    "answer": "Cek Sambung Kata → Dashboard → Inventory untuk melihat stok boost seperti Hint, Reroll, Extra Time, Shield, dan Extra Life. Untuk mode yang mendukung pemasangan boost, ikuti tombol selama fase persiapan pertandingan dan periksa pesan konfirmasi. Extra Time menambah 5 detik, Shield menahan satu kali kehilangan nyawa, dan Extra Life menambah 1 nyawa. Hint menampilkan kata yang valid, sedangkan Reroll mengganti awalan. Jika bermain Battle Skill Mode Lanjutan, boost Sambung Kata biasa tidak berlaku.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/skDashboard/inventory.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/utils/gameSession.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/ai/answerKey.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/ai/answerKeyGame.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/skDashboard/shop.js"
+    ]
+  },
+  {
+    "id": "game-sk-mystery-box",
+    "title": "Isi dan peluang Mystery Box Sambung Kata",
+    "questions": [
+      "Peluang dapat Extra Life dari Mystery Box berapa?",
+      "Mystery Box isinya satu atau banyak item?",
+      "Kenapa cuma dapat Hint dari box?"
+    ],
+    "answer": "Mystery Box di Sambung Kata → Dashboard → Shop berharga 500 Coin dan langsung memberi satu boost acak. Peluangnya Hint 40%, Extra Time 30%, Reroll 20%, Shield 8%, dan Extra Life 2%. Peluang yang sama dipakai untuk undian boost dasar Claim Harian dan Claim Server Support. Cek hasil pembelian atau stok boost di Inventory.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/database/boostManager.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/skDashboard/shop.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/ai/answerKey.js"
+    ]
+  },
+  {
+    "id": "game-sk-claim-harian",
+    "title": "Claim Harian boost Sambung Kata",
+    "questions": [
+      "Kenapa belum bisa klaim harian lagi padahal sudah ganti tanggal?",
+      "Di mana ngambil boost gratis harian?",
+      "Apakah Claim Harian bergantung Class?"
+    ],
+    "answer": "Buka Sambung Kata → Dashboard → Claim → Claim Harian. Satu boost acak dasar tersedia setelah 24 jam sejak klaim terakhir. Perhatikan hitung mundur yang ditampilkan jika belum siap. Class tertentu dapat menambah bonus sesuai perk aktif. Hadiah ini berupa boost di Inventory. Quest harian memakai menu Quest dengan periode tersendiri.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/database/boostManager.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/skDashboard/claim.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/ai/answerKeyUmum.js"
+    ]
+  },
+  {
+    "id": "game-sk-claim-support",
+    "title": "Claim Server Support dan syarat keanggotaan",
+    "questions": [
+      "Cara klaim hadiah join Discord resmi Vanillate?",
+      "Sudah join server support tapi klaim ditolak",
+      "Berapa lama cooldown Claim Server Support?"
+    ],
+    "answer": "Buka Sambung Kata → Dashboard → Claim → Claim Server Support. Gabung ke server resmi dari tautan yang ditampilkan, lalu coba lagi dengan akun Discord yang sama. Hadiahnya satu boost acak per 24 jam. Jika bot menyatakan sudah klaim, tunggu sisa waktu. Jika keanggotaan tetap tidak terdeteksi, simpan teks balasan dan minta bantuan Tim Support.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/database/boostManager.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/skDashboard/claim.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/ai/answerKey.js"
+    ]
+  },
+  {
+    "id": "game-sk-promo",
+    "title": "Redeem Promo Code dan arti penolakan",
+    "questions": [
+      "Cara masukin kode promo Vanillate?",
+      "Kenapa kode promo tidak aktif atau kuotanya habis?",
+      "Kode promo bisa dipakai dua kali nggak?"
+    ],
+    "answer": "Buka Sambung Kata → Dashboard → Claim → Redeem Promo Code. Gunakan kode dari pengumuman resmi dan cek apakah penulisannya cocok. Pesan penolakan dapat berarti kode tidak ditemukan, tidak aktif, belum dibuka, kedaluwarsa, kuota habis, atau sudah pernah dipakai akunmu. Setiap kode dapat diklaim sekali per pemain. Jika menghubungi support, sertakan teks error dan waktu serta hindari memposting kode yang belum dipublikasikan.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/database/promoManager.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/skDashboard/claim.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/ai/answerKeyUmum.js"
+    ]
+  },
+  {
+    "id": "game-sk-dungeon-key",
+    "title": "Golden Key dan Dungeon Mode Sambung Kata",
+    "questions": [
+      "Dungeon Mode Sambung Kata butuh kunci apa?",
+      "Golden Key kepakai kapan?",
+      "Di mana akses Dungeon Mode lama?"
+    ],
+    "answer": "Buka `/game` → Sambung Kata → Dungeon Mode. Mode solo ini memerlukan Golden Key. Kunci bisa didapat dari Shop seharga 350 Coin, quest mingguan Kilat Kata, atau event Traveling Merchant. Tekan Masuk Dungeon pada konfirmasi. Kunci terpakai setelah ruang dungeon berhasil dibuat. Jika kartu pembuka gagal dikirim, bot mencoba mengembalikan kunci. Jika ruang gagal dibuat, cek pesan bot serta izin thread sebelum mencoba kembali. Game Vanillate Dungeon RPG memiliki menu tersendiri.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/skDashboard/shop.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/database/questManager.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/events/dashboardHandler.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/ai/answerKeyGame.js"
+    ]
+  },
+  {
+    "id": "game-sk-dungeon-wave",
+    "title": "Wave, nyawa, dan hadiah Dungeon Mode Sambung Kata",
+    "questions": [
+      "Berapa wave Dungeon Guardian dan reward tamatnya?",
+      "Kalah di Dungeon Mode dapat bonus apa?",
+      "Dungeon Guardian kok membalas lebih dari satu kata?"
+    ],
+    "answer": "Dungeon Mode Sambung Kata adalah duel solo melawan Dungeon Guardian hingga 5 wave. Pemain mulai dengan 5 nyawa dan Guardian satu lebih banyak. Guardian menjawab beberapa kata tiap giliran dan makin cepat tiap wave. Kartu hasil menampilkan bonus pertandingan 2×. Tamat 5 wave memberi tambahan 250 Coin, Extra Life, boost acak dan Dungeon Trophy. Kalah sebelum tamat tidak mendapat bonus tamat. Jika EXP di kartu hasil dan Stats berbeda, kirim Game ID dan kedua angka ke Tim Support untuk diperiksa.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/DungeonRoom.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/events/dungeonHandler.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/ai/answerKeyGame.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/guardian/service.js"
+    ]
+  },
+  {
+    "id": "game-sk-rank",
+    "title": "Leaderboard Sambung Kata dan Global Match",
+    "questions": [
+      "Bagaimana lihat rank Coin atau win rate Sambung Kata?",
+      "Kenapa win rate saya belum tampil di leaderboard?",
+      "Elo Global Match ada di menu mana?"
+    ],
+    "answer": "Ketik `/rank` → Game Hub → Sambung Kata untuk daftar global 10 pemain teratas dan pilih kategori seperti Kemenangan, Win Rate, Total Kata, Coin, Account Level, Class Level, atau Win Streak. Win Rate memerlukan minimal 5 pertandingan. Untuk rating antarpeladen, pilih Global Match di bagian Game Hub. Untuk detail pribadimu gunakan Sambung Kata → Dashboard → Stats.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/commands/rank.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/skDashboard/leaderboard.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/ai/answerKey.js"
+    ]
+  },
+  {
+    "id": "game-sk-win-streak",
+    "title": "Bonus Win Streak Sambung Kata",
+    "questions": [
+      "Apa hadiah menang 5 atau 10 kali berturut-turut?",
+      "Kenapa Win Streak balik nol?",
+      "Win Streak beda dengan Streak Harian Discord?"
+    ],
+    "answer": "Win Streak bertambah dengan menang berturut-turut dan kembali ke nol saat kamu tidak menang. Milestone 3, 5, dan 10 kemenangan memberi 10, 25, dan 50 Coin. Pada 20 kemenangan hadiahnya Mystery Box, pada 50 gelar Unstoppable, dan pada 100 gelar Immortal Champion. Lihat streak sekarang dan terbaik di Dashboard Sambung Kata → Stats. Streak Harian di Social Hub memiliki aturan tersendiri.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/database/streakManager.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/ai/answerKey.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/skDashboard/stats.js"
+    ]
+  },
+  {
+    "id": "game-mata-uang-game",
+    "title": "Membedakan Coin Sambung Kata, Coin Tahu Bulat, uang Story, dan VP",
+    "questions": [
+      "Apakah coin Tahu Bulat bisa buat beli boost Sambung Kata?",
+      "Kenapa angka Coin beda dari saldo /dompet?",
+      "Uang Vanillate Story bisa dipakai di game lain?"
+    ],
+    "answer": "Coin Sambung Kata dipakai pada Dashboard Sambung Kata seperti untuk boost dan pergantian Class. Coin Tahu Bulat masuk ke usaha Tahu Bulat dan dipakai untuk upgrade di sana. Uang Vanillate Story berada di progres karakter Story. `/dompet` menampilkan Vani Poin (VP), dengan sumber dan aturan Wallet tersendiri. Saat meminta bantuan saldo, sebutkan game atau `/dompet` dan tempat angka terlihat agar Tim Support memeriksa sistem yang tepat.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/tahu/help.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/story/help.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/skDashboard/shop.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/wallet.md"
+    ]
+  },
+  {
+    "id": "game-werewolf-klasik",
+    "title": "Memulai Werewolf Klasik dan memahami fase permainan",
+    "questions": [
+      "Berapa orang minimal main Werewolf Vanillate?",
+      "Cara host mulai Werewolf Klasik gimana?",
+      "Kalau voting Werewolf seri apa akibatnya?"
+    ],
+    "answer": "Buka `/game` → Werewolf Klasik dan arahkan pemain ke thread lobi untuk menekan Gabung. Bisa 4–30 peserta, dan host dapat menambah bot pengisi kursi. Host menekan Mulai sebelum lobi ditutup otomatis dalam 5 menit. Fase Klasik adalah malam 50 detik, diskusi 180 detik, dan voting 60 detik. Voting seri tidak mengeksekusi siapa pun. Warga menang jika semua serigala tereliminasi. Serigala menang bila jumlahnya menyamai atau melebihi pemain hidup lain.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/werewolf/roles.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/werewolf/ui.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/ai/answerKeyGame.js"
+    ]
+  },
+  {
+    "id": "game-werewolf-peran",
+    "title": "Kartu peran Werewolf hilang dan cara melakukan aksi",
+    "questions": [
+      "Tidak dapat DM peran Werewolf, gimana lihat role?",
+      "Kartu Peranku hilang setelah reconnect",
+      "Cara menerawang melindungi dan voting Werewolf?"
+    ],
+    "answer": "Kartu peran dikirim sebagai pesan privat di permainan ketika host menekan Mulai. Jika tidak terlihat atau hilang setelah Discord dimuat ulang, tekan Peranku pada papan permainan. Saat fase malam, tekan Aksi Malam lalu pilih target sesuai peran. Warga biasa tidak memiliki aksi malam, dan serigala tidak bisa memangsa sesama serigala. Pada siang hari diskusikan di thread, lalu gunakan Voting setelah tombol terbuka.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/werewolf/roleDelivery.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/werewolf/ui.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/ai/answerKeyGame.js"
+    ]
+  },
+  {
+    "id": "game-werewolf-lanjutan",
+    "title": "Werewolf Lanjutan, peran, dan batas fase",
+    "questions": [
+      "Apa beda Werewolf Klasik sama Lanjutan?",
+      "Role neutral menangnya gimana?",
+      "Kenapa Werewolf Lanjutan hilang sedangkan klasik biasanya ada?"
+    ],
+    "answer": "Werewolf Lanjutan memakai katalog 54 peran dari kubu Warga, Serigala, dan Netral. Lobi berisi 4–100 peserta, dengan malam 90 detik, diskusi 120 detik, dan voting 75 detik. Baca kemampuan dan syarat menang di Peranku, karena syarat tiap peran netral berbeda. Jika permainan melampaui batas 60 hari, sistem mengakhirinya dengan hasil untuk Warga. Mode Lanjutan bergantung pada sakelar Klasik dan juga dapat dimatikan sendiri.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/werewolf/AdvancedRoom.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/werewolf/advancedTiming.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/gameSwitch.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/ai/answerKeyGame.js"
+    ]
+  },
+  {
+    "id": "game-pengacara-lobi",
+    "title": "Lobi Pengacara dan tombol Mulai Sidang",
+    "questions": [
+      "Kenapa Mulai Sidang belum aktif?",
+      "Berapa saksi dan pemain untuk Pengacara?",
+      "Siapa yang mengisi kursi hakim?"
+    ],
+    "answer": "Pengacara membutuhkan 8–25 pemain. Isi enam kursi inti: Hakim, Jaksa, Pengacara A dan B, serta Tersangka A dan B. Minimal dua pemain memilih Jadi Saksi. Hakim adalah pemain manusia. Pastikan kartu lobi menunjukkan siap dan host menekan Mulai Sidang. Lobi tanpa start ditutup setelah 10 menit, jadi buat ulang dari `/game` jika waktu habis.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/pengacara/constants.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/pengacara/ui.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/ai/answerKeyGame.js"
+    ]
+  },
+  {
+    "id": "game-pengacara-fase",
+    "title": "Alur, bukti, dan vonis di Pengacara",
+    "questions": [
+      "Fase sidang tidak maju sendiri, kenapa?",
+      "Bagaimana Jaksa ajukan bukti?",
+      "Apa yang Hakim lakukan kalau bukti kurang?"
+    ],
+    "answer": "Hakim menggerakkan fase lewat Panel Hakim → Lanjut Fase. Urutannya pembukaan, bukti, saksi, tersangka, diskusi, argumen akhir, lalu vonis. Jaksa dapat mengajukan bukti, dan Hakim menerima atau menolaknya. Pemain melihat tugasnya lewat Info Rahasiaku. Untuk final, Hakim memilih keputusan masing-masing tersangka atau Bukti Tidak Cukup, lalu mengonfirmasi. Sistem membuka kebenaran kasus dan memberi skor setelah vonis. Skor sidang tidak memberi Coin atau EXP Sambung Kata.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/pengacara/constants.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/pengacara/ui.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/ai/answerKeyGame.js"
+    ]
+  },
+  {
+    "id": "game-uno-chat-main",
+    "title": "UNO versi thread Discord dan aturan kartu",
+    "questions": [
+      "Cara main UNO yang pakai chat thread?",
+      "Gimana lihat kartu tanganku di UNO /game?",
+      "Kartu +4 dan Reverse efeknya apa?"
+    ],
+    "answer": "Pada UNO versi `/game` yang membuka thread, 2–25 pemain mulai dengan 7 kartu dan host dapat menambah bot pengisi. Tekan Lihat Tanganku untuk memilih kartu secara privat. Kartu yang bisa dimainkan cocok warna atau angka/jenis dengan kartu teratas, atau gunakan Wild lalu tentukan warna. Skip melewati pemain, Reverse membalik arah (melewati pada 2 pemain), dan +2 atau Wild +4 memberi kartu serta melewati pemain berikut. Jika tidak punya kartu cocok, tekan Ambil sekali. Jika kartu yang diambil bisa dimainkan, mainkan atau tekan Lewati. Pemain pertama yang menghabiskan kartu menang.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/uno/constants.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/uno/ui.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/uno/UnoRoom.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/ai/answerKeyGame.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/events/unoHandler.js"
+    ]
+  },
+  {
+    "id": "game-uno-chat-penalti",
+    "title": "Penalti UNO versi thread, giliran habis, dan meja ditutup",
+    "questions": [
+      "Kenapa UNO otomatis ambil kartu dan lewati saya?",
+      "Kapan perlu tekan teriak UNO?",
+      "Kenapa meja UNO chat tiba-tiba ditutup?"
+    ],
+    "answer": "Pada UNO versi thread, tekan UNO! ketika kartu tersisa satu. Jika lupa hingga kamu beraksi lagi pada giliran berikutnya, penalti dua kartu dapat berlaku. Batas giliran 45 detik. Jika habis, sistem mengambil satu kartu dan melewati giliran. Delapan giliran beruntun yang habis waktu menutup meja otomatis. Lobi yang belum dimulai ditutup setelah 2 menit, sedangkan voting perhentian punya waktu 30 detik.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/uno/constants.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/uno/UnoRoom.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/ai/answerKeyGame.js"
+    ]
+  },
+  {
+    "id": "game-lagu-cara-main",
+    "title": "Mulai Tebak Lagu dan kirim jawaban dari thread",
+    "questions": [
+      "Tebak Lagu Vanillate cara mainnya gimana?",
+      "Jawaban Tebak Lagu diketik di chat atau dipilih?",
+      "Kenapa lagunya diputar dua kali?"
+    ],
+    "answer": "Host masuk voice channel biasa, buka `/game` → Tebak Lagu, lalu mulai sendiri atau dengan hingga 15 peserta dalam voice yang sama. Host dapat memilih kategori saat di lobi. Bot memutar cuplikan Deezer 30 detik dan mengulangnya dalam ronde 60 detik. Pilih judul lewat tombol A–D pada thread. Jawaban bersifat privat dan hanya satu kali per ronde, jadi periksa pilihan sebelum menekan tombol.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/events/tebakLaguHandler.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/tebaklagu/constants.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/tebak-lagu.md"
+    ]
+  },
+  {
+    "id": "game-lagu-voice",
+    "title": "Tebak Lagu Discord voice channel gagal masuk atau suara putus-putus",
+    "questions": [
+      "Kenapa Tebak Lagu menyuruh masuk voice dulu?",
+      "Bot tidak bisa Connect atau Speak waktu Tebak Lagu",
+      "Kenapa Tebak Lagu bilang voice sedang dipakai?",
+      "Suara bot Tebak Lagu tersendat di voice Discord, apa yang harus dicek?"
+    ],
+    "answer": "Masuk voice channel biasa yang sama dengan host sebelum menekan Bergabung. Periksa lobi belum penuh atau dimulai. Jika bot menyebut kekurangan izin, minta admin mengecek View Channel, Connect, dan Speak di voice serta izin thread di channel teks. Jika voice server sedang dipakai fitur audio lain, akhiri sesi itu terlebih dulu. Jika pesan menyebut batas audio global, tunggu beberapa menit. Untuk node audio belum aktif atau error berulang, kirim pesan error dan waktu ke Tim Support. Kalau suara putus-putus, bandingkan apakah seluruh voice channel terdampak atau hanya satu perangkat. Sebutkan bahwa kamu memakai Tebak Lagu di voice Discord saat melapor, karena cuplikan dalam Vanillate Activity diputar lewat antarmuka Activity.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/events/tebakLaguHandler.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/tebak-lagu.md"
+    ]
+  },
+  {
+    "id": "game-lagu-skor",
+    "title": "Skor dan akhir ronde Tebak Lagu",
+    "questions": [
+      "Kenapa jawaban benar saya cuma dapat 20 poin?",
+      "Berapa poin Tebak Lagu kalau jawab cepat?",
+      "Kenapa ronde Tebak Lagu berakhir lebih awal?"
+    ],
+    "answer": "Skor mengikuti waktu sejak musik mulai. Jawaban benar mendapat 100, 90, 80, 70, 55, 40, 30, atau 20 poin pada batas berturut-turut 5, 10, 15, 20, 30, 40, 50, atau 60 detik. Ronde dapat maju lebih awal ketika semua peserta menjawab. Pengaturan bawaan mengulang ronde sampai host menghentikan, batas 50 ronde, atau 5 ronde berturut-turut tanpa jawaban. Skor ini terpisah dari Coin dan EXP Sambung Kata.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/tebaklagu/constants.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/ai/answerKeyGame.js"
+    ]
+  },
+  {
+    "id": "game-gambar-cara-main",
+    "title": "Cara jawab Tebak Gambar dan membaca penilaian",
+    "questions": [
+      "Bagaimana menjawab di Tebak Gambar?",
+      "Kenapa tebak benda dari gambar makin jelas?",
+      "Apa beda hampir tepat dan belum lengkap di Tebak Gambar?"
+    ],
+    "answer": "Jika Tebak Gambar tersedia di `/game`, host membuka lobi untuk 1–15 pemain. Tekan Tebak Gambar di kartu soal dan isi form privat dalam 45 detik. Gambar muncul buram, membaik pada detik 15, lalu jelas pada detik 30. Poin untuk jawaban benar turun dari 100 ke 70 lalu 40 mengikuti tahap. Jika dibilang hampir tepat atau belum lengkap, cek ejaan atau ketik jawaban utuh dan coba lagi selama waktu soal tersedia.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/tebakgambar/constants.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/tebakgambar/ui.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/tebak-gambar.md"
+    ]
+  },
+  {
+    "id": "game-kata-cara-main",
+    "title": "Cara membaca teka-teki Tebak Kata dan mengirim jawaban",
+    "questions": [
+      "Gimana cara baca tanda ganti huruf di Tebak Kata?",
+      "Kenapa Tebak Kata tidak kasih petunjuk?",
+      "Game Tebak Kata bisa jawab frasa atau harus satu kata?"
+    ],
+    "answer": "Jika Tebak Kata tersedia di `/game`, baca satu gambar yang menggabungkan nama benda, potongan huruf, dan instruksi mengganti huruf. Contoh: gambar kucing dengan C diganti N menjadi kuning. Tekan Tebak Kata dan isi form privat dalam 60 detik. Jawaban bisa kata atau frasa. Spasi dan tanda hubung diabaikan, tetapi salah ketik tidak ditoleransi. Permainan tidak memberi petunjuk. Poin jawaban benar 100, 70, atau 40 pada batas 20, 40, atau 60 detik.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/tebakkata/constants.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/tebakkata/answerCheck.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/tebakkata/ui.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/tebak-kata.md"
+    ]
+  },
+  {
+    "id": "game-tebak-ketersediaan",
+    "title": "Tebak Gambar dan Tebak Kata tidak muncul atau gambar kosong",
+    "questions": [
+      "Kenapa Tebak Gambar tidak ada di Game Hub?",
+      "Kenapa Tebak Kata beda dengan Tebak Gambar?",
+      "Gambar soal cuma loading, lapor apa?"
+    ],
+    "answer": "Tebak Gambar memakai benda yang makin jelas melalui tahap gambar, sementara Tebak Kata memakai satu teka-teki penggabungan huruf dan benda tanpa petunjuk. Kedua mode memiliki sakelar global yang bawaannya mati di repo. Jika mode tidak tampil, cek pengumuman pembukaan. Jika lobi tersedia tetapi gambar soal gagal dimuat, coba muat ulang Discord dan cek koneksi. Jika beberapa pemain mengalami hal sama, kirim nama game, Game ID, waktu, dan tangkapan layar ke Tim Support agar aset soal dapat diperiksa.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/gameSwitch.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/tebak-gambar.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/tebak-kata.md"
+    ]
+  },
+  {
+    "id": "game-tahu-jualan",
+    "title": "Jual Tahu, tombol terkunci, dan pendapatan offline",
+    "questions": [
+      "Tombol Jual Tahu dikunci, lag atau normal?",
+      "Kok coin Tahu Bulat masuk sendiri saat offline?",
+      "Cara mulai usaha Tahu Bulat dari Discord?"
+    ],
+    "answer": "Buka `/game` → Tahu Bulat untuk dashboard usaha pribadi. Tekan Jual Tahu lalu tunggu sampai jualan selesai. Tombol terkunci saat menggoreng dan dashboard memperbarui hasil secara otomatis. Cooldown awal 5 detik, dapat turun hingga 2 detik dengan Kompor. Pendapatan offline dihitung hingga 8 jam dengan sekitar 50% kecepatan aktif. Buka dashboard lagi untuk mengambil hasilnya.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/tahu/help.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/tahu/balancing/economy.json",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/tahu-bulat.md"
+    ]
+  },
+  {
+    "id": "game-tahu-upgrade",
+    "title": "Upgrade kendaraan, Kompor, dan Promosi Tahu Bulat",
+    "questions": [
+      "Upgrade apa supaya jual tahu makin cepat?",
+      "Kenapa promosi Tahu Bulat tidak menambah coin offline?",
+      "Bisa aktifkan dua promosi sekaligus?"
+    ],
+    "answer": "Masuk ke Upgrade pada dashboard Tahu Bulat. Kendaraan menaikkan pendapatan dasar, Kompor mempercepat jualan, dan peralatan serta bahan menaikkan pendapatan. Gunakan Upgrade Semua untuk menaikkan peralatan, bahan dan pelanggan mulai dari biaya termurah. Promosi memberi bonus sementara untuk penjualan aktif, hanya satu yang dapat aktif dan tidak berlaku offline. Banner Promosi memperkuat efek promosi.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/tahu/help.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/tahu/balancing/economy.json"
+    ]
+  },
+  {
+    "id": "game-tahu-rebirth",
+    "title": "Syarat dan dampak Rebirth Tahu Bulat",
+    "questions": [
+      "Kenapa Rebirth Tahu Bulat belum bisa padahal coin banyak?",
+      "Apa yang hilang kalau Rebirth?",
+      "Apa manfaat reset usaha Tahu Bulat?"
+    ],
+    "answer": "Rebirth memerlukan kendaraan tertinggi, semua peralatan dan bahan maksimal, semua 6 kota terbuka, serta target donasi siklus tercapai. Target awal 10.000.000 Coin lalu naik sebanyak itu tiap Rebirth. Selesaikan jualan yang masih berjalan sebelum menekan Rebirth. Bonus pendapatan permanen naik 20% per Rebirth dan pelanggan baru terbuka. Coin, kendaraan, peralatan, bahan, promosi, kota, level pelanggan dan donasi siklus direset. Jumlah Rebirth, statistik, achievement, dan pelanggan yang sudah terbuka disimpan.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/tahu/help.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/tahu/balancing/economy.json",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/ai/answerKeyGame.js"
+    ]
+  },
+  {
+    "id": "game-tahu-donasi",
+    "title": "Donasi dan klaim kolam bersama Tahu Bulat",
+    "questions": [
+      "Kenapa gagal ambil donasi Tahu Bulat?",
+      "Apakah pemain yang sudah Rebirth bisa klaim donasi?",
+      "Di mana lihat ranking donor Tahu Bulat?"
+    ],
+    "answer": "Buka Donasi pada dashboard Tahu Bulat. Pemain dapat menyumbang dari Coin Tahu Bulat dan donasi ikut menghitung target Rebirth. Hanya akun yang belum pernah Rebirth dapat mengambil dari kolam. Klaim sekitar 10% dari kolam, dibatasi 25.000 Coin per klaim dengan jeda 24 jam. Jika gagal, cek status Rebirth, sisa waktu, dan isi kolam. Peringkat donatur ada di `/rank` → Game Hub → Tahu Bulat → Donatur.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/tahu/help.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/tahu/config.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/ai/answerKeyGame.js"
+    ]
+  },
+  {
+    "id": "game-tahu-misi-ranking",
+    "title": "Misi Harian dan achievement Tahu Bulat",
+    "questions": [
+      "Jam berapa misi Tahu Bulat reset?",
+      "Kenapa coin misi Tahu Bulat belum cair?",
+      "Pencapaian Tahu Bulat hilang pas Rebirth?"
+    ],
+    "answer": "Kemajuan misi tercatat dari jualan dan upgrade. Buka menu Misi di dashboard Tahu Bulat dan klaim hadiah misi selesai sebelum reset tengah malam WIB. Achievement terbuka otomatis dan tetap tersimpan saat Rebirth. Bandingkan pencapaian dengan pemain lain melalui `/rank` → Game Hub → Tahu Bulat.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/tahu/help.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/tahu/balancing/missions.json"
+    ]
+  },
+  {
+    "id": "game-story-utang",
+    "title": "Memulai Vanillate Story dan membayar utang keluarga",
+    "questions": [
+      "Vanillate Story tujuan mainnya apa?",
+      "Kenapa progres Story reset setelah cicilan?",
+      "Cicilan Story bisa dibayar pakai tabungan?"
+    ],
+    "answer": "Buka `/game` → Vanillate Story → Mulai dan isi nama karakter. Targetnya melunasi utang 13.850.000 selama tujuh minggu. Sistem menarik cicilan otomatis tiap akhir minggu, dengan jumlah yang naik dari 450.000 pada minggu pertama ke 4.000.000 pada minggu ketujuh. Saldo tabungan bank ikut dipakai jika uang tunai kurang. Gagal membayar satu cicilan mengakhiri permainan dan mereset progres. Setelah semua lunas, karakter dapat terus dimainkan.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/story/help.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/story/config.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/story.md"
+    ]
+  },
+  {
+    "id": "game-story-energi",
+    "title": "Energi, jam bangun, dan tindakan di Story",
+    "questions": [
+      "Kenapa karakter Story bangun jam 10?",
+      "Bagaimana mengisi tenaga tanpa tidur di Vanillate Story?",
+      "Tombol Tidur terkunci, harus ke mana?"
+    ],
+    "answer": "Hari biasa dimulai pukul 06.00 dengan 100 energi. Bekerja memakai 10 energi per jam dan latihan skill menghabiskan 8 energi serta 60 menit. Makan di tempat yang menyediakan makanan memulihkan energi tanpa menutup hari. Pergi ke Rumah untuk Tidur. Jika begadang sampai tengah malam karakter bangun pukul 09.00, sedangkan pingsan karena energi habis membuatnya bangun pukul 10.00. Perpindahan tempat tidak menghabiskan waktu atau energi.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/story/help.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/story/config.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/story/engine/playerEngine.js"
+    ]
+  },
+  {
+    "id": "game-story-kerja-skill",
+    "title": "Lowongan terkunci dan latihan skill di Story",
+    "questions": [
+      "Kenapa lowongan pekerjaan Story terkunci?",
+      "Cara naik Strength, Intelligence, Communication atau Luck?",
+      "Di mana dapat kerja yang gajinya lebih besar di Story?"
+    ],
+    "answer": "Buka Kerja pada Papan Lowongan Kerja dan pilih lowongan untuk melihat gaji, syarat skill, dan bagian yang kurang. Strength dilatih dengan angkat beban atau gym, Intelligence lewat komputer atau riset, Communication lewat cermin dan obrolan pertama tiap hari, serta Luck lewat memancing atau mesin capit Arcade di Area 3. Satu papan lowongan tersedia per area. Bekerja juga menambah sedikit EXP pada skill yang dipersyaratkan.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/story/help.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/story/config.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/story/engine/jobs.js"
+    ]
+  },
+  {
+    "id": "game-story-warga-asmara",
+    "title": "Menemukan warga Story, memberi hadiah, dan membuka asmara",
+    "questions": [
+      "NPC Story ada di mana kok tidak kelihatan?",
+      "Kenapa tidak bisa nyatakan perasaan di Story?",
+      "Apa syarat menikah di Vanillate Story?"
+    ],
+    "answer": "Warga mengikuti jadwal yang berbeda menurut jam dan hari. Buka Vanillagram untuk melihat status dan lokasi kenalan. Obrolan pertama hari itu memberi keakraban penuh, dan hadiah favorit mempercepat keakraban. Bagi warga yang bisa dipacari, Nyatakan Perasaan memerlukan 80 keakraban dan semua momen spesialnya telah dilihat. Menikah memerlukan 100 keakraban serta Cincin Pernikahan dari Butik. Aksi asmara dilakukan ketika karakter sedang bersama warga itu dan hanya satu pasangan diizinkan.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/story/help.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/story/config.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/story/engine/npcSchedule.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/story/engine/romance.js"
+    ]
+  },
+  {
+    "id": "game-story-tombol-lokasi",
+    "title": "Tombol aksi Story tidak tersedia dan langkah minggu pertama",
+    "questions": [
+      "Kenapa tombol Kerja atau Latihan di Story mati?",
+      "Cara balik lagi ke menu Story yang benar?",
+      "Apa yang harus saya kerjakan di minggu pertama Story?"
+    ],
+    "answer": "Aksi Story tergantung lokasi. Gunakan Pindah untuk memilih bangunan atau Pindah ke Area lain. Kerja ada di Papan Lowongan Kerja, Latihan di Rumah, Gym atau Warnet, dan Tidur hanya di Rumah. Pada hari 1–7, kartu Langkah berikutnya memberi petunjuk dari keadaan karakter. Aktifkan lagi lewat Petunjuk jika sempat dimatikan. Jika kartu lama kedaluwarsa atau menolak aksi, buka `/game` → Vanillate Story lagi.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/story/help.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/story.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/gameSwitch.js"
+    ]
+  },
+  {
+    "id": "game-sk-ai-challenger",
+    "title": "Melawan AI Challenger di Sambung Kata PvP",
+    "questions": [
+      "Berapa damage jawaban ke AI Challenger?",
+      "Bagaimana mengalahkan AI Challenger dan mendapat hadiah AI Slayer?",
+      "Kenapa AI Challenger menjawab beberapa kali dalam satu giliran?"
+    ],
+    "answer": "Saat event AI Challenger muncul di pertandingan PvP, pemain melawannya bersama dengan kata valid. HP awal adalah 200 ditambah 20 per pemain saat event dibuat. Kata valid memberi 1 damage, ditambah 1 bila panjangnya minimal 8 huruf dan 1 bila berakhir dengan X, Z, Q, atau V. Semakin rendah HP AI, semakin banyak kata yang bisa dijawab AI per giliran. AI kalah ketika HP atau nyawanya habis. Jika AI kalah, Coin dan EXP akhir pertandingan dilipatgandakan sesuai aturan event.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/events/AiChallenger.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/events/gameEventHandler.js"
+    ]
+  },
+  {
+    "id": "game-sk-lost-signal",
+    "title": "Melengkapi lima fragmen Lost Signal di Sambung Kata",
+    "questions": [
+      "Bagaimana mendapat fragment A sampai E di Lost Signal?",
+      "Apakah kata lebih panjang menambah peluang kepingan Lost Signal?",
+      "Lima keping Lost Signal sudah lengkap, kapan hadiahnya?"
+    ],
+    "answer": "Kumpulkan fragmen A sampai E secara kolektif dalam satu pertandingan. Tiap kata valid berpeluang menghasilkan satu fragmen yang belum dimiliki kelompok. Pada revisi ini peluangnya 3,5% per kata, atau 5,25% jika panjang kata minimal enam huruf. Saat kelimanya lengkap, bonus Coin dan EXP dua kali berlaku di akhir pertandingan. Jika pertandingan selesai sebelum lengkap, bonus event itu tidak diberikan.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/events/LostSignal.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/events/gameEventHandler.js"
+    ]
+  },
+  {
+    "id": "game-sk-traveling-merchant",
+    "title": "Berbelanja pada Traveling Merchant saat pertandingan Sambung Kata",
+    "questions": [
+      "Berapa harga item pedagang keliling Sambung Kata?",
+      "Kenapa Golden Key tidak dijual di Traveling Merchant?",
+      "Kalau Contract Merchant gagal, apa yang terjadi pada hadiah pertandingan?"
+    ],
+    "answer": "Buka toko dari kartu Traveling Merchant sebelum waktu habis. Toko aktif lima menit dan mengacak tiga barang biasa dari Unknown Package (100 Coin), Merchant Box (300), Contract (500), dan Rewind Ticket (400). Golden Key (250 Coin) berpeluang 30% ikut ditawarkan sebagai barang tambahan. Contract mengundi peluang 50:50 antara hadiah pertandingan dua kali atau hangus, sedangkan Rewind memulihkan satu nyawa dan hanya dapat berhasil satu kali per pemain per pertandingan. Harga memakai Coin Sambung Kata.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/events/TravelingMerchant.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/events/gameEventHandler.js"
+    ]
+  },
+  {
+    "id": "game-sk-invader",
+    "title": "Menghadapi gangguan Penjajah saat event musiman Sambung Kata",
+    "questions": [
+      "Kata saya direbut Penjajah, harus mengulang dari huruf apa?",
+      "Kenapa pemain ditahan dan timer tetap jalan di event Invader?",
+      "Event Penjajah aktif di semua pertandingan?"
+    ],
+    "answer": "Penjajah atau Invader adalah event musiman. Saat sebuah kata direbut, gunakan huruf target yang sama dan kirim kata valid lain sebelum waktu habis. Penahanan pemain dapat berlangsung beberapa detik sambil timer permainan tetap berjalan. Ikuti petunjuk tantangan di kartu event bila muncul. Ketersediaan dan sasaran event mengikuti periode serta konfigurasi yang berlaku, jadi periksa kartu pertandingan.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/game/events/InvaderEvent.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/events/gameEventHandler.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/database/seasonalEvents.js"
+    ]
+  }
+]

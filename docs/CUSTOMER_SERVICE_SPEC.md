@@ -127,7 +127,7 @@ Sumber awal yang disiapkan sebagai file Markdown lokal:
 - `contact-and-escalation.md` — kanal resmi serta kondisi untuk meneruskan percakapan kepada admin.
 - `tone-and-style.md` — gaya komunikasi customer service.
 
-Simpan dokumen aktif di `data/customer-service/knowledge/`, bukan di Git. Repository boleh berisi template kosong dan contoh sintetis saja. Jangan mengisi harga, SLA, ketersediaan, fitur, atau janji layanan berdasarkan tebakan. Konten awal harus diverifikasi dari website/dokumen resmi atau dikonfirmasi Founder.
+Simpan dokumen aktif di `data/customer-service/knowledge/`, bukan di Git. Repository boleh berisi template kosong, contoh sintetis, dan paket referensi dari sumber publik yang diekspor sebagai draft. Paket publik tersedia di [`knowledge_pack/`](../knowledge_pack/README.md). Jangan mengisi harga, SLA, ketersediaan, fitur, atau janji layanan berdasarkan tebakan. Konten awal harus diverifikasi dari website/dokumen resmi atau dikonfirmasi Founder.
 
 Setiap dokumen perlu memiliki metadata sederhana:
 - `title`

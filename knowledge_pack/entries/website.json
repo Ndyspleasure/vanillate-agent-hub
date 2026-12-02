@@ -1,0 +1,256 @@
+[
+  {
+    "id": "web-nama-lama",
+    "title": "Vanillate.ID dan nama lama Vanillate Sambung Kata",
+    "questions": [
+      "Vanillate Sambung Kata ganti nama ke apa?",
+      "Apakah Sambung Kata dan Vanillate.ID bot yang sama?",
+      "Vanillate Studio itu komunitas apa?"
+    ],
+    "answer": "Vanillate.ID adalah bot Discord berbahasa Indonesia dari Vanillate Studio. Bot itu sebelumnya bernama Vanillate Sambung Kata. Sambung Kata tetap menjadi salah satu permainan di Game Hub. Bot sekarang juga punya fitur sosial dan pengelolaan server. Buka katalog resmi https://vanillate.id/products/ jika ingin mencari bot atau tautan undangan.",
+    "sources": [
+      "https://vanillate.id/products/",
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/src/pages/about.astro",
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/src/data/synced/products.json"
+    ]
+  },
+  {
+    "id": "web-panduan-faq",
+    "title": "Mencari panduan resmi Vanillate.ID di web",
+    "questions": [
+      "Di mana wiki Vanillate.ID atau panduan resmi Sambung Kata?",
+      "Bagaimana buka buku panduan kalau Discord tidak bisa dibuka?",
+      "Apa kata kunci pencarian FAQ website?"
+    ],
+    "answer": "Buka https://vanillate.id/faq/ dan pilih kategori Vanillate.ID. Gunakan kata khas seperti Sambung Kata, Quest, Boost, Kamus, Counting, atau dashboard. Panduan di situs bisa dibuka tanpa menjalankan perintah Discord. Bila kendalanya terkait satu akun atau satu server, buka https://vanillate.id/support/ dan sebutkan fitur serta pesan galatnya.",
+    "sources": [
+      "https://vanillate.id/faq/",
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/src/pages/faq/index.astro",
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/src/data/synced/faq.json"
+    ]
+  },
+  {
+    "id": "web-changelog",
+    "title": "Memeriksa changelog, versi, dan klaim rilis",
+    "questions": [
+      "Di mana lihat update terbaru bot Vanillate?",
+      "Kalau changelog bilang fitur baru, kenapa di server saya belum tampil?",
+      "Apakah catatan rilis berarti fitur sudah aktif di semua server?"
+    ],
+    "answer": "Buka https://vanillate.id/changelog/ untuk melihat riwayat pembaruan Vanillate.ID. Bila fitur yang disebut belum muncul, catat judul atau versi rilisnya dan cek tempat fitur tersebut dibuka, pengaturan server, izin di channel, dan apakah pengguna admin diperlukan. Catatan rilis memberi riwayat perubahan. Untuk memastikan kendala server tertentu, berikan versi yang disebut dan gejala ke Tim Support.",
+    "sources": [
+      "https://vanillate.id/changelog/",
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/src/pages/changelog.astro",
+      "https://vanillate.id/support/"
+    ]
+  },
+  {
+    "id": "web-gratis",
+    "title": "Biaya menambahkan bot utama Vanillate.ID",
+    "questions": [
+      "Pasang bot Vanillate.ID harus langganan?",
+      "Apakah bot Discord Vanillate gratis?",
+      "Apakah harga hosting sama dengan biaya pakai bot?"
+    ],
+    "answer": "Katalog resmi menjelaskan bahwa bot utama Vanillate.ID dapat ditambahkan gratis tanpa langganan. Hosting bot kustom, pembuatan bot, dan kampanye merupakan layanan Partnership dengan halaman masing-masing. Untuk harga atau ketersediaan layanan Partnership, cek halaman resmi dan konfirmasikan dengan tim sebelum memesan.",
+    "sources": [
+      "https://vanillate.id/products/",
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/src/data/synced/products.json",
+      "https://vanillate.id/partnership/"
+    ]
+  },
+  {
+    "id": "web-form-bantuan",
+    "title": "Panduan mengirim laporan lewat Support Center situs",
+    "questions": [
+      "Bagaimana lapor kalau perintah bantuan Discord tidak bisa dipakai?",
+      "Gimana isi formulir WhatsApp support Vanillate?",
+      "Bisa hubungi support dari web saja?"
+    ],
+    "answer": "Buka https://vanillate.id/support/ dan pilih Hubungi Support. Pilih produk Vanillate.ID dan kategori yang sesuai, jelaskan kendala, lalu tinjau draf sebelum membuka WhatsApp. Setelah WhatsApp terbuka, periksa kembali isi dan tekan Kirim. Username dan ID Discord bersifat opsional. Kamu juga bisa memakai email atau tautan Discord Support yang tercantum di halaman tersebut. Jangan sertakan token, kata sandi, atau OTP.",
+    "sources": [
+      "https://vanillate.id/support/",
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/src/components/SupportWizard.astro",
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/src/pages/support.astro"
+    ]
+  },
+  {
+    "id": "web-form-whatsapp-gagal",
+    "title": "Formulir web membuka WhatsApp tetapi pesan belum terkirim",
+    "questions": [
+      "Pencet kirim ke WhatsApp tapi support belum terima, gimana?",
+      "WhatsApp tidak terbuka dari formulir Support Center",
+      "Form bantuan mentok di review"
+    ],
+    "answer": "Di Support Center, isi kolom wajib dan tinjau draf. Tombol WhatsApp membuka percakapan dengan teks siap dikirim. Periksa apakah chat terbuka dan pesan betul-betul dikirim. Jika tautan tidak membuka aplikasi, coba browser biasa dari perangkat yang sudah masuk WhatsApp, atau gunakan kanal email dan Discord Support di https://vanillate.id/support/. Simpan salinan laporan singkat jika pindah kanal.",
+    "sources": [
+      "https://vanillate.id/support/",
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/src/components/SupportWizard.astro"
+    ]
+  },
+  {
+    "id": "web-bukti-laporan",
+    "title": "Informasi yang membantu tim menelusuri bug",
+    "questions": [
+      "Isi laporan bug Vanillate yang lengkap apa saja?",
+      "Support minta bukti error Discord, kirim apa?",
+      "Bagaimana lapor bug yang cuma muncul di server saya?"
+    ],
+    "answer": "Sebutkan fitur atau perintah, langkah sampai masalah muncul, hasil yang diharapkan, hasil yang terlihat, dan waktu kejadian beserta zona waktunya. Bila relevan, sebutkan perangkat, jenis client Discord, dan apakah masalah terjadi pada satu channel/server atau banyak. Lampirkan screenshot yang sudah mengaburkan percakapan privat, kode login, dan informasi pembayaran. Pakai https://vanillate.id/support/ atau jalur bantuan di bot.",
+    "sources": [
+      "https://vanillate.id/support/",
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/src/pages/support.astro",
+      "https://support.discord.com/hc/en-us/articles/360046057772-How-to-Submit-a-Bug-Report"
+    ]
+  },
+  {
+    "id": "web-partnership-jalur",
+    "title": "Memilih jalur Vanillate Partnership untuk Campaign atau Jasa",
+    "questions": [
+      "Mau pasang iklan komunitas di Discord atau order hosting lewat mana?",
+      "Apa beda Vanillate Campaign dan Jasa?",
+      "Vanillate Studio menerima jasa pembuatan bot?"
+    ],
+    "answer": "Buka https://vanillate.id/partnership/. Pilih Campaign untuk promosi komunitas melalui paket DM atau Lobby. Pilih Jasa untuk kebutuhan hosting bot atau pembuatan bot. Gunakan tombol pemesanan resmi pada halaman yang sesuai. Informasi ini menjelaskan jalur layanan. Untuk ketersediaan, harga, kuota, jadwal, dan syarat pesanan tertentu, konfirmasi lewat kanal resmi.",
+    "sources": [
+      "https://vanillate.id/partnership/",
+      "https://vanillate.id/partnership/campaign/",
+      "https://vanillate.id/partnership/jasa/",
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/docs/PARTNERSHIP-JASA.md"
+    ]
+  },
+  {
+    "id": "web-campaign",
+    "title": "Memilih paket Campaign DM atau Lobby",
+    "questions": [
+      "Paket iklan broadcast DM dan Lobby bedanya apa?",
+      "Di mana melihat Campaign komunitas, paket promo Discord dan jadwal tayang?",
+      "Apa ada harga resmi promo DM Vanillate?"
+    ],
+    "answer": "Lihat daftar paket di https://vanillate.id/partnership/campaign/. Campaign menyediakan kategori promosi DM dan Lobby. Pilih kanal dan paket berdasarkan deskripsi katalog, lalu lanjutkan dengan tombol pemesanan pada paket. Untuk minimum pesanan, jumlah, harga, dan jadwal yang berlaku, lihat halaman resmi atau tanyakan ke tim. Pesanan tercatat perlu diproses sesuai statusnya di Portal Partner.",
+    "sources": [
+      "https://vanillate.id/partnership/campaign/",
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/src/pages/partnership/campaign.astro",
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/docs/PARTNER-PORTAL.md"
+    ]
+  },
+  {
+    "id": "web-jasa",
+    "title": "Mengajukan jasa hosting bot atau pembuatan bot",
+    "questions": [
+      "Cara pesan hosting bot Discord Vanillate?",
+      "Gimana minta tim Vanillate buat bot Discord kustom?",
+      "Di mana spesifikasi jasa hosting dan harga?"
+    ],
+    "answer": "Buka https://vanillate.id/partnership/jasa/ dan gunakan tombol kontak pada layanan yang relevan. Jelaskan apakah kamu perlu tempat menjalankan bot yang sudah ada atau pembuatan bot, lalu sebutkan kebutuhan secara umum. Minta tim mengonfirmasi harga, spesifikasi, dan ketersediaan. Jangan kirim token bot atau akses akun dalam pesan awal.",
+    "sources": [
+      "https://vanillate.id/partnership/jasa/",
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/docs/PARTNERSHIP-JASA.md",
+      "https://vanillate.id/support/"
+    ]
+  },
+  {
+    "id": "web-partner-login",
+    "title": "Masuk Portal Partner untuk akun yang sudah dibuatkan",
+    "questions": [
+      "Portal Partner pakai akun Discord atau login khusus?",
+      "Kenapa tidak bisa daftar sendiri di halaman Partner?",
+      "Di mana buat akun dashboard partnership?"
+    ],
+    "answer": "Portal Partner menggunakan akun khusus yang dibuatkan tim untuk partner. Buka https://vanillate.id/partnership/masuk/ dengan username dan kredensial awal yang diterima dari tim. Saat login pertama, ganti username dan kata sandi sesuai petunjuk dan isi email kontak aktif. Jika belum diberi akun, hubungi kontak Partnership di https://vanillate.id/partnership/.",
+    "sources": [
+      "https://vanillate.id/partnership/masuk/",
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/docs/PARTNER-PORTAL.md",
+      "https://vanillate.id/partnership/"
+    ]
+  },
+  {
+    "id": "web-partner-login-gagal",
+    "title": "Portal Partner menolak login atau lupa kredensial",
+    "questions": [
+      "Lupa username atau password Portal Partner Vanillate",
+      "Email pengingat bisa dipakai untuk login partner?",
+      "Akun partner tidak bisa masuk setelah ganti username"
+    ],
+    "answer": "Pastikan kamu membuka https://vanillate.id/partnership/masuk/ dan menggunakan username partner yang terakhir dipilih. Email kontak dipakai untuk pengingat layanan. Jika tetap gagal atau lupa kredensial, hubungi kontak resmi Partnership untuk pemeriksaan akun dan bantuan reset dari tim. Jangan bagikan kata sandi lama atau baru lewat chat.",
+    "sources": [
+      "https://vanillate.id/partnership/masuk/",
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/docs/PARTNER-PORTAL.md",
+      "https://vanillate.id/partnership/"
+    ]
+  },
+  {
+    "id": "web-partner-status",
+    "title": "Melihat status pesanan di Dashboard Partner",
+    "questions": [
+      "Cara cek status iklan saya, sudah tayang atau belum?",
+      "Pesanan partnership masih dicatat atau diproses artinya apa?",
+      "Di mana riwayat order Campaign DM?"
+    ],
+    "answer": "Masuk ke Portal Partner lalu buka Riwayat pesanan. Status yang didokumentasikan meliputi dicatat, diproses, berjalan, selesai, dan dibatalkan. Untuk memastikan jadwal atau hasil satu pesanan, lihat catatan di riwayat atau hubungi tim dengan nomor pesanan. Jangan mengandalkan balasan umum sebagai bukti iklan sudah dikirim.",
+    "sources": [
+      "https://vanillate.id/partnership/masuk/",
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/docs/PARTNER-PORTAL.md",
+      "https://vanillate.id/partnership/campaign/"
+    ]
+  },
+  {
+    "id": "web-partner-ubah",
+    "title": "Mengubah isi pesanan Partnership",
+    "questions": [
+      "Bisa edit teks iklan partner setelah submit?",
+      "Kenapa tombol Ubah pesanan Partnership hilang?",
+      "Saya salah menulis judul campaign, bagaimana revisi?"
+    ],
+    "answer": "Buka Riwayat pesanan lalu pilih Ubah pada pesanan berstatus dicatat atau diproses. Status berjalan, selesai, dan dibatalkan dikunci untuk perubahan dari portal. Pergantian paket hanya untuk paket pada kanal yang sama. Jika tombol Ubah belum tersedia atau kampanye sudah dijadwalkan, minta tim mengecek nomor pesanan dan detail yang ingin direvisi.",
+    "sources": [
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/docs/PARTNER-PORTAL.md",
+      "https://vanillate.id/partnership/masuk/"
+    ]
+  },
+  {
+    "id": "web-partner-layanan",
+    "title": "Memeriksa masa layanan Partnership",
+    "questions": [
+      "Di mana lihat masa aktif Lobby atau hosting bot saya?",
+      "Email pengingat partner tidak masuk, bisa cek di mana?",
+      "Bagaimana cek kapan layanan partner berakhir?"
+    ],
+    "answer": "Buka Dashboard Partner lalu cek bagian Layanan saya dan email kontak yang tercatat. Dokumen Portal Partner menjelaskan bahwa email aktif dipakai untuk pengingat masa layanan. Tanggal akhir adalah hari aktif terakhir pada catatan layanan. Jika data layanan belum tampil atau tidak sesuai, hubungi tim lewat halaman Partnership dengan nomor pesanan dan jenis layanan.",
+    "sources": [
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/docs/PARTNERSHIP-JASA.md",
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/docs/PARTNER-PORTAL.md",
+      "https://vanillate.id/partnership/masuk/"
+    ]
+  },
+  {
+    "id": "web-produk-serupa",
+    "title": "Membedakan bot Vanillate.ID dan produk web Vanillate",
+    "questions": [
+      "Vanillate Play bisa diundang ke server seperti bot Vanillate.ID?",
+      "Apa bedanya Vanillate.ID, Vanillate Science dan Convert?",
+      "Hand Sign Camera bagian dari bot Discord?"
+    ],
+    "answer": "Vanillate.ID adalah bot Discord. Vanillate Play dan Hand Sign Camera adalah aplikasi web yang memakai kamera. Science adalah kalkulator matematika dan sains, sedangkan Convert adalah alat konversi dan pengolahan file di browser. Untuk membuka produk yang tepat, pilih dari https://vanillate.id/products/. Jika melaporkan masalah, pilih nama produk yang sesuai di Support Center.",
+    "sources": [
+      "https://vanillate.id/products/",
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/src/data/synced/products.json",
+      "https://vanillate.id/support/"
+    ]
+  },
+  {
+    "id": "web-platform-bot",
+    "title": "Platform resmi bot Vanillate.ID dan tautan undangan",
+    "questions": [
+      "Apakah ada bot Telegram Vanillate.ID yang bisa diunduh?",
+      "Apakah bot Vanillate.ID bisa dipasang di WhatsApp atau Telegram?",
+      "Vanillate.ID harus download atau invite Discord?"
+    ],
+    "answer": "Katalog resmi mencantumkan Vanillate.ID sebagai bot Discord. Buka https://vanillate.id/products/ dan gunakan tombol undangan bot pada produk Vanillate.ID untuk menambahkannya ke server Discord. WhatsApp yang ditautkan dari halaman Bantuan adalah kanal kontak. Untuk memastikan apakah sebuah aplikasi Telegram atau platform lain yang memakai nama Vanillate itu resmi, tanyakan lewat https://vanillate.id/support/ sebelum memberi akses atau mengunduh berkas.",
+    "sources": [
+      "https://vanillate.id/products/",
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/src/data/synced/products.json",
+      "https://vanillate.id/support/"
+    ]
+  }
+]

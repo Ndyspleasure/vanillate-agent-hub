@@ -1,0 +1,590 @@
+[
+  {
+    "id": "admin-dashboard-buka",
+    "title": "Membuka Vanillate Dashboard dan memilih server",
+    "questions": [
+      "Cara setting bot Vanillate.ID di server Discord saya?",
+      "Di mana dashboard server dan apa fungsi /pengaturan?"
+    ],
+    "answer": "Buka https://vanillate.id/dashboard/, pilih Masuk dengan Discord, lalu Kelola pada server yang ingin diatur. Di server Discord kamu juga bisa memakai /pengaturan untuk mendapat tautan langsung ke halaman server. Akses diberikan kepada pemilik server, anggota dengan Administrator, atau anggota dengan Manage Server. Di halaman server pilih menu fitur, ubah setelan, lalu Simpan Perubahan.",
+    "sources": [
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/docs/DASHBOARD-SERVER.md",
+      "https://vanillate.id/dashboard/",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/commands/pengaturan.js"
+    ]
+  },
+  {
+    "id": "admin-dashboard-server-hilang",
+    "title": "Server tidak muncul di daftar Kelola",
+    "questions": [
+      "Sudah login dashboard Vanillate tetapi guild tidak muncul",
+      "Saya moderator, kenapa server tidak kelihatan di dashboard?"
+    ],
+    "answer": "Periksa apakah akun Discord yang dipakai untuk masuk sama dengan akun pengelola server. Dashboard memeriksa status pemilik server, Administrator, atau Manage Server. Role moderator dengan izin moderasi saja belum cukup. Jika izin baru berubah, muat ulang daftar dan masuk ulang bila sesi Discord kedaluwarsa. Bila server muncul tetapi tidak bisa disimpan, periksa status pemasangan bot di server tersebut.",
+    "sources": [
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/docs/DASHBOARD-SERVER.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/faqDefaults.js"
+    ]
+  },
+  {
+    "id": "admin-dashboard-bot-belum-ada",
+    "title": "Dashboard menampilkan bot belum terpasang",
+    "questions": [
+      "Kenapa dashboard bilang BOT_NOT_INSTALLED atau BOT_NOT_IN_GUILD?",
+      "Bagaimana mengatasi bot Vanillate tidak ada di server ini?"
+    ],
+    "answer": "Pastikan Vanillate.ID terpasang sebagai aplikasi server pada guild yang sedang dibuka. Gunakan tombol Undang bot di dashboard dan pilih server yang benar dengan akun pengelola. Periksa daftar member setelah pemasangan. Kembali ke dashboard dan tekan Cek lagi agar bot memperbarui data channel dan izin. Pengaturan baru bisa diterapkan setelah bot ada di guild.",
+    "sources": [
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/docs/DASHBOARD-SERVER.md",
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/docs/DASHBOARD-PANDUAN-KENDALA.md"
+    ]
+  },
+  {
+    "id": "admin-dashboard-tab",
+    "title": "Menemukan tab dan fitur di Vanillate Dashboard",
+    "questions": [
+      "Di mana menu Verification, Security Center, Peta Channel atau Riwayat?",
+      "Apa isi Game Hub, Social Hub dan Server Hub di situs?"
+    ],
+    "answer": "Di halaman server ada Ringkasan, Game Hub, Social Hub, dan Server Hub. Dalam Server Hub, bagian Member baru memuat Verification, Auto Role, dan Welcome. Aktivitas dan keamanan memuat Leveling dan Security Center. Promosi memuat Share Server. Alat memuat Peta Channel, Riwayat, dan Salin Pengaturan. Pada layar kecil pilih subbagian lewat menu Server Hub.",
+    "sources": [
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/docs/DASHBOARD-SERVER.md"
+    ]
+  },
+  {
+    "id": "admin-dashboard-status",
+    "title": "Arti status Draft, Tersimpan, Menyinkronkan, Aktif dan Perlu Perhatian",
+    "questions": [
+      "Kenapa setelah klik simpan masih menunggu bot?",
+      "Apa beda perubahan tersimpan dan sudah aktif?"
+    ],
+    "answer": "Draft masih di browser. Tersimpan berarti revisi sudah tercatat dan menunggu bot. Menyinkronkan berarti revisi yang disimpan lebih baru daripada revisi yang diterapkan. Aktif berarti revisi terbaru telah diterapkan tanpa masalah. Perlu Perhatian bisa berarti revisi baru ditahan atau ada masalah kesehatan pada fitur lama. Buka lencana kendala dan cek fitur yang disebut sebelum menyunting ulang.",
+    "sources": [
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/docs/DASHBOARD-SERVER.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/dashboard-sync.md",
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/docs/DASHBOARD-PANDUAN-KENDALA.md"
+    ]
+  },
+  {
+    "id": "admin-dashboard-sinkron-macet",
+    "title": "Pengaturan tersimpan tetapi sinkronisasi macet",
+    "questions": [
+      "Simpan sukses tetapi bot belum menerapkan perubahan",
+      "Apa yang dilakukan jika SYNC_TIMEOUT atau APPLY_FAILED?"
+    ],
+    "answer": "Buka lencana kendala dan lihat kode serta fitur terkait. Untuk izin atau channel yang baru diperbaiki, tekan Cek lagi agar snapshot Discord diperbarui, lalu Coba terapkan lagi untuk meminta bot memproses revisi. Jika bot sedang offline, tunggu bot kembali sebelum meminta ulang. Bila masalah berulang, kirim judul fitur, kode kendala, ID server, serta waktu kejadian lewat tombol Hubungi tim.",
+    "sources": [
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/docs/DASHBOARD-SERVER.md",
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/docs/DASHBOARD-PANDUAN-KENDALA.md"
+    ]
+  },
+  {
+    "id": "admin-dashboard-bot-offline",
+    "title": "Status bot offline pada dashboard",
+    "questions": [
+      "Dashboard menunjukkan BOT_OFFLINE, apakah bot sengaja mati?",
+      "Tersimpan tapi status bot offline, apakah setting saya hilang?"
+    ],
+    "answer": "Dashboard menandai Bot offline ketika heartbeat terakhir melebihi sekitar 90 detik. Status itu menunjukkan dashboard belum melihat heartbeat baru. Periksa apakah bot merespons perintah di Discord dan apakah ada pemberitahuan maintenance. Revisi yang sudah tersimpan tetap tercatat dan perlu diproses bot ketika terhubung. Jika status bertahan, catat waktu dan fitur untuk Tim Support.",
+    "sources": [
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/docs/DASHBOARD-SERVER.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/dashboard-sync.md"
+    ]
+  },
+  {
+    "id": "admin-dashboard-cek-lagi",
+    "title": "Fungsi Cek lagi dan Coba terapkan lagi",
+    "questions": [
+      "Kapan menekan Cek lagi dan kapan menekan Coba terapkan lagi?",
+      "Sudah edit izin channel di Discord, bagaimana refresh data dashboard?"
+    ],
+    "answer": "Cek lagi meminta bot memperbarui daftar channel dan izin dari Discord. Coba terapkan lagi meminta bot memproses revisi konfigurasi yang tersimpan. Setelah membuat channel, memindah role, atau mengubah izin, gunakan Cek lagi. Jika revisi masih ditahan setelah masalahnya beres, gunakan Coba terapkan lagi. Untuk ACTOR_FORBIDDEN tombolnya berbunyi Terapkan perubahan ini.",
+    "sources": [
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/docs/DASHBOARD-SERVER.md",
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/docs/DASHBOARD-PANDUAN-KENDALA.md"
+    ]
+  },
+  {
+    "id": "admin-dashboard-aktor",
+    "title": "ACTOR_FORBIDDEN pada perubahan yang tertunda",
+    "questions": [
+      "Dashboard bilang perubahan terakhir ditahan bot karena admin lain",
+      "Cara menyelesaikan ACTOR_FORBIDDEN ketika penyimpan sudah keluar?"
+    ],
+    "answer": "Bot memeriksa ulang apakah penyimpan perubahan masih boleh mengelola server. Jika izin hilang atau penyimpan keluar, admin yang sekarang berwenang bisa membuka Lihat perubahan, meninjau isi revisi tertunda, lalu menekan Terapkan perubahan ini untuk menyetujui revisi atas namanya. Pastikan isi revisi memang diinginkan sebelum menyetujuinya.",
+    "sources": [
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/docs/DASHBOARD-SERVER.md",
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/docs/DASHBOARD-PANDUAN-KENDALA.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/dashboard/validator.js"
+    ]
+  },
+  {
+    "id": "admin-dashboard-revisi-lama",
+    "title": "Perubahan ditolak karena revisi lain lebih baru",
+    "questions": [
+      "Apa itu STALE_REVISION atau Ada perubahan dari admin lain?",
+      "Kenapa edit dashboard bentrok walaupun saya belum menutup tab?"
+    ],
+    "answer": "Dashboard mengikat draft ke revisi ketika pengeditan dimulai. Jika admin lain atau sumber lain sudah menyimpan revisi baru, dashboard akan meminta memuat versi terbaru untuk mencegah perubahan tertimpa. Catat bagian draft yang masih diperlukan, klik Muat versi terbaru, tinjau Riwayat, lalu masukkan ulang perubahan yang sesuai.",
+    "sources": [
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/docs/DASHBOARD-SERVER.md",
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/docs/DASHBOARD-PANDUAN-KENDALA.md"
+    ]
+  },
+  {
+    "id": "admin-dashboard-draft-reload",
+    "title": "Draft tidak tersimpan setelah tab dimuat ulang",
+    "questions": [
+      "Apakah perubahan dashboard otomatis tersimpan?",
+      "Mengapa draft dashboard hilang setelah refresh atau ganti browser?"
+    ],
+    "answer": "Perubahan di form adalah draft sampai Simpan Perubahan ditekan. Dashboard dapat memulihkan draft dalam sesi browser ketika revisi dasarnya masih sama. Jika revisi sudah berubah atau sesi browser berbeda, buat ulang draft dari versi terbaru. Gunakan Tinjau untuk melihat perubahan sebelum menyimpan, lalu pantau status penerapan bot.",
+    "sources": [
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/docs/DASHBOARD-SERVER.md"
+    ]
+  },
+  {
+    "id": "admin-dashboard-rollback",
+    "title": "Mengembalikan perubahan dari Riwayat",
+    "questions": [
+      "Bagaimana rollback setting bot dari riwayat?",
+      "Apa beda Kembalikan ke sebelum ini dengan Pulihkan ke revisi ini?"
+    ],
+    "answer": "Di Server Hub → Riwayat, Kembalikan ke sebelum ini menyalin nilai sebelum catatan yang dipilih ke draft. Jika Pulihkan ke revisi ini tersedia, tombol itu mengambil isi revisi yang dipilih sebagai draft. Tinjau isinya, periksa kembali channel dan role yang masih berlaku, lalu tekan Simpan Perubahan agar bot memproses revisi baru.",
+    "sources": [
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/docs/DASHBOARD-SERVER.md"
+    ]
+  },
+  {
+    "id": "admin-dashboard-salin",
+    "title": "Salin konfigurasi antar server di Vanillate Dashboard",
+    "questions": [
+      "Bisa copy setting Vanillate dari server lama?",
+      "Kenapa channel dan role tidak ikut tersalin dari server lain?",
+      "Bagaimana memindahkan setelan dashboard dari server lama ke server baru?"
+    ],
+    "answer": "Pilih server Discord tujuan di Vanillate Dashboard, lalu buka Server Hub → Salin Pengaturan, pilih server sumber yang dapat kamu kelola, lalu muat salinan ke draft. Status fitur dan setelan umum dapat disalin. Pilih kembali channel dan role di server tujuan karena keduanya terikat ke guild masing-masing. Tinjau draft lalu Simpan Perubahan.",
+    "sources": [
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/docs/DASHBOARD-SERVER.md"
+    ]
+  },
+  {
+    "id": "admin-dashboard-izin-channel",
+    "title": "Mendiagnosis MISSING_PERMISSIONS",
+    "questions": [
+      "Bot kurang izin Kirim Pesan walau role bot sudah punya Send Messages",
+      "Perlu undang ulang atau ubah izin channel saat dashboard merah?"
+    ],
+    "answer": "Lihat tindakan yang ditawarkan pada kartu kendala. Jika izin belum tersedia di role bot di tingkat server, perbaiki izin role atau gunakan Undang ulang dengan izin lengkap bila dashboard menawarkannya. Jika role bot sudah punya izin, periksa Edit Channel → Permissions dan override kategori atau channel untuk bot. Undang ulang tidak mengubah override di channel. Apabila bot memang memegang Administrator dan dashboard masih menampilkan izin kurang, tekan Cek lagi agar snapshot diperbarui.",
+    "sources": [
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/docs/DASHBOARD-PANDUAN-KENDALA.md",
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/docs/DASHBOARD-SERVER.md",
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/src/lib/dashboard/issue-guide.ts"
+    ]
+  },
+  {
+    "id": "admin-dashboard-izin-server",
+    "title": "Mendiagnosis MISSING_GUILD_PERMISSIONS",
+    "questions": [
+      "Kenapa muncul bot kurang izin server meski channel sudah boleh dipakai?",
+      "Gimana menambahkan View Audit Log atau Kick Members untuk Vanillate.ID?"
+    ],
+    "answer": "MISSING_GUILD_PERMISSIONS menunjuk izin role bot pada tingkat server. Buka Server Settings → Roles, pilih role bot, lalu aktifkan izin spesifik yang disebut. Security Center membutuhkan View Audit Log. Jika peringatan member kembali diaktifkan, validasi juga meminta Kick Members untuk tindakan Kick Kembali. Setelah memperbarui izin, tekan Cek lagi dan proses ulang revisi bila masih tertunda.",
+    "sources": [
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/docs/DASHBOARD-PANDUAN-KENDALA.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/dashboard/validator.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/security-center.md"
+    ]
+  },
+  {
+    "id": "admin-dashboard-channel-kendala",
+    "title": "Memperbaiki channel hilang, jenis channel salah atau bentrok",
+    "questions": [
+      "Apa arti CHANNEL_NOT_FOUND CHANNEL_REQUIRED CHANNEL_TYPE_INVALID CHANNEL_CONFLICT?",
+      "Kenapa channel Discord tidak bisa dipilih pada fitur Vanillate?"
+    ],
+    "answer": "Di kartu atau Peta Channel, buka fitur yang disebut. CHANNEL_NOT_FOUND berarti tujuan lama tidak ditemukan. Tekan Cek lagi jika channel baru dibuat atau pilih channel yang masih ada. CHANNEL_REQUIRED berarti tujuan wajib belum dipilih. CHANNEL_TYPE_INVALID berarti jenis yang dipilih tidak cocok, misalnya panel membutuhkan channel teks. CHANNEL_CONFLICT berarti tujuan berbenturan dengan fitur lain dalam kelompok yang sama. Pilih channel lain dan simpan.",
+    "sources": [
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/docs/DASHBOARD-PANDUAN-KENDALA.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/dashboard/validator.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/dashboard/registry.js"
+    ]
+  },
+  {
+    "id": "admin-dashboard-role-hilang",
+    "title": "Memperbaiki role yang tidak ditemukan setelah dihapus atau dibuat ulang",
+    "questions": [
+      "ROLE_NOT_FOUND muncul setelah saya bikin ulang role dengan nama sama",
+      "Daftar role Vanillate Dashboard belum ada role baru"
+    ],
+    "answer": "Bot mengacu pada ID role Discord. Role yang dibuat ulang dengan nama sama memiliki ID berbeda, sehingga konfigurasi lama masih menunjuk role yang hilang. Tekan Cek lagi agar daftar terbaru dimuat, pilih role baru pada semua fitur yang terdampak, lalu simpan. Untuk role yang diberikan bot, pastikan role bot berada lebih tinggi dan punya Manage Roles.",
+    "sources": [
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/docs/DASHBOARD-PANDUAN-KENDALA.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/dashboard/validator.js"
+    ]
+  },
+  {
+    "id": "admin-dashboard-role-unusable",
+    "title": "Mendiagnosis ROLE_UNUSABLE",
+    "questions": [
+      "Role ada tetapi bot Vanillate tidak bisa memberikan role",
+      "Apa arti ROLE_TOO_LOW ROLE_MANAGED atau MANAGE_ROLES_MISSING?"
+    ],
+    "answer": "Periksa alasan pada kartu kendala. Untuk MANAGE_ROLES_MISSING berikan Manage Roles pada role bot. Untuk ROLE_TOO_LOW buka Server Settings → Roles dan tempatkan role tertinggi bot di atas role target. Untuk ROLE_MANAGED pilih role biasa karena role integrasi dikelola aplikasi yang memilikinya. Setelah koreksi tekan Cek lagi dan simpan kembali bila perlu.",
+    "sources": [
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/docs/DASHBOARD-PANDUAN-KENDALA.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/dashboard/validator.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/verification/service.js"
+    ]
+  },
+  {
+    "id": "admin-dashboard-role-konflik",
+    "title": "Role Verification bentrok dengan Auto Role atau Level Reward",
+    "questions": [
+      "Kenapa Verified Role tidak bisa dipilih jadi Auto Role?",
+      "Apa solusi ROLE_CONFLICT pada Unverified Role atau reward level?"
+    ],
+    "answer": "Gunakan role terpisah untuk Verified Role, role belum terverifikasi, Auto Role, dan hadiah leveling. Validator menolak Verified Role yang sama dengan role belum terverifikasi, Verified Role yang dipakai sebagai Auto Role, serta keduanya bila dijadikan hadiah level. Konflik ini bisa memberi atau mencabut akses verifikasi saat fungsi lain berjalan. Pilih role terpisah dan simpan.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/dashboard/validator.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/autorole-welcome.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/verification.md"
+    ]
+  },
+  {
+    "id": "admin-dashboard-belum-tersedia",
+    "title": "Setelan Belum tersedia dan ikon gembok",
+    "questions": [
+      "Kenapa Auto Role dan Welcome terkunci walau saya owner server?",
+      "Apa arti fitur belum tersedia dan apakah bisa dibuka dengan Administrator?"
+    ],
+    "answer": "Baca catatan gembok pada fitur. Auto Role dan Welcome/Goodbye membutuhkan Server Members Intent di aplikasi bot. Verification dasar dapat berfungsi tanpa intent tersebut, sedangkan pemberian role belum terverifikasi membutuhkan intent. Peringatan member kembali di Security Center juga bergantung pada intent. Pengaturan intent berada di sisi pengelola aplikasi Vanillate.ID. Menambah izin Discord pada role server tidak mengubah intent aplikasi.",
+    "sources": [
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/docs/DASHBOARD-SERVER.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/autorole-welcome.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/verification.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/security-center.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/utils/intents.js"
+    ]
+  },
+  {
+    "id": "admin-dashboard-kendala-popup",
+    "title": "Pop up kendala berubah menjadi lencana dan cara menghubungi tim",
+    "questions": [
+      "Pop up merah ditutup tapi angka kendala masih ada",
+      "Dari mana membuka bantuan dashboard dan data apa yang disertakan?"
+    ],
+    "answer": "Tutup, Nanti saja, atau Escape mengecilkan pop up ke lencana jumlah kendala. Buka lencana atau lihat kartu fitur dan Peta Channel untuk membaca kode serta langkah. Kartu merah punya tombol Masih bingung? Hubungi tim. Pesan awal WhatsApp dari tombol itu memuat ID server, judul, kode kendala, dan nama fitur. Tambahkan waktu kejadian dan langkah yang sudah dicoba.",
+    "sources": [
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/docs/DASHBOARD-PANDUAN-KENDALA.md"
+    ]
+  },
+  {
+    "id": "admin-autorole-setup",
+    "title": "Menyiapkan Auto Role untuk member dan bot baru",
+    "questions": [
+      "Cara pasang role otomatis Vanillate saat orang join",
+      "Bisakah Auto Role memberi role berbeda untuk akun bot dan manusia?"
+    ],
+    "answer": "Di Dashboard → Server Hub → Auto Role, pilih sampai lima role untuk member manusia dan sampai lima role untuk akun bot. Tunda pemberian dapat diatur antara 0 dan 600 detik, dengan bawaan 0. Pastikan role bot punya Manage Roles dan berada di atas tiap role yang akan diberikan. Jika Verification aktif, role member manusia diproses setelah lulus. Role bot tidak menunggu verifikasi.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/autorole-welcome.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/dashboard/registry.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/dashboard/validator.js"
+    ]
+  },
+  {
+    "id": "admin-autorole-role-tidak-masuk",
+    "title": "Auto Role tidak diberikan saat member masuk",
+    "questions": [
+      "Sudah aktif Auto Role tetapi role member baru kosong",
+      "Kenapa role otomatis hilang setelah Vanillate restart?"
+    ],
+    "answer": "Periksa status Aktif pada dashboard, ketersediaan Server Members Intent, daftar role untuk jenis akun yang benar, Manage Roles, dan hierarki. Jika Verification aktif, minta member menyelesaikan verifikasi dahulu. Pemberian yang memakai tunda menggunakan timer di memori dan bisa terlewat jika bot restart sebelum timer selesai. Uji dengan member yang memang baru bergabung dan laporkan role serta waktu join jika tetap gagal.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/autorole-welcome.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/dashboard/validator.js"
+    ]
+  },
+  {
+    "id": "admin-welcome-setup",
+    "title": "Menyiapkan pesan Welcome dan Goodbye",
+    "questions": [
+      "Cara bot menyapa atau melepas member di channel Discord",
+      "Bisa pilih channel welcome dan goodbye berbeda?"
+    ],
+    "answer": "Di Dashboard → Server Hub → Welcome, pilih channel teks Welcome dan/atau Goodbye, isi pesan bila ingin mengganti bawaan, lalu simpan. Channel yang kosong tidak menerima jenis pesan tersebut. Berikan View Channel dan Send Messages pada bot di tujuan. Fitur membutuhkan Server Members Intent dan memproses member manusia. Kartu Welcome dapat me-mention member, sementara Goodbye menuliskan namanya.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/autorole-welcome.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/dashboard/registry.js"
+    ]
+  },
+  {
+    "id": "admin-welcome-pesan-tidak-muncul",
+    "title": "Welcome atau Goodbye tidak terkirim",
+    "questions": [
+      "Bot tidak menyapa member padahal fitur Welcome aktif",
+      "Kenapa bot lain yang baru saya undang tidak mendapat pesan selamat datang?"
+    ],
+    "answer": "Pastikan jenis pesan punya channel tujuan yang valid dan bot boleh melihat serta mengirim di situ. Pastikan pengaturan terbaru sudah Aktif dan fitur tidak terkunci oleh Server Members Intent. Uji dengan akun manusia karena akun bot dikecualikan. Pesan diantre untuk menjaga batas Discord saat member masuk bersamaan. Cek apakah yang dicari adalah kartu publik Welcome di channel atau DM sambutan bot yang berasal dari fitur lain.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/autorole-welcome.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/dashboard/registry.js"
+    ]
+  },
+  {
+    "id": "admin-welcome-template",
+    "title": "Variabel dan gaya kartu Welcome/Goodbye",
+    "questions": [
+      "Apa kode untuk mention member dan jumlah anggota di welcome?",
+      "Bisa mengganti warna, gambar atau footer goodbye?"
+    ],
+    "answer": "Di bagian pesan Welcome/Goodbye, gunakan {user} untuk nama member, {tag} untuk mention di Welcome atau nama di Goodbye, {server} untuk nama server, dan {count} untuk jumlah member. Kolom judul atau deskripsi kosong menggunakan teks bawaan. Gaya kartu dapat memakai warna, catatan, dan gambar yang diambil dari profil member atau ikon server. Welcome juga menyediakan gaya sapaan dan daftar channel panduan.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/autorole-welcome.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/dashboard/registry.js"
+    ]
+  },
+  {
+    "id": "admin-verification-panel-setup",
+    "title": "Menyiapkan panel verifikasi emoji dan role akses",
+    "questions": [
+      "Cara menyalakan Verification Vanillate di Discord",
+      "Command apa untuk membuat panel verifikasi emoji?"
+    ],
+    "answer": "Atur dari Dashboard → Server Hub → Verification. Pilih channel teks untuk panel, Verified Role, dan jumlah langkah, lalu simpan. Bot memerlukan View Channel, Send Messages, dan Read Message History di channel panel, serta Manage Roles dan posisi role di atas Verified Role. Untuk channel yang ingin dibatasi, atur izin Discord agar Verified Role mendapat akses yang diinginkan. Member membuka panel melalui tombol Verifikasi.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/verification.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/dashboard/registry.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/verification/service.js"
+    ]
+  },
+  {
+    "id": "admin-verification-lulus",
+    "title": "Cara lulus verifikasi emoji dan mencoba ulang",
+    "questions": [
+      "Berapa jawaban benar supaya lolos verifikasi Vanillate?",
+      "Gagal atau habis waktu menangkap emoji, kapan bisa coba lagi?"
+    ],
+    "answer": "Tekan Verifikasi pada panel, baca petunjuk, lalu pilih jawaban. Admin mengatur 1 sampai 5 langkah, bawaan 3. Setiap langkah memiliki enam pilihan dan batas 30 detik. Ambang tetap 80% dibulatkan ke atas, jadi dari 1 sampai 5 langkah perlu masing-masing 1, 2, 3, 4, atau 4 jawaban benar. Setelah gagal atau kedaluwarsa tunggu jeda 30 detik, lalu mulai dari panel lagi.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/verification.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/verification/engine.js"
+    ]
+  },
+  {
+    "id": "admin-verification-role-belum",
+    "title": "Role belum terverifikasi, Verified Role dan member lama",
+    "questions": [
+      "Kenapa member lama tidak mendapat Unverified Role?",
+      "Sudah punya Verified Role tetapi masih pegang role belum terverifikasi"
+    ],
+    "answer": "Role belum terverifikasi adalah opsi terpisah dan membutuhkan Server Members Intent. Bot memberi role ini pada member manusia yang masuk setelah opsi diatur dan belum punya Verified Role. Saat lulus, bot memberi Verified Role dan mencabut role sementara. Pemegang Verified Role yang lama masih bisa menekan Verifikasi agar bot mencoba membersihkan role sementara. Periksa hierarki dan Manage Roles jika pencabutan gagal.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/verification.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/verification/service.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/dashboard/validator.js"
+    ]
+  },
+  {
+    "id": "admin-verification-panel-tidak-muncul",
+    "title": "Panel verifikasi tidak terbit atau dipindah",
+    "questions": [
+      "Klik simpan tapi panel emoji tidak muncul di channel baru",
+      "Kenapa bot tidak langsung buat panel baru setelah timeout atau izin error?"
+    ],
+    "answer": "Periksa channel, izin View Channel, Send Messages dan Read Message History, lalu buka lencana kendala untuk melihat status revisi. Bot menghindari panel ganda dengan memeriksa pesan yang tercatat dan mengenali panel lamanya. Bila pemeriksaan gagal sementara, misalnya timeout, batas Discord, atau izin, bot menunda penerbitan. Betulkan izin, tekan Cek lagi, lalu Coba terapkan lagi jika revisi masih menunggu.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/verification.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/verification/service.js",
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/docs/DASHBOARD-PANDUAN-KENDALA.md"
+    ]
+  },
+  {
+    "id": "admin-verification-masuk-lagi",
+    "title": "Verifikasi ulang setelah keluar dan masuk server",
+    "questions": [
+      "Kenapa harus verifikasi lagi setelah rejoin Discord?",
+      "Sesi emoji terputus setelah bot restart, apa harus ulang dari panel?"
+    ],
+    "answer": "Saat masuk kembali setelah keluar, role lama hilang dan member biasanya perlu verifikasi ulang. Jika Server Members Intent aktif, bot juga menghapus catatan verifikasi pada event keluar. Tanpa intent, Verified Role yang menentukan status. Percobaan emoji yang sedang berjalan tersimpan di memori, jadi setelah restart buka panel lagi. Jika role sudah diberikan sebelum restart, pemegang Verified Role dianggap terverifikasi.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/verification.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/verification/service.js"
+    ]
+  },
+  {
+    "id": "admin-leveling-setup",
+    "title": "Menyalakan Leveling Chat, Voice dan Combined",
+    "questions": [
+      "Cara mengaktifkan XP server Vanillate.ID",
+      "Apa perbedaan XP Chat Voice Combined dan di mana /rank?"
+    ],
+    "answer": "Di Dashboard → Server Hub → Leveling, aktifkan kategori yang diinginkan lalu simpan. Chat memberi XP dari teks valid. Voice memberi XP per interval aktivitas di voice yang memenuhi syarat. Combined menampilkan total Chat XP + Voice XP dalam kurva level gabungan. Gunakan /rank → Level saya untuk progres pribadi, /rank user untuk kartu publik, dan /rank → Server Hub → Leveling untuk Top XP saat kategorinya aktif.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/leveling.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/dashboard/registry.js"
+    ]
+  },
+  {
+    "id": "admin-leveling-chat-xp",
+    "title": "Chat XP tidak bertambah",
+    "questions": [
+      "Kenapa sudah chat banyak tetapi XP Vanillate tetap nol?",
+      "Berapa XP per pesan dan bagaimana cooldown serta pesan duplikat?"
+    ],
+    "answer": "Pastikan Chat Leveling aktif, kamu memenuhi Verification bila server mengaktifkannya, dan channel atau role tidak dikecualikan. Thread mengikuti pengecualian channel induk. Pesan yang sama persis dengan pesan sebelumnya dan pesan di channel Counting/Streak tidak menghasilkan XP. Nilai bawaan adalah 10 XP per pesan valid dengan jeda 60 detik. Admin dapat memilih 1 sampai 100 XP dan jeda 30 sampai 3600 detik.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/leveling.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/leveling/rules.js"
+    ]
+  },
+  {
+    "id": "admin-leveling-voice-xp",
+    "title": "Voice XP tidak bertambah atau dibayar terlambat",
+    "questions": [
+      "Kenapa di voice lama belum dapat XP Vanillate?",
+      "Apakah sendiri, mute, deaf, stage, atau AFK dihitung untuk XP?"
+    ],
+    "answer": "Pastikan Voice Leveling aktif dan kamu sudah menjalani satu interval penuh di voice biasa. Minimal satu manusia cukup. Stage dan channel AFK tidak dihitung. Admin bisa mengecualikan channel, kategori, dan role, serta mematikan hitungan waktu mute/deaf. Jika Verification aktif, penuhi verifikasi dulu. Bawaan memberi 5 XP per 60 detik, dengan pembayaran per interval penuh sehingga hasil dapat muncul saat tick bot atau perubahan voice.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/leveling.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/leveling/rules.js"
+    ]
+  },
+  {
+    "id": "admin-leveling-kurva",
+    "title": "Menghitung XP untuk naik level",
+    "questions": [
+      "Butuh berapa XP ke level 1 2 dan 3 di Vanillate?",
+      "Rumus level Chat Voice dan Combined sama atau berbeda?"
+    ],
+    "answer": "Dari level n, XP tambahan untuk menuju level berikutnya adalah 5 × n² + 50 × n + 100. Ambang total level 1 adalah 100 XP, level 2 adalah 255 XP, dan level 3 adalah 475 XP. Rumus sama untuk Chat, Voice, dan Combined. Buka /rank → Level saya untuk melihat progres dan XP yang masih diperlukan.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/leveling.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/leveling/rules.js"
+    ]
+  },
+  {
+    "id": "admin-leveling-vote-bonus",
+    "title": "Bonus XP Top.gg tidak muncul",
+    "questions": [
+      "Apakah vote Top.gg menambah XP chat dan voice?",
+      "Kenapa /rank belum menampilkan bonus setelah vote bot?"
+    ],
+    "answer": "Aturan Leveling memberi pengali 2× XP selama 12 jam setelah vote Top.gg yang tercatat. Bonus berlaku untuk Chat dan Voice lintas server yang mengaktifkan Leveling. Cek /rank → Level saya. Konfirmasi vote sudah selesai lewat akun Discord yang dipakai dan beri waktu sistem mencatatnya. Jika masih belum muncul, kirim waktu vote serta tangkapan layar status ke Tim Support agar bisa diperiksa.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/leveling.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/leveling/rules.js"
+    ]
+  },
+  {
+    "id": "admin-leveling-reward",
+    "title": "Role hadiah leveling belum masuk",
+    "questions": [
+      "Saya sudah melewati level hadiah tapi role belum muncul",
+      "Kenapa role level hilang setelah keluar lalu join lagi?"
+    ],
+    "answer": "Cek kategori hadiah yang benar, batas level, XP kategori yang sesuai, Manage Roles, dan posisi role bot di atas hadiah. Member yang sudah memenuhi ambang sebelum hadiah disetel atau baru bergabung kembali diproses pada pemberian XP berikutnya. Dapatkan satu XP yang valid, lalu cek role di profil. Jika dashboard melaporkan ROLE_UNUSABLE, admin perlu menyelesaikan izin atau hierarki lebih dulu.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/leveling.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/leveling/rewards.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/dashboard/validator.js"
+    ]
+  },
+  {
+    "id": "admin-leveling-mode-reward",
+    "title": "Mode replace dan keep serta batas hadiah level",
+    "questions": [
+      "Apa perbedaan hadiah level replace dengan keep?",
+      "Kenapa REWARD_LIMIT atau REWARD_DUPLICATE muncul di dashboard?"
+    ],
+    "answer": "Replace menyisakan hadiah tingkat tertinggi yang tercapai dalam kategori itu dan mencabut hadiah yang terlampaui, kecuali kategori lain masih berhak atas role yang sama. Keep mempertahankan hadiah yang telah dicapai. Batas per server ialah 10 hadiah Chat, 10 Voice, dan 5 Combined. Gunakan satu hadiah per level pada kategori yang sama, level maksimal 1000, serta role terpisah dari role verifikasi.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/leveling.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/leveling/rules.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/leveling/rewards.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/dashboard/validator.js",
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/docs/DASHBOARD-PANDUAN-KENDALA.md"
+    ]
+  },
+  {
+    "id": "admin-leveling-pesan",
+    "title": "Pesan naik level tidak muncul atau ingin dikustom",
+    "questions": [
+      "Kenapa XP naik tetapi tidak ada pengumuman level?",
+      "Bagaimana mengubah pesan naik level chat voice combined Vanillate?"
+    ],
+    "answer": "Cek apakah pemain mencapai level baru dan channel pengumuman dipilih pada tab Leveling. Channel kosong membuat level tetap naik tanpa pesan. Pastikan bot dapat melihat dan mengirim pesan di channel tujuan. Pesan dapat memakai {tag}, {user}, {level}, {xp}, {kategori}, {server}, dan {role}. Pesan Voice atau Combined yang kosong memakai pesan umum bila tersedia.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/leveling.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/dashboard/registry.js"
+    ]
+  },
+  {
+    "id": "admin-security-setup",
+    "title": "Menyiapkan Server Security Center",
+    "questions": [
+      "Cara mengaktifkan log kick ban unban di Vanillate.ID",
+      "Apa saja izin untuk Security Center Vanillate?"
+    ],
+    "answer": "Buka Dashboard → Server Hub → Security Center. Pilih channel log dan minimal satu role penerima yang bisa disebut bot, lalu aktifkan dan simpan. Bot perlu View Audit Log di server dan View Channel serta Send Messages di channel log. Fitur memantau Kick, Ban, dan Unban dari Audit Log. Jika memakai peringatan member kembali, dibutuhkan Server Members Intent dan izin Kick Members untuk tindakan Kick Kembali.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/security-center.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/dashboard/validator.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/dashboard/registry.js"
+    ]
+  },
+  {
+    "id": "admin-security-log-hilang",
+    "title": "Log Kick, Ban atau Unban tidak muncul",
+    "questions": [
+      "Moderator sudah ban member tetapi Security Center diam",
+      "Channel log security tidak menerima catatan aksi moderasi"
+    ],
+    "answer": "Periksa fitur sudah diterapkan, channel log masih ada, role notifikasi valid, dan izin View Audit Log pada role bot. Periksa juga override View Channel dan Send Messages di channel log. Event audit log memerlukan View Audit Log. Jika dashboard melaporkan channel atau izin bermasalah, perbaiki lalu tekan Cek lagi. Sertakan jenis tindakan dan waktu bila kejadian baru masih tidak tercatat.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/security-center.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/dashboard/validator.js",
+      "https://github.com/Ndyspleasure/vanillate-website/blob/68033f0202cac94dec949d6f8970a5e7cf884c90/docs/DASHBOARD-PANDUAN-KENDALA.md"
+    ]
+  },
+  {
+    "id": "admin-security-kategori-alasan",
+    "title": "Memilih kategori alasan moderasi dan menangani pengingat",
+    "questions": [
+      "Siapa yang boleh menekan tombol alasan kick atau ban?",
+      "Apa arti Alasan tidak jelas setelah 24 jam?"
+    ],
+    "answer": "Untuk catatan kick atau ban, owner, pemegang izin sesuai tindakan, atau pemegang role notifikasi yang dikonfigurasi dapat memilih kategori. Pilihan pertama yang sah dipakai. Bila belum ada pilihan, bot mengingatkan paling sering sekali tiap empat jam dan maksimal lima kali dalam 24 jam. Jika lewat 24 jam tanpa pilihan, catatan diberi status Alasan tidak jelas dan tombolnya hilang.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/security-center.md"
+    ]
+  },
+  {
+    "id": "admin-security-rejoin",
+    "title": "Peringatan member kembali dan tombol Kick Kembali",
+    "questions": [
+      "Kenapa fitur rejoin alert dikunci atau tidak pernah muncul?",
+      "Apakah Security Center otomatis kick orang yang masuk lagi?"
+    ],
+    "answer": "Peringatan member kembali memerlukan opsi rejoin alert, Server Members Intent, serta catatan kick aktif untuk member tersebut pada server yang sama. Saat pemberitahuan muncul, Kick Kembali memerlukan konfirmasi oleh owner atau pemegang Kick Members. Bot mengecek izin dan hierarki saat konfirmasi. Cabut Laporan mencabut catatan kick terkait. Kembali bergabung hanya memicu pemeriksaan dan pemberitahuan bila syarat terpenuhi.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/security-center.md",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/dashboard/validator.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/utils/intents.js"
+    ]
+  },
+  {
+    "id": "admin-security-retensi",
+    "title": "Cakupan dan retensi ringkasan Security Center",
+    "questions": [
+      "Data apa yang muncul di ringkasan Security Center?",
+      "Berapa lama Vanillate menyimpan catatan kick ban dan unban?"
+    ],
+    "answer": "Security Center mencatat tindakan per server. Dashboard menampilkan angka agregat seperti kick/ban aktif, kategori tertunda, atau catatan dicabut tanpa ID dan nama individu pada kartu ringkasan. Dokumentasi menyebut catatan aktif dengan status alasan dibersihkan setelah 90 hari, catatan yang dicabut setelah 7 hari, serta data server dihapus saat bot keluar. Untuk permintaan data tertentu gunakan Tim Support.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/security-center.md"
+    ]
+  }
+]
