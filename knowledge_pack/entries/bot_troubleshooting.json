@@ -1,0 +1,267 @@
+[
+  {
+    "id": "bot-troubleshoot-10062",
+    "title": "Vanillate.ID menampilkan 10062 Unknown Interaction",
+    "questions": [
+      "Kode 10062 muncul saat menekan tombol Vanillate.ID",
+      "Tombol lama bot bilang Unknown Interaction atau This interaction failed",
+      "Slash command Vanillate timeout padahal channel lain normal"
+    ],
+    "answer": "Kode 10062 berarti Discord tidak lagi mengenali interaksi. Cek dulu apakah tindakan sempat muncul di channel atau kartu hasil. Untuk aksi baca, buka kartu atau jalankan perintah baru dan coba sekali. Untuk transaksi, hadiah, atau aksi yang bisa tercatat, cek hasilnya sebelum mengulang. Jika command baru juga gagal, catat waktu, perintah, dan channel dan kirim lewat Pusat Bantuan.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/database/errorKnowledgeBase.js#L64",
+      "https://docs.discord.com/developers/topics/opcodes-and-status-codes",
+      "https://docs.discord.com/developers/interactions/receiving-and-responding"
+    ]
+  },
+  {
+    "id": "bot-troubleshoot-40060",
+    "title": "Vanillate.ID mendapat 40060 Interaction Already Acknowledged",
+    "questions": [
+      "Sudah mendapat jawaban tapi log Discord kata Interaction Already Acknowledged",
+      "Kode 40060 waktu Vanillate membalas command",
+      "Apakah 40060 berarti saya harus menekan tombol lagi?"
+    ],
+    "answer": "Kode 40060 berarti interaksi sudah mendapat respons awal. Lihat apakah pesan atau perubahan yang diharapkan sudah muncul. Jika hasilnya terlihat, tidak perlu mengulang. Bila hasil hilang tetapi kode terus muncul pada satu fitur, catat waktu, tindakan, dan kode untuk Tim Support. Untuk pembayaran atau hadiah, periksa riwayat sebelum mencoba ulang.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/database/errorKnowledgeBase.js#L78",
+      "https://docs.discord.com/developers/topics/opcodes-and-status-codes"
+    ]
+  },
+  {
+    "id": "bot-troubleshoot-50083",
+    "title": "Tombol Vanillate gagal dengan 50083 Thread is Archived",
+    "questions": [
+      "Kode 50083 setelah balik lagi ke thread game Vanillate",
+      "Game lama bilang Thread is Archived ketika saya pencet tombol",
+      "Bagaimana buka arsip thread game yang masih aktif?"
+    ],
+    "answer": "Saat thread terarsip, klik tombol dapat gagal. Bot mencoba membuka arsip sebelum membalas. Jika game masih aktif dan moderator tidak mengunci thread, buka thread dari daftar thread atau kirim satu pesan bila punya izin, lalu coba tombol terbaru sekali. Untuk thread terkunci, minta moderator yang berwenang memeriksa. Untuk game yang memang selesai, buka sesi baru dari `/game`.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/events/interactionCreate.js#L54",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/database/errorKnowledgeBase.js#L99",
+      "https://support.discord.com/hc/en-us/articles/10543994968087-Channel-Permissions-Settings-101"
+    ]
+  },
+  {
+    "id": "bot-troubleshoot-50001-50013",
+    "title": "Membedakan 50001 Missing Access dengan 50013 Missing Permissions pada Vanillate",
+    "questions": [
+      "Vanillate melaporkan 50001 tapi bot sudah ada di server",
+      "Bot gagal kirim embed atau thread dan muncul 50013",
+      "Apa beda Missing Access dan Missing Permissions Vanillate?"
+    ],
+    "answer": "Untuk 50001, mulai dari akses ke lokasi tujuan. Periksa View Channel dan akses ke thread privat. Untuk 50013, cek izin tindakan yang gagal, misalnya Send Messages in Threads, Embed Links, Create Public Threads, atau Manage Roles dan posisi role bot untuk pemberian role. Periksa pengaturan pada channel dan role efektif. Berikan izin sesuai fitur yang dipakai dan uji satu kali setelah perbaikan.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/database/errorKnowledgeBase.js#L126",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/database/errorKnowledgeBase.js#L140",
+      "https://docs.discord.com/developers/topics/opcodes-and-status-codes",
+      "https://support.discord.com/hc/en-us/articles/10543994968087-Channel-Permissions-Settings-101"
+    ]
+  },
+  {
+    "id": "bot-troubleshoot-50007",
+    "title": "Vanillate.ID menerima 50007 dan gagal mengirim DM",
+    "questions": [
+      "DM Vanillate kode 50007 saat tiket atau balasan developer",
+      "Cannot send messages to this user dari Vanillate.ID",
+      "Support tidak bisa DM saya walau saya membuka bot di server"
+    ],
+    "answer": "Cek apakah Vanillate.ID diblokir, apakah masih ada server bersama, dan apakah pengaturan DM dari anggota server mengizinkan pesan. Periksa juga Message Requests dan Spam jika pesan dikirim namun tidak terlihat. Setelah menyesuaikan izin, ulangi dari jalur bantuan secara wajar. Jika tetap gagal, buka https://vanillate.id/support/ dan laporkan kode 50007.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/database/errorKnowledgeBase.js#L113",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/events/agentChatHandler.js",
+      "https://vanillate.id/support/"
+    ]
+  },
+  {
+    "id": "bot-troubleshoot-10008-panel",
+    "title": "Panel bot lama menunjuk pesan yang sudah hilang dengan 10008",
+    "questions": [
+      "Unknown Message kode 10008 pada panel Vanillate",
+      "Panel Vanillate tidak bisa diedit karena posting lama terhapus",
+      "Tautan panel role lama hilang, bagaimana cari yang baru?"
+    ],
+    "answer": "Kode 10008 berarti pesan yang dicari tidak ditemukan. Buka channel tujuan dan cari kartu terbaru dari Vanillate.ID. Jika panel Verification hilang, admin perlu memastikan channel dan pengaturan yang tersimpan benar, lalu memeriksa izin lihat, kirim, embed dan baca riwayat sebelum mencoba menerapkan ulang. Bot memeriksa keberadaan panel. Galat izin atau layanan sementara perlu ditangani sesuai kode yang terlihat.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/database/errorKnowledgeBase.js#L88",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/verification/service.js#L190",
+      "https://docs.discord.com/developers/topics/opcodes-and-status-codes"
+    ]
+  },
+  {
+    "id": "bot-troubleshoot-no-greeting",
+    "title": "Vanillate berhasil diundang tetapi pesan sambutan server tidak muncul",
+    "questions": [
+      "Vanillate ada di member list tapi tidak kirim pesan saat dipasang",
+      "Kenapa bot tidak mengirim kartu perkenalan setelah diundang?",
+      "Bot baru diinstal tapi tidak ada kartu mulai di general"
+    ],
+    "answer": "Pastikan Vanillate.ID muncul di anggota atau Integrations server, lalu coba `/help` di channel teks yang bisa dilihat bot. Untuk sambutan pemasangan, bot mencari channel sistem terlebih dahulu, lalu channel teks yang bisa dipakai, dengan izin View Channel, Send Messages, dan Embed Links. Jika tidak ada channel yang sesuai, sambutan bisa tidak muncul. Gunakan `/help` dan periksa izin channel untuk memulai.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/events/guildCreate.js#L85",
+      "https://support-apps.discord.com/hc/en-us/articles/26592957841303-How-to-Discover-and-Add-Apps"
+    ]
+  },
+  {
+    "id": "bot-troubleshoot-old-pengaturan",
+    "title": "Tombol pengaturan Vanillate lama tidak lagi menyimpan setelan",
+    "questions": [
+      "Panel pengaturan lama Vanillate minta pindah ke dashboard",
+      "Tombol konfigurasi di pesan lama bot tidak bisa simpan",
+      "Kenapa /pengaturan cuma ngasih tautan dashboard?"
+    ],
+    "answer": "Buka https://vanillate.id/dashboard/ dengan akun pemilik server atau akun berizin Manage Server. `/pengaturan` mengarahkan admin ke pengaturan web. Tombol dari panel lama dapat memberi petunjuk migrasi dan perlu diganti dengan alur Dashboard. Pilih server yang benar, ubah fitur yang diperlukan, simpan, lalu cek status penerapan sebelum mengetes lagi di Discord.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/commands/pengaturan.js#L12",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/dashboard-sync.md#L39"
+    ]
+  },
+  {
+    "id": "bot-troubleshoot-deploy-slash",
+    "title": "Mendiagnosis command Vanillate yang belum muncul setelah pembaruan",
+    "questions": [
+      "Slash command baru Vanillate belum terlihat sesudah update",
+      "Semua orang tidak menemukan satu perintah Vanillate setelah rilis",
+      "Command lama masih tampil walau Vanillate sudah diperbarui"
+    ],
+    "answer": "Bandingkan command di Discord desktop atau web dan dengan anggota lain. Jika hanya role atau channel tertentu yang terdampak, cek pengaturan Integrations dan Use Application Commands. Jika semua pengguna tidak melihat command baru sesudah rilis, catat namanya dan waktu perubahan lalu laporkan. Command global bisa perlu waktu untuk muncul di klien. Pendaftaran ulang command bot ditangani oleh pengelola Vanillate.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/services/commandDeploy.js#L4",
+      "https://support-apps.discord.com/hc/en-us/articles/26501864012951-Moderating-Apps-on-Discord",
+      "https://vanillate.id/support/"
+    ]
+  },
+  {
+    "id": "bot-troubleshoot-verification-lulus-role",
+    "title": "Lulus Verification tetapi muncul Role Belum Bisa Diberikan",
+    "questions": [
+      "Sudah jawab emoji dengan benar tapi Vanillate gagal memberi Verified Role",
+      "Verification Role Belum Bisa Diberikan walau sudah lulus",
+      "Verifikasi lulus tapi chat server tetap terkunci"
+    ],
+    "answer": "Kirim judul kartu hasil dan nama server ke admin. Admin dapat memeriksa apakah Verified Role masih ada, apakah bot punya Manage Roles, dan apakah role tertinggi bot berada di atas Verified Role yang dapat dikelola. Setelah role benar, cek izin channel untuk role terverifikasi dan apakah role belum terverifikasi masih menahan akses. Ikuti petunjuk admin sebelum mengulang.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/verification/service.js#L132",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/verification/service.js#L298",
+      "https://support.discord.com/hc/en-us/articles/214836687-Discord-Roles-and-Permissions"
+    ]
+  },
+  {
+    "id": "bot-troubleshoot-verification-double-panel",
+    "title": "Dua panel Verifikasi Vanillate setelah pengaturan berubah",
+    "questions": [
+      "Mengapa panel verification Vanillate dobel setelah update?",
+      "Ada dua pesan Verifikasi dari Vanillate, harus klik yang mana?",
+      "Bot tidak membuat panel ulang saat channel verifikasi gagal diakses"
+    ],
+    "answer": "Gunakan panel terbaru dari bot resmi di channel yang ditentukan admin. Admin perlu memeriksa channel dan status fitur di Dashboard. Saat sinkron, bot memakai panel yang dikenali dan mencoba merapikan duplikat bot. Jika izin, timeout, atau galat Discord menghalangi pemeriksaan, bot menunda sinkron tanpa mengirim panel tambahan. Pulihkan akses dan coba terapkan lagi. Sertakan tautan kedua pesan bila duplikat tetap ada.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/verification/service.js#L190",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/verification.md#L17"
+    ]
+  },
+  {
+    "id": "bot-troubleshoot-level-vs-exp",
+    "title": "XP `/rank` berbeda dari EXP dan level akun Sambung Kata",
+    "questions": [
+      "Rank saya kosong tapi level akun Sambung Kata masih ada",
+      "Pindah server kok level rank nol tapi Class tetap ada?",
+      "Apakah XP Voice dari /rank menambah level Class Sambung Kata?"
+    ],
+    "answer": "Pada `/rank`, Level saya menampilkan XP Leveling server saat ini bila fitur diaktifkan. EXP akun Sambung Kata, Class, dan progres permainan diperiksa dari Dashboard Sambung Kata di `/game`. Bandingkan tempat pemeriksaan dan nama server. Jika XP chat atau voice server tidak bergerak, minta admin memeriksa apakah kategori XP yang kamu maksud aktif dan apakah akun atau channel memenuhi syarat.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/commands/rank.js#L66",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/leveling.md#L3",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/ai/answerKeyGame.js"
+    ]
+  },
+  {
+    "id": "bot-troubleshoot-rank-session-expired",
+    "title": "Hasil terakhir `/rank` hilang setelah thread selesai",
+    "questions": [
+      "Di mana lihat hasil Tebak Lagu kalau thread sudah diarsipkan?",
+      "Kenapa tombol Hasil terakhir tidak tampil lagi di /rank?",
+      "Apakah skor sesi game masih ada setelah bot restart?"
+    ],
+    "answer": "Buka `/rank` → Game Hub → pilih game dari thread pertandingan atau sebagai peserta di server yang sama. Jika tersimpan sementara, kartu Hasil terakhir masih bisa muncul setelah thread diarsipkan. Cache hasil bertahan sekitar 30 menit, bisa lebih cepat hilang jika penuh, dan hilang saat proses bot restart. Kartu hasil sesi berbeda dari progres akun atau leaderboard yang tersimpan.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/rank/sessionResults.js#L6",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/rank/dashboard.js#L48"
+    ]
+  },
+  {
+    "id": "bot-troubleshoot-voice-sapa",
+    "title": "Vanillate.ID tiba-tiba masuk voice sebentar dan mengajak bermain",
+    "questions": [
+      "Vanillate masuk sendiri ke voice beberapa detik dan mention orang",
+      "Ini fitur Sapa Voice atau Tebak Lagu?",
+      "Cara mencegah Vanillate mampir di voice channel tertentu"
+    ],
+    "answer": "Vanillate punya fitur Sapa Voice yang bisa mampir sebentar ke voice yang memenuhi syarat dan mengirim ajakan ke chat voice. Jika admin memang ingin mencegahnya di satu channel, ubah izin Connect bot di channel tersebut. Perubahan itu juga memengaruhi fitur bot lain yang perlu masuk ke channel, termasuk Tebak Lagu versi voice. Cek channel tujuan sebelum mengubah izinnya.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/sapa-voice.md#L122",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/voicesapa/service.js#L155"
+    ]
+  },
+  {
+    "id": "bot-troubleshoot-lagu-voice-timeout",
+    "title": "Tebak Lagu gagal join voice dengan pesan alamat server voice tidak datang",
+    "questions": [
+      "Tebak Lagu Discord tidak menyelesaikan koneksi voice 15 detik",
+      "Bot bilang Discord membalas status voice tapi alamat server voice tidak datang",
+      "Vanillate audio not established walau pemain bisa masuk ke ruang voice"
+    ],
+    "answer": "Pastikan voice biasa belum penuh, dan semua peserta berada di voice yang sama dengan host. Admin dapat memeriksa View Channel, Connect, dan Speak untuk Vanillate.ID. Coba sekali di voice biasa lain yang diizinkan. Jika channel berbeda juga gagal, catat bunyi pesan lengkap dan waktu. Keterangan tentang status atau alamat server voice membantu support menelusuri tahap koneksi yang gagal. Untuk Tebak Lagu Activity, laporkan lewat jalur Activity karena audio diputar dengan cara lain.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/audio/lavalink.js#L191",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/sapa-voice.md#L142",
+      "https://support.discord.com/hc/en-us/articles/115001310031-Voice-Connection-Errors"
+    ]
+  },
+  {
+    "id": "bot-troubleshoot-faq-web-vs-bot",
+    "title": "FAQ web berbeda dari Pusat Bantuan di bot Discord",
+    "questions": [
+      "Kenapa FAQ vanillate.id beda dengan /help Pusat Bantuan?",
+      "Pusat Bantuan langsung minta kontak tim tanpa jawaban FAQ",
+      "Setelah FAQ dipublikasikan di web, mengapa belum muncul di menu bot?"
+    ],
+    "answer": "FAQ di website membantu membaca panduan produk, sementara Pusat Bantuan bot memakai daftar FAQ bot tersendiri. Di Discord, buka jalur Pusat Bantuan terbaru. Jika daftar FAQ bot tidak aktif, Pusat Bantuan dapat langsung menawarkan kontak Tim Support. Untuk isi yang tidak sesuai, kirim judul pertanyaan dan lokasi tampilan ke tim agar mereka bisa membandingkan sumber yang benar.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/faqSync.js#L4",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/events/supportHandler.js#L96",
+      "https://vanillate.id/faq/"
+    ]
+  },
+  {
+    "id": "bot-troubleshoot-dashboard-apply-failed",
+    "title": "Dashboard menampilkan APPLY_FAILED setelah menyimpan pengaturan",
+    "questions": [
+      "Vanillate status APPLY_FAILED setelah simpan setting",
+      "Simpan perubahan sukses di web tapi bot gagal menulis runtime",
+      "Apa perlu simpan ulang berkali-kali kalau APPLY_FAILED?"
+    ],
+    "answer": "Catat fitur yang diubah, revisi bila terlihat, dan kode APPLY_FAILED. Status ini mengarah ke tahap penerapan oleh bot. Buka status kendala, perbaiki izin atau lokasi yang disebut bila ada, lalu gunakan Coba terapkan lagi sekali dan tunggu status baru. Jika kode yang sama kembali tanpa petunjuk izin, kirim waktu dan detail revisi ke Tim Support.",
+    "sources": [
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/dashboard-sync.md#L159",
+      "https://vanillate.id/support/"
+    ]
+  },
+  {
+    "id": "bot-troubleshoot-scope-matrix",
+    "title": "Menelusuri kendala Vanillate dengan membandingkan perangkat, channel, dan server",
+    "questions": [
+      "Semua bilang bot error tapi saya tidak tahu yang bermasalah Discord atau Vanillate",
+      "Bot Vanillate nggak jalan, cara cek dari satu channel sampai banyak server?",
+      "Discord normal tapi satu fitur Vanillate mati, informasi apa yang perlu dicari?"
+    ],
+    "answer": "Mulai dari satu aksi baca seperti `/help`. Uji pada channel teks lain yang mengizinkan bot dan minta satu anggota lain membandingkan hasil. Bila semua aplikasi Discord atau banyak server bermasalah, cek Discord Status. Bila hanya Vanillate yang gagal pada beberapa server, lihat pengumuman bantuan dan laporkan waktu serta contoh command. Bila hanya satu fitur atau channel, catat status Dashboard dan izin channel terkait. Hindari pengulangan bila aksinya mengubah saldo atau pengaturan.",
+    "sources": [
+      "https://discordstatus.com/",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/src/support/faqDefaults.js",
+      "https://github.com/Ndyspleasure/Vanillate.ID/blob/8ff4ecc739dcf53745653bd40ad07c9c337be3ec/docs/dashboard-sync.md#L26",
+      "https://vanillate.id/support/"
+    ]
+  }
+]
