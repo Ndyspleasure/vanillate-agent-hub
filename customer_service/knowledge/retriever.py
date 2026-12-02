@@ -11,7 +11,7 @@ from .loader import load_all
 
 _STOP = set(
     "yang dan di ke dari untuk dengan atau ini itu ada apa apakah bagaimana gimana bisa saya aku kamu "
-    "kak kalian kami anda min admin mau ingin tanya nanya tanyakan dong ya nih sih kah the and for how what can does halo hai selamat pagi siang sore malam terima kasih makasih tolong mohon boleh gan sis om".split()
+    "berapa kalo kalau dulu aja saja banget deh kok kak kalian kami anda min admin mau ingin tanya nanya tanyakan dong ya nih sih kah the and for how what can does halo hai selamat pagi siang sore malam terima kasih makasih tolong mohon boleh gan sis om".split()
 )
 
 
@@ -117,6 +117,20 @@ SYNONYMS = {
     "langganan": ["paket", "berlangganan"],
     "batal": ["berhenti", "stop"],
     "kontak": ["hubungi", "admin"],
+    "tarik": ["penarikan", "cairkan", "pencairan", "withdraw"],
+    "cair": ["tarik", "pencairan"],
+    "tuker": ["tukar", "transfer"],
+}
+# Bahasa percakapan WhatsApp ke bentuk baku yang dipakai dokumen ("narik VP" = "tarik VP").
+COLLOQUIAL = {
+    "narik": "tarik",
+    "narikk": "tarik",
+    "cairin": "cair",
+    "ngundang": "undang",
+    "ngundangin": "undang",
+    "nambahin": "tambah",
+    "ngatur": "atur",
+    "daftarin": "daftar",
 }
 MIN_COVERAGE = 0.4
 _PREFIXES = (
@@ -159,6 +173,7 @@ def stem_text(text: str) -> str:
 
 def query_terms(text: str) -> list[str]:
     words = [w for w in re.findall(r"[a-z0-9]{3,}", text.lower()) if w not in _STOP]
+    words = [COLLOQUIAL.get(w, w) for w in words]
     return list(dict.fromkeys(stem(w) for w in words))[:12]
 
 
