@@ -1,0 +1,9 @@
+# Contoh. Hanya webhook yang diteruskan; semua jalur lain dijawab 404 oleh tunnel.
+# Jangan pernah menambah rute ke Ollama (11434), Agent Hub (8000), admin, atau SQLite.
+tunnel: <TUNNEL_ID>
+credentials-file: <path-di-luar-repo>.json
+ingress:
+  - hostname: cs-webhook.example.invalid
+    path: ^/webhooks/sambungan$
+    service: http://127.0.0.1:8090
+  - service: http_status:404
