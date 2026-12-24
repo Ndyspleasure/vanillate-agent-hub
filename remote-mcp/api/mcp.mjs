@@ -1,38 +1,112 @@
-import {createRemoteJWKSet,jwtVerify} from "jose";
+import {createRemoteJWKSet, jwtVerify} from "jose";
 import {StreamableHTTPServerTransport} from "@modelcontextprotocol/sdk/server/streamableHttp.js";
-import {authConfig,resource,consentScope,grantsHubRead} from "../lib/config.mjs";
+import {
+  allowedOrigins,
+  authConfig,
+  consentScope,
+  grantsHubRead,
+  metadataUrl,
+  resourceUrl,
+} from "../lib/config.mjs";
 import {makeServer} from "../lib/server.mjs";
 
-const metadata="https://mcp.vanillate.id/.well-known/oauth-protected-resource/mcp";
-const keysets=new Map();
+const keysets = new Map();
 function remoteKeys(url) {
-  if(!keysets.has(url.href))keysets.set(url.href,createRemoteJWKSet(url));
+  if (!keysets.has(url.href)) keysets.set(url.href, createRemoteJWKSet(url));
   return keysets.get(url.href);
 }
 
-export function handlerFor(env, keys=remoteKeys, upstream=fetch) {
-  return async function handler(req,res) {
-    res.setHeader("Cache-Control","private, no-store");
-    if(req.headers.origin && req.headers.origin!==new URL(resource).origin) return res.status(403).end();
+export function handlerFor(env, keys = remoteKeys, upstream = fetch) {
+  return async function handler(req, res) {
+    res.setHeader("Cache-Control", "private, no-store");
+    res.setHeader("X-Content-Type-Options", "nosniff");
+
     let cfg;
-    try { cfg=authConfig(env); }
-    catch {return res.status(503).json({error:"oauth_not_configured"});}
-    const challenge='Bearer resource_metadata="'+metadata+'", scope="'+consentScope(cfg.issuer)+'"';
-    const token=/^Bearer ([^\s]+)$/i.exec(req.headers.authorization||"")?.[1];
-    if(!token){res.setHeader("WWW-Authenticate",challenge);return res.status(401).end();}
-    try{
-      const {payload}=await jwtVerify(token,keys(cfg.keys),{algorithms:["RS256","ES256"],
-        issuer:cfg.issuer,audience:resource,requiredClaims:["exp","sub","iat"]});
-      if(payload.sub!==cfg.subject || (payload.client_id??payload.azp)!==cfg.client ||
-        !grantsHubRead(payload,cfg.issuer))return res.status(403).end();
-    }catch{res.setHeader("WWW-Authenticate",challenge);return res.status(401).end();}
-    if(req.method!=="POST"){res.setHeader("Allow","POST");return res.status(405).end();}
-    const server=makeServer(env,upstream);
-    const transport=new StreamableHTTPServerTransport({sessionIdGenerator:undefined,enableJsonResponse:true});
-    try{
+    let resUrl;
+    let origins;
+    try {
+      resUrl = resourceUrl(env);
+      origins = allowedOrigins(env);
+      cfg = authConfig(env);
+    } catch {
+      return res.status(503).json({error: "oauth_not_configured"});
+    }
+
+    const origin = req.headers.origin;
+    if (origin) {
+      if (!origins.has(origin)) return res.status(403).end();
+      res.setHeader("Access-Control-Allow-Origin", origin);
+      res.setHeader("Vary", "Origin");
+      res.setHeader("Access-Control-Expose-Headers", "WWW-Authenticate");
+    }
+
+    if (req.method === "OPTIONS") {
+      res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
+      res.setHeader(
+        "Access-Control-Allow-Headers",
+        "Authorization, Content-Type, Accept, MCP-Protocol-Version",
+      );
+      return res.status(204).end();
+    }
+
+    const meta = metadataUrl(resUrl);
+    const reqScope = consentScope(cfg.issuer);
+    const challenge = `Bearer resource_metadata="${meta}", scope="${reqScope}"`;
+    const token = /^Bearer ([^\s]+)$/i.exec(req.headers.authorization || "")?.[1];
+    if (!token) {
+      res.setHeader("WWW-Authenticate", challenge);
+      return res.status(401).end();
+    }
+
+    let payload;
+    try {
+      ({payload} = await jwtVerify(token, keys(cfg.keys), {
+        algorithms: ["RS256", "ES256"],
+        issuer: cfg.issuer,
+        audience: resUrl,
+        requiredClaims: ["exp", "sub", "iat"],
+      }));
+    } catch {
+      res.setHeader("WWW-Authenticate", challenge);
+      return res.status(401).end();
+    }
+
+    const clientId = payload.client_id ?? payload.azp;
+    if (!cfg.subjects.has(payload.sub) || !cfg.clients.has(clientId)) {
+      return res.status(403).end();
+    }
+    if (!grantsHubRead(payload, cfg.issuer)) {
+      res.setHeader(
+        "WWW-Authenticate",
+        `Bearer error="insufficient_scope", resource_metadata="${meta}", scope="${reqScope}"`,
+      );
+      return res.status(403).end();
+    }
+
+    if (req.method !== "POST") {
+      res.setHeader("Allow", "POST, OPTIONS");
+      return res.status(405).end();
+    }
+
+    const server = makeServer(env, upstream);
+    const transport = new StreamableHTTPServerTransport({
+      sessionIdGenerator: undefined,
+      enableJsonResponse: true,
+    });
+    try {
       await server.connect(transport);
-      await transport.handleRequest(req,res,req.body);
-    }finally{await server.close();}
+      await transport.handleRequest(req, res, req.body);
+    } catch {
+      if (!res.headersSent) {
+        res.status(500).json({
+          jsonrpc: "2.0",
+          error: {code: -32603, message: "Internal MCP server error"},
+          id: null,
+        });
+      }
+    } finally {
+      await Promise.allSettled([transport.close(), server.close()]);
+    }
   };
 }
 

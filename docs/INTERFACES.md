@@ -16,7 +16,9 @@ Send an `Authorization: Bearer` header on every request. JSON writes use a fixed
 | GET prefix/jobs | reader, founder | Last 100 events with status, worker, attempts, expiry and proposal details |
 | POST prefix/jobs/{event}/review | founder | decision equal to accepted or rejected, once only |
 | POST prefix/jobs/{event}/retry | founder | Empty request. Requeue an exhausted job. |
-| GET prefix/context?q=term | reader, founder | Relevant source locations, linked resources, observed changes, freshness, accepted inferences |
+| GET prefix/context?q=term | reader, founder | Multi-term ranked search (optional `limit=1..25`, `kind`, `authority`) returning relevant source locations, linked resources, observed changes, freshness, accepted inferences |
+| GET prefix/resources/{id} | reader, founder | Single resource detail with all incoming/outgoing links, recent changes, and accepted inferences |
+| GET prefix/map | reader, founder | Full project resource graph (`nodes`, `links`, recent `events`) in one transaction |
 | GET prefix/audit | founder | Last 100 project audit records |
 
 Supported event kinds are `file.changed`, `document.changed`, and `commit.changed`. Registered resources are append-only in this version. Repeated event delivery with the same identity/key and identical content returns the original event ID. Conflicting reuse returns 409. Missing credentials return 401, permission failures 403, invalid fields 422, excessive body sizes 413 and rate limits 429. A valid credential is limited to 120 requests per rolling minute per process.
@@ -72,7 +74,14 @@ The hook hashes mapped regular files up to 4 MB and sends IDs and hash only. Git
 
 ## MCP
 
-Run `python -m hub.mcp_server` from the trusted Hub checkout with HUB_URL, HUB_PROJECT and a distinct reader token. Configure a stdio-capable client with a launcher that changes into that checkout and executes its absolute venv Python path. In Claude Code, register the launcher using `claude mcp add --transport stdio vanillate-hub -- /absolute/path/to/hub-mcp-launcher`. Keep credentials in the client environment. The client starts the subprocess; there is no public MCP port. The SDK negotiates the protocol. Tools are `list_projects()` and `get_project_context(query)`. Resource and prompt capabilities are outside this slice. HTTP context is also available to clients without MCP.
+Run `python -m hub.mcp_server` from the trusted Hub checkout with `HUB_URL`, `HUB_PROJECT` (optional if passing `project` per call), and a distinct reader token (`HUB_TOKEN`). Optional `HUB_TIMEOUT` configures the HTTP timeout in seconds (1–60, default 10). Configure a stdio-capable client with a launcher that changes into that checkout and executes its absolute venv Python path. In Claude Code, register the launcher using `claude mcp add --transport stdio vanillate-hub -- /absolute/path/to/hub-mcp-launcher`. Keep credentials in the client environment. The client starts the subprocess; there is no public MCP port. The SDK negotiates the protocol.
+
+All MCP tools are read-only and annotated with `readOnlyHint=true`:
+- **Tools:** `list_projects()`, `get_project_context(query, project?, limit?, kind?, authority?)`, `get_project_map(project?, kind?, changed_only?)`, `get_resource(resource_id, project?)`, `list_recent_jobs(project?, status?, limit?)`, `get_hub_status()`, and `check_git_drift(project?)`.
+- **Resources:** `vanillate://status`, `vanillate://projects`, `vanillate://projects/{project}/map`, and `vanillate://projects/{project}/jobs`.
+- **Prompts:** `project_briefing(project?, focus?)` and `impact_review(area, project?)`.
+
+HTTP context is also available to clients without MCP.
 
 ## Computer availability
 

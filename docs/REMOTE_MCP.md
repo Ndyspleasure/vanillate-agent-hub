@@ -10,14 +10,28 @@
 |---|---|
 | MCP_OAUTH_ISSUER | Identifier issuer HTTPS persis, termasuk trailing slash jika ada |
 | MCP_OAUTH_JWKS | URL HTTPS public signing keys yang dipublikasikan issuer |
-| MCP_ALLOWED_SUBJECT | sub akun Founder pada issuer tersebut |
+| MCP_ALLOWED_SUBJECT | `sub` akun Founder pada issuer tersebut (mendukung daftar dipisah koma) |
 | MCP_CLAUDE_CLIENT_ID | ID aplikasi OAuth yang dipakai Claude |
+| MCP_ALLOWED_CLIENT_IDS | *(Opsional)* ID klien OAuth tambahan yang disetujui, dipisah koma |
+| MCP_ALLOWED_ORIGINS | *(Opsional)* Origin HTTPS tambahan untuk CORS/browser MCP clients, dipisah koma |
+| MCP_RESOURCE_URL | *(Opsional)* Override URL resource (bawaan `https://mcp.vanillate.id/mcp`) |
 | HUB_BRIDGE_ORIGIN | Origin HTTPS gateway privat yang menerima permintaan dari Vercel |
+| HUB_BRIDGE_TIMEOUT_MS | *(Opsional)* Timeout panggilan bridge dalam ms (`1000`–`25000`, bawaan `8000`) |
 | HUB_BOT_READER, HUB_WEB_READER | Dua token Reader Hub terpisah, masing-masing dengan scope proyek terkait |
+| HUB_ECOSYSTEM_READER | *(Opsional)* Token Reader untuk `vanillate-ecosystem`; otomatis mengaktifkan proyek tersebut di MCP bila diisi |
+| HUB_STATUS_TOKEN | *(Opsional)* Token Reader khusus untuk probe `GET /api/computer-status` (fallback ke token Reader proyek pertama bila kosong) |
 
-Hanya izinkan GET pada /projects/vanillate-bot/context dan /projects/vanillate-web/context melalui gateway yang telah disetujui. Komputer memulai tunnel keluar. Langkah konfigurasi PC perlu dilakukan pada komputer Founder. Gunakan pengaturan Environment Variables untuk nilai rahasia dan redeploy setelah konfigurasi. Token OAuth Claude berakhir di MCP; panggilan ke PC memakai token Reader masing-masing. list_projects mengembalikan daftar statis dua proyek; get_project_context mengambil hasil live dan mengembalikan error jika PC terputus. Akses fallback Git tetap melalui konektor GitHub resmi.
+Rute minimum bridge adalah `GET /projects/{project}/context`. Untuk memanfaatkan fitur penuh Remote MCP v2.0, izinkan pula rute baca berikut pada gateway yang disetujui: `GET /projects/{project}/map`, `GET /projects/{project}/resources/{id}`, `GET /projects/{project}/jobs`, dan `GET /api/computer-status`. Jika rute `/resources/{id}` belum dibuka di bridge, tool `get_resource` otomatis fallback ke `/context`. Komputer memulai tunnel keluar. Langkah konfigurasi PC perlu dilakukan pada komputer Founder. Gunakan pengaturan Environment Variables untuk nilai rahasia dan redeploy setelah konfigurasi. Token OAuth berakhir di MCP; panggilan ke PC memakai token Reader masing-masing.
 
-**Verifikasi.** Jalankan npm ci dan npm test dari remote-mcp. Setelah deployment, uji discovery dan respons 401 dari jaringan eksternal, lanjutkan login Claude lalu panggil get_project_context untuk setiap proyek. Aktifkan konektor untuk penggunaan rutin setelah tes live berhasil.
+**Kapabilitas Remote MCP v2.0 (read-only):**
+- **Tools:** `list_projects`, `get_project_context`, `get_project_map`, `get_resource`, `list_recent_jobs`, dan `get_hub_status` (semua mengembalikan kode error terstruktur tanpa membocorkan kredensial bila PC offline atau rute belum dibuka).
+- **Resources:** `vanillate://projects`, `vanillate://status`, dan `vanillate://projects/{project}/map`.
+- **Prompts:** `project_briefing` dan `impact_review`.
+- **Discovery & Health:** `/.well-known/oauth-protected-resource/mcp` dan `/.well-known/oauth-protected-resource` (dengan header CORS & `OPTIONS`), serta `/health` (status konfigurasi non-rahasia).
+
+Akses fallback Git tetap melalui konektor GitHub resmi.
+
+**Verifikasi.** Jalankan `npm ci` dan `npm test` dari `remote-mcp`. Setelah deployment, uji `/health`, discovery `/.well-known/oauth-protected-resource/mcp`, dan respons `401` dari jaringan eksternal, lanjutkan login OAuth lalu panggil `get_hub_status` dan `get_project_context` untuk setiap proyek. Aktifkan konektor untuk penggunaan rutin setelah tes live berhasil.
 
 ## Supabase CMS yang disetujui Founder
 

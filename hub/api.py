@@ -13,7 +13,7 @@ from fastapi.responses import JSONResponse, RedirectResponse, StreamingResponse
 
 from . import dashboard, sessions, watch
 
-from .models import Event, Id, Link, Project, Resource, Result, Review
+from .models import Authority, Event, Id, Link, Project, Resource, Result, Review
 from .store import audit, database, digest, initialize, now
 
 
@@ -296,48 +296,174 @@ def history(p: Id, actor=founder):
         )
 
 
+def _rank_resources(
+    candidates: list[dict],
+    query: str,
+    limit: int = 5,
+    kind: str | None = None,
+    authority: str | None = None,
+) -> list[dict]:
+    phrase = " ".join(query.casefold().split())
+    terms = list(dict.fromkeys(phrase.split()))
+    if not terms:
+        return []
+    full_matches: list[tuple[int, str, dict]] = []
+    partial_matches: list[tuple[int, int, str, dict]] = []
+    for item in candidates:
+        if kind and item.get("kind") != kind:
+            continue
+        if authority and item.get("authority") != authority:
+            continue
+        rid = str(item.get("id", "")).casefold()
+        name = str(item.get("name", "")).casefold()
+        locator = str(item.get("locator", "")).casefold()
+        summary = str(item.get("summary", "")).casefold()
+        source = str(item.get("source", "")).casefold()
+        rkind = str(item.get("kind", "")).casefold()
+        rauth = str(item.get("authority", "")).casefold()
+        haystack = f"{rid} {name} {locator} {summary} {source} {rkind} {rauth}"
+        matched = [term for term in terms if term in haystack]
+        if not matched:
+            continue
+        score = 0
+        if rid == phrase:
+            score += 120
+        if name == phrase:
+            score += 90
+        if phrase in rid or phrase in name or phrase in locator:
+            score += 50
+        elif phrase in summary or phrase in source:
+            score += 30
+        for term in matched:
+            if term in rid:
+                score += 16
+            if term in name:
+                score += 12
+            if term in locator:
+                score += 10
+            if term in summary:
+                score += 6
+            if term in source or term in rkind or term in rauth:
+                score += 4
+        if len(matched) == len(terms):
+            full_matches.append((-score, rid, item))
+        else:
+            partial_matches.append((-len(matched), -score, rid, item))
+    if full_matches:
+        full_matches.sort(key=lambda entry: (entry[0], entry[1]))
+        return [entry[2] for entry in full_matches[:limit]]
+    if len(terms) > 1 and partial_matches:
+        partial_matches.sort(key=lambda entry: (entry[0], entry[1], entry[2]))
+        return [entry[3] for entry in partial_matches[:limit]]
+    return []
+
+
+def _hydrate_resource(
+    db,
+    p: str,
+    fact: dict,
+    *,
+    change_limit: int = 2,
+    link_limit: int = 5,
+    inference_limit: int = 2,
+    include_direction: bool = False,
+) -> dict:
+    key = (p, fact["id"])
+    fact["changes"] = rows(
+        db,
+        """SELECT id,kind,version,observed,actor FROM events
+                            WHERE project=? AND resource=? ORDER BY id DESC LIMIT ?""",
+        (*key, change_limit),
+    )
+    fact["freshness"] = "needs_review" if fact["changes"] else "as_registered"
+    fact["validation"] = "observed"
+    if include_direction:
+        fact["links"] = rows(
+            db,
+            """SELECT l.kind,l.origin,l.target,
+                             CASE WHEN l.origin=? THEN 'outgoing' ELSE 'incoming' END AS direction,
+                             r.id AS related_id,r.name AS related_name,r.locator AS related_locator,
+                             s.locator AS evidence,l.observed
+                             FROM links l JOIN resources s
+                             ON s.project=l.project AND s.id=l.evidence JOIN resources r
+                             ON r.project=l.project AND r.id=CASE WHEN l.origin=? THEN l.target ELSE l.origin END
+                             WHERE l.project=? AND (l.origin=? OR l.target=?)
+                             ORDER BY l.origin,l.target,l.kind LIMIT ?""",
+            (key[1], key[1], *key, key[1], link_limit),
+        )
+    else:
+        fact["links"] = rows(
+            db,
+            """SELECT l.kind,l.origin,l.target,r.locator AS related_locator,
+                             s.locator AS evidence,l.observed FROM links l JOIN resources s
+                             ON s.project=l.project AND s.id=l.evidence JOIN resources r
+                             ON r.project=l.project AND r.id=CASE WHEN l.origin=? THEN l.target ELSE l.origin END
+                             WHERE l.project=? AND (l.origin=? OR l.target=?)
+                             ORDER BY l.origin,l.target,l.kind LIMIT ?""",
+            (key[1], *key, key[1], link_limit),
+        )
+    fact["inferences"] = rows(
+        db,
+        """SELECT event,summary,model,author,created,reviewer,reviewed,
+                               version,'inferred' AS validation,'OLLAMA_OBSERVATION' AS authority
+                               FROM proposals JOIN events ON events.id=event WHERE project=? AND resource=?
+                               AND decision='accepted' ORDER BY event DESC LIMIT ?""",
+        (*key, inference_limit),
+    )
+    return fact
+
+
 @app.get("/projects/{p}/context")
-def context(p: Id, q: str = Query(min_length=1, max_length=100), actor=read):
+def context(
+    p: Id,
+    q: str = Query(min_length=1, max_length=100),
+    limit: int = Query(default=5, ge=1, le=25),
+    kind: Id | None = None,
+    authority: Authority | None = None,
+    actor=read,
+):
+    cleaned = q.strip()
+    if not cleaned:
+        raise HTTPException(422, "Query must not be blank")
     with database() as db:
         db.execute("BEGIN")
         if not db.execute("SELECT 1 FROM projects WHERE id=?", (p,)).fetchone():
             raise HTTPException(404)
-        facts = rows(
-            db,
-            """SELECT * FROM resources WHERE project=? AND
-                     instr(lower(id||' '||name||' '||summary||' '||locator),lower(?))>0
-                     ORDER BY (lower(id)=lower(?)) DESC,id LIMIT 5""",
-            (p, q, q),
+        all_resources = rows(
+            db, "SELECT * FROM resources WHERE project=? ORDER BY id", (p,)
+        )
+        facts = _rank_resources(
+            all_resources, cleaned, limit=limit, kind=kind, authority=authority
         )
         for fact in facts:
-            key = (p, fact["id"])
-            fact["changes"] = rows(
-                db,
-                """SELECT id,kind,version,observed,actor FROM events
-                                    WHERE project=? AND resource=? ORDER BY id DESC LIMIT 2""",
-                key,
-            )
-            fact["freshness"] = "needs_review" if fact["changes"] else "as_registered"
-            fact["validation"] = "observed"
-            fact["links"] = rows(
-                db,
-                """SELECT l.kind,l.origin,l.target,r.locator AS related_locator,
-                                 s.locator AS evidence,l.observed FROM links l JOIN resources s
-                                 ON s.project=l.project AND s.id=l.evidence JOIN resources r
-                                 ON r.project=l.project AND r.id=CASE WHEN l.origin=? THEN l.target ELSE l.origin END
-                                 WHERE l.project=? AND (l.origin=? OR l.target=?)
-                                 ORDER BY l.origin,l.target,l.kind LIMIT 5""",
-                (key[1], *key, key[1]),
-            )
-            fact["inferences"] = rows(
-                db,
-                """SELECT event,summary,model,author,created,reviewer,reviewed,
-                                       version,'inferred' AS validation,'OLLAMA_OBSERVATION' AS authority
-                                       FROM proposals JOIN events ON events.id=event WHERE project=? AND resource=?
-                                       AND decision='accepted' ORDER BY event DESC LIMIT 2""",
-                key,
-            )
+            _hydrate_resource(db, p, fact)
     return {"project": p, "resources": facts}
+
+
+@app.get("/projects/{p}/resources/{r}")
+def resource_detail(p: Id, r: Id, actor=read):
+    with database() as db:
+        db.execute("BEGIN")
+        if not db.execute("SELECT 1 FROM projects WHERE id=?", (p,)).fetchone():
+            raise HTTPException(404)
+        row = db.execute(
+            "SELECT * FROM resources WHERE project=? AND id=?", (p, r)
+        ).fetchone()
+        if not row:
+            raise HTTPException(404)
+        fact = _hydrate_resource(
+            db,
+            p,
+            dict(row),
+            change_limit=10,
+            link_limit=50,
+            inference_limit=10,
+            include_direction=True,
+        )
+    return JSONResponse(
+        {"project": p, "resource": fact},
+        headers={"Cache-Control": "private, no-store"},
+    )
 
 
 @app.post("/projects/{p}/jobs/{event}/retry")
