@@ -1,5 +1,6 @@
 """Read-only project map and public dashboard shell."""
 
+import json
 from pathlib import Path
 
 from fastapi import HTTPException
@@ -8,20 +9,31 @@ from fastapi.responses import FileResponse, HTMLResponse
 from .store import database
 
 WEB = Path(__file__).with_name("web")
+PORTALS = Path(__file__).with_name("catalog") / "portals.json"
 ASSETS = {"/dashboard/style.css": "style.css", "/dashboard/app.js": "app.js"}
+
+
+def portals():
+    return json.loads(PORTALS.read_text(encoding="utf-8"))
 
 
 def shell():
     page = (
         (WEB / "index.html")
-        .read_text()
+        .read_text(encoding="utf-8")
         .replace('data-live="false"', 'data-live="true"')
     )
     return HTMLResponse(
         page,
         headers={
             "Cache-Control": "no-store",
+            "Content-Security-Policy": (
+                "default-src 'self'; script-src 'self'; style-src 'self'; "
+                "img-src 'self' data:; connect-src 'self'; object-src 'none'; "
+                "base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+            ),
             "Referrer-Policy": "no-referrer",
+            "X-Content-Type-Options": "nosniff",
             "X-Frame-Options": "DENY",
         },
     )

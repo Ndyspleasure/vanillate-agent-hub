@@ -1,5 +1,415 @@
 [
   {
+    "id": "vanillate-admin",
+    "name": "Main Hub Admin · CMS, Form & Login",
+    "nodes": [
+      {
+        "id": "main-admin-hub",
+        "name": "Main Hub Admin · dashboard.vanillate.id",
+        "kind": "portal",
+        "locator": "https://dashboard.vanillate.id",
+        "source": "docs/VANILLATE_MAP.md",
+        "summary": "Pusat kendali utama admin Vanillate Studio: direktori seluruh CMS, Form, Webmail, link login, dan Atlas proyek.",
+        "provider": "vercel",
+        "environment": "production",
+        "authority": "USER_DECISION"
+      },
+      {
+        "id": "cms-studio",
+        "name": "CMS Utama · vanillate.id/admin",
+        "kind": "cms",
+        "locator": "https://vanillate.id/admin/",
+        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/docs/ADMIN-CMS.md",
+        "summary": "Panel Admin & CMS utama (66 halaman): Bot Developer Panel, Konten Website, Blog, FAQ, Top Up, Wallet, After Dark, dan Partnership.",
+        "provider": "github-pages",
+        "environment": "production",
+        "authority": "APPROVED_SPECIFICATION"
+      },
+      {
+        "id": "cms-developer-panel",
+        "name": "Panel Developer Bot · /admin/developer",
+        "kind": "cms",
+        "locator": "https://vanillate.id/admin/developer",
+        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/docs/DEVELOPER-PANEL.md",
+        "summary": "Pengganti command /developer Discord untuk kontrol server, game, sosial, autoheal, broadcast, story, dan tahu bulat.",
+        "provider": "github-pages",
+        "environment": "production",
+        "authority": "APPROVED_SPECIFICATION"
+      },
+      {
+        "id": "cms-topup-wallet",
+        "name": "CMS Toko Top Up & Wallet · /admin/topup",
+        "kind": "cms",
+        "locator": "https://vanillate.id/admin/topup",
+        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/docs/TOPUP.md",
+        "summary": "Pengelolaan pesanan top up, order manual, katalog, pembayaran, voucher, flash sale, serta pencairan Vanillate Wallet (/admin/wallet).",
+        "provider": "github-pages",
+        "environment": "production",
+        "authority": "APPROVED_SPECIFICATION"
+      },
+      {
+        "id": "cms-after-dark",
+        "name": "CMS After Dark 18+ · /admin/after-dark",
+        "kind": "cms",
+        "locator": "https://vanillate.id/admin/after-dark",
+        "source": "https://github.com/Ndyspleasure/18/blob/8f953cd3ee56b137572aae654ebea66ec6a991c4/README.md",
+        "summary": "Editor tantangan game pasangan After Dark 18+ pada tabel after_dark_challenges di Supabase CMS.",
+        "provider": "github-pages",
+        "environment": "production",
+        "authority": "TECHNICAL_OBSERVATION"
+      },
+      {
+        "id": "forms-login",
+        "name": "Login Vanillate Forms · form.vanillate.id/login",
+        "kind": "login",
+        "locator": "https://form.vanillate.id/login",
+        "source": "https://github.com/Ndyspleasure/form/blob/486d29f63dd4d68b5e8c436c1744326698fcee4a/docs/SETUP.md",
+        "summary": "Halaman masuk internal Vanillate Forms memakai Better Auth (email/sandi dan reset kode tim di /lupa-sandi).",
+        "provider": "vercel",
+        "environment": "production",
+        "authority": "APPROVED_SPECIFICATION"
+      },
+      {
+        "id": "forms-admin",
+        "name": "Admin Vanillate Forms · form.vanillate.id/admin",
+        "kind": "form",
+        "locator": "https://form.vanillate.id/admin",
+        "source": "https://github.com/Ndyspleasure/form/blob/486d29f63dd4d68b5e8c436c1744326698fcee4a/CLAUDE.md",
+        "summary": "Builder formulir dan rekap survei internal per produk Vanillate (Neon Postgres). Form terbit di form.vanillate.id/f/{publicId}.",
+        "provider": "vercel",
+        "environment": "production",
+        "authority": "APPROVED_SPECIFICATION"
+      },
+      {
+        "id": "mail-inbox",
+        "name": "Vanillate Mail Inbox & Admin · inbox.vanillate.id",
+        "kind": "portal",
+        "locator": "https://inbox.vanillate.id",
+        "source": "https://github.com/Ndyspleasure/vanillate-mail/blob/a91cf216e1df83e86c087aae33db5d7c2a30f746/wrangler.jsonc",
+        "summary": "Kotak masuk webmail Stalwart dan dashboard kuota, log, template, serta kunci pengiriman email di bawah Cloudflare Access.",
+        "provider": "cloudflare",
+        "environment": "production",
+        "authority": "APPROVED_SPECIFICATION"
+      },
+      {
+        "id": "mail-api",
+        "name": "Vanillate Mail API · api.vanillate.id",
+        "kind": "service",
+        "locator": "https://api.vanillate.id/v1/health",
+        "source": "https://github.com/Ndyspleasure/vanillate-mail/blob/a91cf216e1df83e86c087aae33db5d7c2a30f746/wrangler.jsonc",
+        "summary": "Endpoint API pengiriman email transaksional Vanillate (Resend dan SMTP2GO fallback).",
+        "provider": "cloudflare",
+        "environment": "production",
+        "authority": "TECHNICAL_OBSERVATION"
+      },
+      {
+        "id": "login-discord-dashboard",
+        "name": "Login Dashboard Server Discord · /discord/dashboard",
+        "kind": "login",
+        "locator": "https://vanillate.id/discord/dashboard/",
+        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/docs/DASHBOARD-SERVER.md",
+        "summary": "Login Discord OAuth bagi pemilik/admin server Discord untuk mengatur Verification, Auto Role, Welcome, Leveling, dan Security Center (rute lama /dashboard/).",
+        "provider": "github-pages",
+        "environment": "production",
+        "authority": "APPROVED_SPECIFICATION"
+      },
+      {
+        "id": "login-partner-portal",
+        "name": "Login Portal Partner · /studio/kerja-sama/masuk",
+        "kind": "login",
+        "locator": "https://vanillate.id/studio/kerja-sama/masuk/",
+        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/docs/PARTNER-PORTAL.md",
+        "summary": "Login khusus partner untuk mencatat pesanan iklan/jasa dan memantau masa aktif layanan di /studio/kerja-sama/dashboard/ (rute lama /partnership/masuk/).",
+        "provider": "github-pages",
+        "environment": "production",
+        "authority": "APPROVED_SPECIFICATION"
+      },
+      {
+        "id": "login-blog-writer",
+        "name": "Login Portal Penulis Blog · /blog/masuk",
+        "kind": "login",
+        "locator": "https://vanillate.id/blog/masuk/",
+        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/docs/BLOG-PENULIS.md",
+        "summary": "Login Google OAuth (wajib menautkan Discord) untuk menulis dan mengajukan artikel blog menuju /blog/dashboard/.",
+        "provider": "github-pages",
+        "environment": "production",
+        "authority": "APPROVED_SPECIFICATION"
+      },
+      {
+        "id": "login-live-chat",
+        "name": "Login Live Chat Support · /chat",
+        "kind": "login",
+        "locator": "https://vanillate.id/chat/",
+        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/src/pages/chat.astro",
+        "summary": "Halaman live chat pelanggan dengan tim pengurus Vanillate menggunakan login Google.",
+        "provider": "github-pages",
+        "environment": "production",
+        "authority": "TECHNICAL_OBSERVATION"
+      },
+      {
+        "id": "login-topup-history",
+        "name": "Login Riwayat Transaksi Store · /topup/riwayat",
+        "kind": "login",
+        "locator": "https://vanillate.id/topup/riwayat/",
+        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/src/pages/topup/riwayat/index.astro",
+        "summary": "Pelacakan nomor invoice dan login Google untuk melihat riwayat pembelian serta saldo Vanillate Store.",
+        "provider": "github-pages",
+        "environment": "production",
+        "authority": "TECHNICAL_OBSERVATION"
+      },
+      {
+        "id": "login-mcp-consent",
+        "name": "Izin OAuth Remote MCP · /izin/mcpagent",
+        "kind": "login",
+        "locator": "https://vanillate.id/izin/mcpagent/",
+        "source": "docs/REMOTE_MCP.md",
+        "summary": "Halaman persetujuan OAuth khusus akun Owner CMS untuk mengizinkan konektor Claude mengakses https://mcp.vanillate.id/mcp.",
+        "provider": "github-pages",
+        "environment": "production",
+        "authority": "USER_DECISION"
+      },
+      {
+        "id": "remote-mcp",
+        "name": "Remote MCP Server · mcp.vanillate.id",
+        "kind": "service",
+        "locator": "https://mcp.vanillate.id/mcp",
+        "source": "docs/REMOTE_MCP.md",
+        "summary": "Endpoint Streamable HTTP MCP terotentikasi OAuth untuk agen AI membaca peta Vanillate.",
+        "provider": "vercel",
+        "environment": "production",
+        "authority": "USER_DECISION"
+      },
+      {
+        "id": "pcs-admin",
+        "name": "Screening Admin CMS · pcs-admin-amber.vercel.app",
+        "kind": "cms",
+        "locator": "https://pcs-admin-amber.vercel.app/login",
+        "source": "https://github.com/Ndyspleasure/personal-connection-screening/blob/f6d0ee9d54185db4de3e64cf8ed1d3d193ed87ac/README.md",
+        "summary": "CMS pengelola profil, versi kuesioner, aturan penilaian, dan kode akses Personal Connection Screening (proyek Supabase saat ini dijeda).",
+        "provider": "vercel",
+        "environment": "staging",
+        "authority": "TECHNICAL_OBSERVATION"
+      },
+      {
+        "id": "pcs-public",
+        "name": "Screening Form Publik · pcs-public.vercel.app",
+        "kind": "form",
+        "locator": "https://pcs-public.vercel.app",
+        "source": "https://github.com/Ndyspleasure/personal-connection-screening/blob/f6d0ee9d54185db4de3e64cf8ed1d3d193ed87ac/README.md",
+        "summary": "Gerbang kuesioner kandidat publik untuk Personal Connection Screening.",
+        "provider": "vercel",
+        "environment": "staging",
+        "authority": "TECHNICAL_OBSERVATION"
+      },
+      {
+        "id": "support-forms",
+        "name": "Formulir Bantuan Resmi · vanillate.id/support",
+        "kind": "form",
+        "locator": "https://vanillate.id/support/",
+        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/docs/KATEGORI-SITUS.md",
+        "summary": "Wizard formulir laporan bantuan untuk Store (/support/), Discord (/discord/bantuan/), dan Studio (/studio/bantuan/).",
+        "provider": "github-pages",
+        "environment": "production",
+        "authority": "TECHNICAL_OBSERVATION"
+      },
+      {
+        "id": "supabase-cms",
+        "name": "Supabase · CMS | VANILLATE",
+        "kind": "database",
+        "locator": "https://lvfwopnvvqncopvathop.supabase.co",
+        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/docs/ADMIN-CMS.md",
+        "summary": "Penyedia identitas dan database utama untuk Admin CMS, Main Hub Admin, Portal Partner, Penulis Blog, Live Chat, Top Up, After Dark, dan OAuth MCP.",
+        "provider": "supabase",
+        "environment": "production",
+        "authority": "USER_DECISION"
+      },
+      {
+        "id": "supabase-bot",
+        "name": "Supabase · Database Player | Vanillate.ID",
+        "kind": "database",
+        "locator": "https://ggsshrnpgnfqvlhzxnoq.supabase.co",
+        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/docs/DASHBOARD-SERVER.md",
+        "summary": "Penyedia Discord OAuth dan database sinkronisasi untuk Dashboard Server Discord serta data pemain Vanillate.ID.",
+        "provider": "supabase",
+        "environment": "production",
+        "authority": "TECHNICAL_OBSERVATION"
+      },
+      {
+        "id": "cloudflare-access",
+        "name": "Cloudflare Access · Zero Trust",
+        "kind": "service",
+        "locator": "https://shiny-dust-7e53.cloudflareaccess.com",
+        "source": "https://github.com/Ndyspleasure/vanillate-mail/blob/a91cf216e1df83e86c087aae33db5d7c2a30f746/wrangler.jsonc",
+        "summary": "Gerbang Zero Trust yang memverifikasi identitas admin sebelum membuka inbox.vanillate.id.",
+        "provider": "cloudflare",
+        "environment": "production",
+        "authority": "TECHNICAL_OBSERVATION"
+      },
+      {
+        "id": "gateway-activity-topup",
+        "name": "Gateway Activity & Top Up Relay",
+        "kind": "service",
+        "locator": "https://activity.vanillate.id/api/health",
+        "source": "https://github.com/Ndyspleasure/Vanillate.ID/blob/16e9355844a992b0377756bcc49bce605caa663d/docs/discord-activity.md",
+        "summary": "Tunnel produksi VPS untuk Discord Activity (activity.vanillate.id) dan relay pembayaran Sancay/iPaymu (topup-relay.vanillate.id).",
+        "provider": "cloudflare",
+        "environment": "production",
+        "authority": "TECHNICAL_OBSERVATION"
+      },
+      {
+        "id": "web-apps-suite",
+        "name": "Aplikasi Web Publik Vanillate",
+        "kind": "portal",
+        "locator": "https://vanillate.id/studio/produk/",
+        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/src/data/synced/products.json",
+        "summary": "Katalog aplikasi web Vanillate: Science (science.vanillate.id), Convert (convert.vanillate.id), Hand Sign (handsign.vanillate.id), Play, Personal Site, Music, dan HTML2MP4.",
+        "provider": "vercel",
+        "environment": "production",
+        "authority": "TECHNICAL_OBSERVATION"
+      }
+    ],
+    "links": [
+      {
+        "origin": "main-admin-hub",
+        "target": "supabase-cms",
+        "kind": "authenticates_with",
+        "evidence": "supabase-cms"
+      },
+      {
+        "origin": "main-admin-hub",
+        "target": "cms-studio",
+        "kind": "launches",
+        "evidence": "main-admin-hub"
+      },
+      {
+        "origin": "main-admin-hub",
+        "target": "forms-admin",
+        "kind": "launches",
+        "evidence": "main-admin-hub"
+      },
+      {
+        "origin": "main-admin-hub",
+        "target": "mail-inbox",
+        "kind": "launches",
+        "evidence": "main-admin-hub"
+      },
+      {
+        "origin": "main-admin-hub",
+        "target": "remote-mcp",
+        "kind": "monitors",
+        "evidence": "remote-mcp"
+      },
+      {
+        "origin": "cms-studio",
+        "target": "supabase-cms",
+        "kind": "authenticates_with",
+        "evidence": "cms-studio"
+      },
+      {
+        "origin": "cms-studio",
+        "target": "cms-developer-panel",
+        "kind": "contains",
+        "evidence": "cms-developer-panel"
+      },
+      {
+        "origin": "cms-studio",
+        "target": "cms-topup-wallet",
+        "kind": "contains",
+        "evidence": "cms-topup-wallet"
+      },
+      {
+        "origin": "cms-studio",
+        "target": "cms-after-dark",
+        "kind": "contains",
+        "evidence": "cms-after-dark"
+      },
+      {
+        "origin": "forms-admin",
+        "target": "forms-login",
+        "kind": "gated_by",
+        "evidence": "forms-login"
+      },
+      {
+        "origin": "mail-inbox",
+        "target": "cloudflare-access",
+        "kind": "authenticates_with",
+        "evidence": "cloudflare-access"
+      },
+      {
+        "origin": "mail-inbox",
+        "target": "mail-api",
+        "kind": "manages",
+        "evidence": "mail-inbox"
+      },
+      {
+        "origin": "login-discord-dashboard",
+        "target": "supabase-bot",
+        "kind": "authenticates_with",
+        "evidence": "login-discord-dashboard"
+      },
+      {
+        "origin": "login-partner-portal",
+        "target": "supabase-cms",
+        "kind": "authenticates_with",
+        "evidence": "login-partner-portal"
+      },
+      {
+        "origin": "login-blog-writer",
+        "target": "supabase-cms",
+        "kind": "authenticates_with",
+        "evidence": "login-blog-writer"
+      },
+      {
+        "origin": "login-live-chat",
+        "target": "supabase-cms",
+        "kind": "authenticates_with",
+        "evidence": "login-live-chat"
+      },
+      {
+        "origin": "login-topup-history",
+        "target": "supabase-cms",
+        "kind": "authenticates_with",
+        "evidence": "login-topup-history"
+      },
+      {
+        "origin": "remote-mcp",
+        "target": "login-mcp-consent",
+        "kind": "authorized_via",
+        "evidence": "login-mcp-consent"
+      },
+      {
+        "origin": "login-mcp-consent",
+        "target": "supabase-cms",
+        "kind": "authenticates_with",
+        "evidence": "login-mcp-consent"
+      },
+      {
+        "origin": "pcs-admin",
+        "target": "pcs-public",
+        "kind": "manages",
+        "evidence": "pcs-admin"
+      },
+      {
+        "origin": "cms-topup-wallet",
+        "target": "gateway-activity-topup",
+        "kind": "relays_via",
+        "evidence": "cms-topup-wallet"
+      },
+      {
+        "origin": "cms-studio",
+        "target": "support-forms",
+        "kind": "configures",
+        "evidence": "support-forms"
+      },
+      {
+        "origin": "cms-studio",
+        "target": "web-apps-suite",
+        "kind": "publishes_catalog",
+        "evidence": "web-apps-suite"
+      }
+    ]
+  },
+  {
     "id": "vanillate-ecosystem",
     "name": "Ekosistem Vanillate",
     "nodes": [
@@ -8,7 +418,7 @@
         "name": "Bot utama · Vanillate.ID",
         "kind": "repository",
         "locator": "https://github.com/Ndyspleasure/Vanillate.ID",
-        "source": "https://github.com/Ndyspleasure/Vanillate.ID/blob/f8fe82ae93910605bfd65c9d46d23cf2791bc493/package.json",
+        "source": "https://github.com/Ndyspleasure/Vanillate.ID/blob/16e9355844a992b0377756bcc49bce605caa663d/package.json",
         "summary": "Bot Discord utama untuk game, sosial, dan konfigurasi server.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -17,7 +427,7 @@
         "name": "Website · vanillate.id",
         "kind": "repository",
         "locator": "https://github.com/Ndyspleasure/vanillate-website",
-        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/README.md",
+        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/README.md",
         "summary": "Website utama Vanillate Studio, termasuk produk, CMS, dan dashboard server Discord.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -26,7 +436,7 @@
         "name": "Aset media",
         "kind": "repository",
         "locator": "https://github.com/Ndyspleasure/database-media-web",
-        "source": "https://github.com/Ndyspleasure/database-media-web/blob/6d0593b1aa7d9864994cdc9b1649b12b7d6164b0/README.md",
+        "source": "https://github.com/Ndyspleasure/database-media-web/blob/2b25e987a005c3ceac86cdc0344bb968e7fc7201/README.md",
         "summary": "Repositori aset GIF dan gambar untuk proyek Vanillate.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -43,8 +453,8 @@
         "id": "guild",
         "name": "Dashboard Discord",
         "kind": "document",
-        "locator": "https://github.com/Ndyspleasure/vanillate-website/blob/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/docs/DASHBOARD-SERVER.md",
-        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/docs/DASHBOARD-SERVER.md",
+        "locator": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/docs/DASHBOARD-SERVER.md",
+        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/docs/DASHBOARD-SERVER.md",
         "summary": "Admin mengatur server di website. Bot menjalankan konfigurasi.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -52,8 +462,8 @@
         "id": "cms",
         "name": "CMS baca data bot",
         "kind": "document",
-        "locator": "https://github.com/Ndyspleasure/vanillate-website/blob/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/docs/CMS-BACA-DATABASE-BOT.md",
-        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/docs/CMS-BACA-DATABASE-BOT.md",
+        "locator": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/docs/CMS-BACA-DATABASE-BOT.md",
+        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/docs/CMS-BACA-DATABASE-BOT.md",
         "summary": "CMS mengambil ringkasan Game, Sosial, dan Server Hub sesuai permintaan.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -61,8 +471,8 @@
         "id": "story",
         "name": "Media Vanillate Story",
         "kind": "component",
-        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/blob/f8fe82ae93910605bfd65c9d46d23cf2791bc493/src/game/story/media.js",
-        "source": "https://github.com/Ndyspleasure/Vanillate.ID/blob/f8fe82ae93910605bfd65c9d46d23cf2791bc493/src/game/story/media.js",
+        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/blob/16e9355844a992b0377756bcc49bce605caa663d/src/game/story/media.js",
+        "source": "https://github.com/Ndyspleasure/Vanillate.ID/blob/16e9355844a992b0377756bcc49bce605caa663d/src/game/story/media.js",
         "summary": "URL bawaan aset cerita mengikat versi repo media lewat SHA.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -70,8 +480,8 @@
         "id": "social",
         "name": "Social Hub → Match",
         "kind": "component",
-        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/blob/f8fe82ae93910605bfd65c9d46d23cf2791bc493/src/social/hub/views.js",
-        "source": "https://github.com/Ndyspleasure/Vanillate.ID/blob/f8fe82ae93910605bfd65c9d46d23cf2791bc493/src/social/hub/views.js",
+        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/blob/16e9355844a992b0377756bcc49bce605caa663d/src/social/hub/views.js",
+        "source": "https://github.com/Ndyspleasure/Vanillate.ID/blob/16e9355844a992b0377756bcc49bce605caa663d/src/social/hub/views.js",
         "summary": "Social Hub menautkan pemasangan Match. Match menangani percakapan DM.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -88,9 +498,45 @@
         "id": "assets",
         "name": "Koleksi gambar cerita",
         "kind": "component",
-        "locator": "https://github.com/Ndyspleasure/database-media-web/tree/6d0593b1aa7d9864994cdc9b1649b12b7d6164b0/story-media",
-        "source": "https://github.com/Ndyspleasure/database-media-web/tree/6d0593b1aa7d9864994cdc9b1649b12b7d6164b0/story-media",
+        "locator": "https://github.com/Ndyspleasure/database-media-web/tree/2b25e987a005c3ceac86cdc0344bb968e7fc7201/story-media",
+        "source": "https://github.com/Ndyspleasure/database-media-web/tree/2b25e987a005c3ceac86cdc0344bb968e7fc7201/story-media",
         "summary": "Direktori aset cerita di branch main repo media.",
+        "authority": "TECHNICAL_OBSERVATION"
+      },
+      {
+        "id": "hub",
+        "name": "Agent Hub & Main Admin Hub",
+        "kind": "repository",
+        "locator": "https://github.com/Ndyspleasure/vanillate-agent-hub",
+        "source": "README.md",
+        "summary": "Pusat indeks proyek, Remote MCP, Customer Service AI, dan Main Hub Admin di dashboard.vanillate.id.",
+        "authority": "TECHNICAL_OBSERVATION"
+      },
+      {
+        "id": "forms",
+        "name": "Vanillate Forms · form.vanillate.id",
+        "kind": "repository",
+        "locator": "https://github.com/Ndyspleasure/form",
+        "source": "https://github.com/Ndyspleasure/form/blob/486d29f63dd4d68b5e8c436c1744326698fcee4a/CLAUDE.md",
+        "summary": "Platform formulir dan survei internal Vanillate di form.vanillate.id dengan login Better Auth.",
+        "authority": "TECHNICAL_OBSERVATION"
+      },
+      {
+        "id": "mail",
+        "name": "Vanillate Mail · inbox.vanillate.id",
+        "kind": "repository",
+        "locator": "https://github.com/Ndyspleasure/vanillate-mail",
+        "source": "https://github.com/Ndyspleasure/vanillate-mail/blob/a91cf216e1df83e86c087aae33db5d7c2a30f746/wrangler.jsonc",
+        "summary": "Layanan webmail dan API email transaksional di inbox.vanillate.id serta api.vanillate.id.",
+        "authority": "TECHNICAL_OBSERVATION"
+      },
+      {
+        "id": "after-dark",
+        "name": "After Dark 18+",
+        "kind": "repository",
+        "locator": "https://github.com/Ndyspleasure/18",
+        "source": "https://github.com/Ndyspleasure/18/blob/8f953cd3ee56b137572aae654ebea66ec6a991c4/README.md",
+        "summary": "Game web pasangan 18+ yang membaca tantangan terbit dari CMS Vanillate (/admin/after-dark).",
         "authority": "TECHNICAL_OBSERVATION"
       }
     ],
@@ -154,6 +600,36 @@
         "target": "assets",
         "kind": "contains",
         "evidence": "assets"
+      },
+      {
+        "origin": "hub",
+        "target": "web",
+        "kind": "indexes",
+        "evidence": "hub"
+      },
+      {
+        "origin": "hub",
+        "target": "bot",
+        "kind": "indexes",
+        "evidence": "hub"
+      },
+      {
+        "origin": "web",
+        "target": "mail",
+        "kind": "sends_email_via",
+        "evidence": "mail"
+      },
+      {
+        "origin": "web",
+        "target": "after-dark",
+        "kind": "manages_content",
+        "evidence": "after-dark"
+      },
+      {
+        "origin": "hub",
+        "target": "forms",
+        "kind": "links_portal",
+        "evidence": "forms"
       }
     ]
   },
@@ -166,7 +642,7 @@
         "name": "Bot utama · Vanillate.ID",
         "kind": "repository",
         "locator": "https://github.com/Ndyspleasure/Vanillate.ID",
-        "source": "https://github.com/Ndyspleasure/Vanillate.ID/blob/f8fe82ae93910605bfd65c9d46d23cf2791bc493/package.json",
+        "source": "https://github.com/Ndyspleasure/Vanillate.ID/blob/16e9355844a992b0377756bcc49bce605caa663d/package.json",
         "summary": "Bot Discord utama untuk game, sosial, dan konfigurasi server.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -174,8 +650,8 @@
         "id": "src-game",
         "name": "Game Hub",
         "kind": "component",
-        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/tree/f8fe82ae93910605bfd65c9d46d23cf2791bc493/src/game",
-        "source": "https://github.com/Ndyspleasure/Vanillate.ID/tree/f8fe82ae93910605bfd65c9d46d23cf2791bc493/src/game",
+        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/tree/16e9355844a992b0377756bcc49bce605caa663d/src/game",
+        "source": "https://github.com/Ndyspleasure/Vanillate.ID/tree/16e9355844a992b0377756bcc49bce605caa663d/src/game",
         "summary": "Sistem game dan aturan cooldown.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -183,8 +659,8 @@
         "id": "docs-GAME_ARCHITECTURE.md",
         "name": "GAME_ARCHITECTURE.md",
         "kind": "document",
-        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/blob/f8fe82ae93910605bfd65c9d46d23cf2791bc493/docs/GAME_ARCHITECTURE.md",
-        "source": "https://github.com/Ndyspleasure/Vanillate.ID/blob/f8fe82ae93910605bfd65c9d46d23cf2791bc493/docs/GAME_ARCHITECTURE.md",
+        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/blob/16e9355844a992b0377756bcc49bce605caa663d/docs/GAME_ARCHITECTURE.md",
+        "source": "https://github.com/Ndyspleasure/Vanillate.ID/blob/16e9355844a992b0377756bcc49bce605caa663d/docs/GAME_ARCHITECTURE.md",
         "summary": "Rujukan Game Hub pada revisi yang dipetakan.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -192,8 +668,8 @@
         "id": "test-gameCooldown.test.js",
         "name": "gameCooldown.test.js",
         "kind": "test",
-        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/blob/f8fe82ae93910605bfd65c9d46d23cf2791bc493/test/gameCooldown.test.js",
-        "source": "https://github.com/Ndyspleasure/Vanillate.ID/blob/f8fe82ae93910605bfd65c9d46d23cf2791bc493/test/gameCooldown.test.js",
+        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/blob/16e9355844a992b0377756bcc49bce605caa663d/test/gameCooldown.test.js",
+        "source": "https://github.com/Ndyspleasure/Vanillate.ID/blob/16e9355844a992b0377756bcc49bce605caa663d/test/gameCooldown.test.js",
         "summary": "Rujukan Game Hub pada revisi yang dipetakan.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -201,8 +677,8 @@
         "id": "src-game-vdungeon",
         "name": "Vanillate Dungeon",
         "kind": "component",
-        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/tree/f8fe82ae93910605bfd65c9d46d23cf2791bc493/src/game/vdungeon",
-        "source": "https://github.com/Ndyspleasure/Vanillate.ID/tree/f8fe82ae93910605bfd65c9d46d23cf2791bc493/src/game/vdungeon",
+        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/tree/16e9355844a992b0377756bcc49bce605caa663d/src/game/vdungeon",
+        "source": "https://github.com/Ndyspleasure/Vanillate.ID/tree/16e9355844a992b0377756bcc49bce605caa663d/src/game/vdungeon",
         "summary": "Definisi konten, combat, loot, party dan penyimpanan dungeon.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -210,8 +686,8 @@
         "id": "docs-vanillate-dungeon-teknis.md",
         "name": "vanillate-dungeon-teknis.md",
         "kind": "document",
-        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/blob/f8fe82ae93910605bfd65c9d46d23cf2791bc493/docs/vanillate-dungeon-teknis.md",
-        "source": "https://github.com/Ndyspleasure/Vanillate.ID/blob/f8fe82ae93910605bfd65c9d46d23cf2791bc493/docs/vanillate-dungeon-teknis.md",
+        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/blob/16e9355844a992b0377756bcc49bce605caa663d/docs/vanillate-dungeon-teknis.md",
+        "source": "https://github.com/Ndyspleasure/Vanillate.ID/blob/16e9355844a992b0377756bcc49bce605caa663d/docs/vanillate-dungeon-teknis.md",
         "summary": "Rujukan Vanillate Dungeon pada revisi yang dipetakan.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -219,8 +695,8 @@
         "id": "test-vdungeonCombat.test.js",
         "name": "vdungeonCombat.test.js",
         "kind": "test",
-        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/blob/f8fe82ae93910605bfd65c9d46d23cf2791bc493/test/vdungeonCombat.test.js",
-        "source": "https://github.com/Ndyspleasure/Vanillate.ID/blob/f8fe82ae93910605bfd65c9d46d23cf2791bc493/test/vdungeonCombat.test.js",
+        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/blob/16e9355844a992b0377756bcc49bce605caa663d/test/vdungeonCombat.test.js",
+        "source": "https://github.com/Ndyspleasure/Vanillate.ID/blob/16e9355844a992b0377756bcc49bce605caa663d/test/vdungeonCombat.test.js",
         "summary": "Rujukan Vanillate Dungeon pada revisi yang dipetakan.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -228,8 +704,8 @@
         "id": "src-game-story",
         "name": "Vanillate Story",
         "kind": "component",
-        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/tree/f8fe82ae93910605bfd65c9d46d23cf2791bc493/src/game/story",
-        "source": "https://github.com/Ndyspleasure/Vanillate.ID/tree/f8fe82ae93910605bfd65c9d46d23cf2791bc493/src/game/story",
+        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/tree/16e9355844a992b0377756bcc49bce605caa663d/src/game/story",
+        "source": "https://github.com/Ndyspleasure/Vanillate.ID/tree/16e9355844a992b0377756bcc49bce605caa663d/src/game/story",
         "summary": "Konten naratif dan resolusi URL aset cerita.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -237,8 +713,8 @@
         "id": "docs-story.md",
         "name": "story.md",
         "kind": "document",
-        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/blob/f8fe82ae93910605bfd65c9d46d23cf2791bc493/docs/story.md",
-        "source": "https://github.com/Ndyspleasure/Vanillate.ID/blob/f8fe82ae93910605bfd65c9d46d23cf2791bc493/docs/story.md",
+        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/blob/16e9355844a992b0377756bcc49bce605caa663d/docs/story.md",
+        "source": "https://github.com/Ndyspleasure/Vanillate.ID/blob/16e9355844a992b0377756bcc49bce605caa663d/docs/story.md",
         "summary": "Rujukan Vanillate Story pada revisi yang dipetakan.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -246,8 +722,8 @@
         "id": "src-game-story-media.js",
         "name": "media.js",
         "kind": "file",
-        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/blob/f8fe82ae93910605bfd65c9d46d23cf2791bc493/src/game/story/media.js",
-        "source": "https://github.com/Ndyspleasure/Vanillate.ID/blob/f8fe82ae93910605bfd65c9d46d23cf2791bc493/src/game/story/media.js",
+        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/blob/16e9355844a992b0377756bcc49bce605caa663d/src/game/story/media.js",
+        "source": "https://github.com/Ndyspleasure/Vanillate.ID/blob/16e9355844a992b0377756bcc49bce605caa663d/src/game/story/media.js",
         "summary": "Rujukan Vanillate Story pada revisi yang dipetakan.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -255,8 +731,8 @@
         "id": "src-dashboard",
         "name": "Dashboard server",
         "kind": "component",
-        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/tree/f8fe82ae93910605bfd65c9d46d23cf2791bc493/src/dashboard",
-        "source": "https://github.com/Ndyspleasure/Vanillate.ID/tree/f8fe82ae93910605bfd65c9d46d23cf2791bc493/src/dashboard",
+        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/tree/16e9355844a992b0377756bcc49bce605caa663d/src/dashboard",
+        "source": "https://github.com/Ndyspleasure/Vanillate.ID/tree/16e9355844a992b0377756bcc49bce605caa663d/src/dashboard",
         "summary": "Eksekusi konfigurasi server dan sinkronisasi dengan dashboard website.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -264,8 +740,8 @@
         "id": "docs-dashboard-sync.md",
         "name": "dashboard-sync.md",
         "kind": "document",
-        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/blob/f8fe82ae93910605bfd65c9d46d23cf2791bc493/docs/dashboard-sync.md",
-        "source": "https://github.com/Ndyspleasure/Vanillate.ID/blob/f8fe82ae93910605bfd65c9d46d23cf2791bc493/docs/dashboard-sync.md",
+        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/blob/16e9355844a992b0377756bcc49bce605caa663d/docs/dashboard-sync.md",
+        "source": "https://github.com/Ndyspleasure/Vanillate.ID/blob/16e9355844a992b0377756bcc49bce605caa663d/docs/dashboard-sync.md",
         "summary": "Rujukan Dashboard server pada revisi yang dipetakan.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -273,8 +749,8 @@
         "id": "test-dashboardSync.test.js",
         "name": "dashboardSync.test.js",
         "kind": "test",
-        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/blob/f8fe82ae93910605bfd65c9d46d23cf2791bc493/test/dashboardSync.test.js",
-        "source": "https://github.com/Ndyspleasure/Vanillate.ID/blob/f8fe82ae93910605bfd65c9d46d23cf2791bc493/test/dashboardSync.test.js",
+        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/blob/16e9355844a992b0377756bcc49bce605caa663d/test/dashboardSync.test.js",
+        "source": "https://github.com/Ndyspleasure/Vanillate.ID/blob/16e9355844a992b0377756bcc49bce605caa663d/test/dashboardSync.test.js",
         "summary": "Rujukan Dashboard server pada revisi yang dipetakan.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -282,8 +758,8 @@
         "id": "src-cms",
         "name": "CMS bot",
         "kind": "component",
-        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/tree/f8fe82ae93910605bfd65c9d46d23cf2791bc493/src/cms",
-        "source": "https://github.com/Ndyspleasure/Vanillate.ID/tree/f8fe82ae93910605bfd65c9d46d23cf2791bc493/src/cms",
+        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/tree/16e9355844a992b0377756bcc49bce605caa663d/src/cms",
+        "source": "https://github.com/Ndyspleasure/Vanillate.ID/tree/16e9355844a992b0377756bcc49bce605caa663d/src/cms",
         "summary": "Registry dan handler CMS serta penyusunan snapshot.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -291,8 +767,8 @@
         "id": "docs-panel-developer-cms.md",
         "name": "panel-developer-cms.md",
         "kind": "document",
-        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/blob/f8fe82ae93910605bfd65c9d46d23cf2791bc493/docs/panel-developer-cms.md",
-        "source": "https://github.com/Ndyspleasure/Vanillate.ID/blob/f8fe82ae93910605bfd65c9d46d23cf2791bc493/docs/panel-developer-cms.md",
+        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/blob/16e9355844a992b0377756bcc49bce605caa663d/docs/panel-developer-cms.md",
+        "source": "https://github.com/Ndyspleasure/Vanillate.ID/blob/16e9355844a992b0377756bcc49bce605caa663d/docs/panel-developer-cms.md",
         "summary": "Rujukan CMS bot pada revisi yang dipetakan.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -300,8 +776,8 @@
         "id": "test-cmsSnapshots.test.js",
         "name": "cmsSnapshots.test.js",
         "kind": "test",
-        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/blob/f8fe82ae93910605bfd65c9d46d23cf2791bc493/test/cmsSnapshots.test.js",
-        "source": "https://github.com/Ndyspleasure/Vanillate.ID/blob/f8fe82ae93910605bfd65c9d46d23cf2791bc493/test/cmsSnapshots.test.js",
+        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/blob/16e9355844a992b0377756bcc49bce605caa663d/test/cmsSnapshots.test.js",
+        "source": "https://github.com/Ndyspleasure/Vanillate.ID/blob/16e9355844a992b0377756bcc49bce605caa663d/test/cmsSnapshots.test.js",
         "summary": "Rujukan CMS bot pada revisi yang dipetakan.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -309,8 +785,8 @@
         "id": "src-wallet",
         "name": "Dompet pemain",
         "kind": "component",
-        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/tree/f8fe82ae93910605bfd65c9d46d23cf2791bc493/src/wallet",
-        "source": "https://github.com/Ndyspleasure/Vanillate.ID/tree/f8fe82ae93910605bfd65c9d46d23cf2791bc493/src/wallet",
+        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/tree/16e9355844a992b0377756bcc49bce605caa663d/src/wallet",
+        "source": "https://github.com/Ndyspleasure/Vanillate.ID/tree/16e9355844a992b0377756bcc49bce605caa663d/src/wallet",
         "summary": "Ledger, aturan transaksi dan tampilan dompet pemain.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -318,8 +794,8 @@
         "id": "docs-wallet.md",
         "name": "wallet.md",
         "kind": "document",
-        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/blob/f8fe82ae93910605bfd65c9d46d23cf2791bc493/docs/wallet.md",
-        "source": "https://github.com/Ndyspleasure/Vanillate.ID/blob/f8fe82ae93910605bfd65c9d46d23cf2791bc493/docs/wallet.md",
+        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/blob/16e9355844a992b0377756bcc49bce605caa663d/docs/wallet.md",
+        "source": "https://github.com/Ndyspleasure/Vanillate.ID/blob/16e9355844a992b0377756bcc49bce605caa663d/docs/wallet.md",
         "summary": "Rujukan Dompet pemain pada revisi yang dipetakan.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -327,8 +803,8 @@
         "id": "test-walletLedger.test.js",
         "name": "walletLedger.test.js",
         "kind": "test",
-        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/blob/f8fe82ae93910605bfd65c9d46d23cf2791bc493/test/walletLedger.test.js",
-        "source": "https://github.com/Ndyspleasure/Vanillate.ID/blob/f8fe82ae93910605bfd65c9d46d23cf2791bc493/test/walletLedger.test.js",
+        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/blob/16e9355844a992b0377756bcc49bce605caa663d/test/walletLedger.test.js",
+        "source": "https://github.com/Ndyspleasure/Vanillate.ID/blob/16e9355844a992b0377756bcc49bce605caa663d/test/walletLedger.test.js",
         "summary": "Rujukan Dompet pemain pada revisi yang dipetakan.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -336,8 +812,8 @@
         "id": "src-social",
         "name": "Social Hub",
         "kind": "component",
-        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/tree/f8fe82ae93910605bfd65c9d46d23cf2791bc493/src/social",
-        "source": "https://github.com/Ndyspleasure/Vanillate.ID/tree/f8fe82ae93910605bfd65c9d46d23cf2791bc493/src/social",
+        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/tree/16e9355844a992b0377756bcc49bce605caa663d/src/social",
+        "source": "https://github.com/Ndyspleasure/Vanillate.ID/tree/16e9355844a992b0377756bcc49bce605caa663d/src/social",
         "summary": "Registrasi fitur sosial dan tautan instalasi Vanillate Match.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -345,8 +821,8 @@
         "id": "src-social-hub-views.js",
         "name": "views.js",
         "kind": "file",
-        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/blob/f8fe82ae93910605bfd65c9d46d23cf2791bc493/src/social/hub/views.js",
-        "source": "https://github.com/Ndyspleasure/Vanillate.ID/blob/f8fe82ae93910605bfd65c9d46d23cf2791bc493/src/social/hub/views.js",
+        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/blob/16e9355844a992b0377756bcc49bce605caa663d/src/social/hub/views.js",
+        "source": "https://github.com/Ndyspleasure/Vanillate.ID/blob/16e9355844a992b0377756bcc49bce605caa663d/src/social/hub/views.js",
         "summary": "Rujukan Social Hub pada revisi yang dipetakan.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -354,8 +830,8 @@
         "id": "src-social-registry.js",
         "name": "registry.js",
         "kind": "file",
-        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/blob/f8fe82ae93910605bfd65c9d46d23cf2791bc493/src/social/registry.js",
-        "source": "https://github.com/Ndyspleasure/Vanillate.ID/blob/f8fe82ae93910605bfd65c9d46d23cf2791bc493/src/social/registry.js",
+        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/blob/16e9355844a992b0377756bcc49bce605caa663d/src/social/registry.js",
+        "source": "https://github.com/Ndyspleasure/Vanillate.ID/blob/16e9355844a992b0377756bcc49bce605caa663d/src/social/registry.js",
         "summary": "Rujukan Social Hub pada revisi yang dipetakan.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -363,8 +839,8 @@
         "id": "src-database",
         "name": "Database bot",
         "kind": "component",
-        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/tree/f8fe82ae93910605bfd65c9d46d23cf2791bc493/src/database",
-        "source": "https://github.com/Ndyspleasure/Vanillate.ID/tree/f8fe82ae93910605bfd65c9d46d23cf2791bc493/src/database",
+        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/tree/16e9355844a992b0377756bcc49bce605caa663d/src/database",
+        "source": "https://github.com/Ndyspleasure/Vanillate.ID/tree/16e9355844a992b0377756bcc49bce605caa663d/src/database",
         "summary": "Akses data game dan prosedur migrasi database bot.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -372,8 +848,8 @@
         "id": "docs-database-game.md",
         "name": "database-game.md",
         "kind": "document",
-        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/blob/f8fe82ae93910605bfd65c9d46d23cf2791bc493/docs/database-game.md",
-        "source": "https://github.com/Ndyspleasure/Vanillate.ID/blob/f8fe82ae93910605bfd65c9d46d23cf2791bc493/docs/database-game.md",
+        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/blob/16e9355844a992b0377756bcc49bce605caa663d/docs/database-game.md",
+        "source": "https://github.com/Ndyspleasure/Vanillate.ID/blob/16e9355844a992b0377756bcc49bce605caa663d/docs/database-game.md",
         "summary": "Rujukan Database bot pada revisi yang dipetakan.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -381,8 +857,8 @@
         "id": "scripts-db-migrate.js",
         "name": "migrate.js",
         "kind": "file",
-        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/blob/f8fe82ae93910605bfd65c9d46d23cf2791bc493/scripts/db/migrate.js",
-        "source": "https://github.com/Ndyspleasure/Vanillate.ID/blob/f8fe82ae93910605bfd65c9d46d23cf2791bc493/scripts/db/migrate.js",
+        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/blob/16e9355844a992b0377756bcc49bce605caa663d/scripts/db/migrate.js",
+        "source": "https://github.com/Ndyspleasure/Vanillate.ID/blob/16e9355844a992b0377756bcc49bce605caa663d/scripts/db/migrate.js",
         "summary": "Rujukan Database bot pada revisi yang dipetakan.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -390,8 +866,8 @@
         "id": "src-support",
         "name": "Dukungan pemain",
         "kind": "component",
-        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/tree/f8fe82ae93910605bfd65c9d46d23cf2791bc493/src/support",
-        "source": "https://github.com/Ndyspleasure/Vanillate.ID/tree/f8fe82ae93910605bfd65c9d46d23cf2791bc493/src/support",
+        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/tree/16e9355844a992b0377756bcc49bce605caa663d/src/support",
+        "source": "https://github.com/Ndyspleasure/Vanillate.ID/tree/16e9355844a992b0377756bcc49bce605caa663d/src/support",
         "summary": "Alur dukungan dan pengujian dukungan berbantuan AI.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -399,8 +875,8 @@
         "id": "docs-support-ai.md",
         "name": "support-ai.md",
         "kind": "document",
-        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/blob/f8fe82ae93910605bfd65c9d46d23cf2791bc493/docs/support-ai.md",
-        "source": "https://github.com/Ndyspleasure/Vanillate.ID/blob/f8fe82ae93910605bfd65c9d46d23cf2791bc493/docs/support-ai.md",
+        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/blob/16e9355844a992b0377756bcc49bce605caa663d/docs/support-ai.md",
+        "source": "https://github.com/Ndyspleasure/Vanillate.ID/blob/16e9355844a992b0377756bcc49bce605caa663d/docs/support-ai.md",
         "summary": "Rujukan Dukungan pemain pada revisi yang dipetakan.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -408,8 +884,8 @@
         "id": "test-supportAi.test.js",
         "name": "supportAi.test.js",
         "kind": "test",
-        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/blob/f8fe82ae93910605bfd65c9d46d23cf2791bc493/test/supportAi.test.js",
-        "source": "https://github.com/Ndyspleasure/Vanillate.ID/blob/f8fe82ae93910605bfd65c9d46d23cf2791bc493/test/supportAi.test.js",
+        "locator": "https://github.com/Ndyspleasure/Vanillate.ID/blob/16e9355844a992b0377756bcc49bce605caa663d/test/supportAi.test.js",
+        "source": "https://github.com/Ndyspleasure/Vanillate.ID/blob/16e9355844a992b0377756bcc49bce605caa663d/test/supportAi.test.js",
         "summary": "Rujukan Dukungan pemain pada revisi yang dipetakan.",
         "authority": "TECHNICAL_OBSERVATION"
       }
@@ -588,7 +1064,7 @@
         "name": "Website · vanillate.id",
         "kind": "repository",
         "locator": "https://github.com/Ndyspleasure/vanillate-website",
-        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/README.md",
+        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/README.md",
         "summary": "Website utama Vanillate Studio, termasuk produk, CMS, dan dashboard server Discord.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -596,8 +1072,8 @@
         "id": "src-pages",
         "name": "Situs publik",
         "kind": "component",
-        "locator": "https://github.com/Ndyspleasure/vanillate-website/tree/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/src/pages",
-        "source": "https://github.com/Ndyspleasure/vanillate-website/tree/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/src/pages",
+        "locator": "https://github.com/Ndyspleasure/vanillate-website/tree/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/src/pages",
+        "source": "https://github.com/Ndyspleasure/vanillate-website/tree/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/src/pages",
         "summary": "Halaman Astro untuk produk, FAQ, blog, partnership dan portal.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -605,8 +1081,8 @@
         "id": "README.md",
         "name": "README.md",
         "kind": "document",
-        "locator": "https://github.com/Ndyspleasure/vanillate-website/blob/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/README.md",
-        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/README.md",
+        "locator": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/README.md",
+        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/README.md",
         "summary": "Rujukan Situs publik pada revisi yang dipetakan.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -614,8 +1090,8 @@
         "id": "astro.config.mjs",
         "name": "astro.config.mjs",
         "kind": "file",
-        "locator": "https://github.com/Ndyspleasure/vanillate-website/blob/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/astro.config.mjs",
-        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/astro.config.mjs",
+        "locator": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/astro.config.mjs",
+        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/astro.config.mjs",
         "summary": "Rujukan Situs publik pada revisi yang dipetakan.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -623,8 +1099,8 @@
         "id": "src-data-bot-registry.ts",
         "name": "Katalog bot",
         "kind": "component",
-        "locator": "https://github.com/Ndyspleasure/vanillate-website/blob/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/src/data/bot-registry.ts",
-        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/src/data/bot-registry.ts",
+        "locator": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/src/data/bot-registry.ts",
+        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/src/data/bot-registry.ts",
         "summary": "Metadata bot, identitas produk dan sumber data sinkronisasi.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -632,8 +1108,8 @@
         "id": "docs-AUTO-SYNC-DATA.md",
         "name": "AUTO-SYNC-DATA.md",
         "kind": "document",
-        "locator": "https://github.com/Ndyspleasure/vanillate-website/blob/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/docs/AUTO-SYNC-DATA.md",
-        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/docs/AUTO-SYNC-DATA.md",
+        "locator": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/docs/AUTO-SYNC-DATA.md",
+        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/docs/AUTO-SYNC-DATA.md",
         "summary": "Rujukan Katalog bot pada revisi yang dipetakan.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -641,8 +1117,8 @@
         "id": "tests-bot-slug.test.ts",
         "name": "bot-slug.test.ts",
         "kind": "test",
-        "locator": "https://github.com/Ndyspleasure/vanillate-website/blob/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/tests/bot-slug.test.ts",
-        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/tests/bot-slug.test.ts",
+        "locator": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/tests/bot-slug.test.ts",
+        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/tests/bot-slug.test.ts",
         "summary": "Rujukan Katalog bot pada revisi yang dipetakan.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -650,8 +1126,8 @@
         "id": "src-lib-dashboard",
         "name": "Dashboard server",
         "kind": "component",
-        "locator": "https://github.com/Ndyspleasure/vanillate-website/tree/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/src/lib/dashboard",
-        "source": "https://github.com/Ndyspleasure/vanillate-website/tree/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/src/lib/dashboard",
+        "locator": "https://github.com/Ndyspleasure/vanillate-website/tree/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/src/lib/dashboard",
+        "source": "https://github.com/Ndyspleasure/vanillate-website/tree/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/src/lib/dashboard",
         "summary": "Pemilihan server, pengaturan fitur dan pembacaan status.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -659,8 +1135,8 @@
         "id": "docs-DASHBOARD-SERVER.md",
         "name": "DASHBOARD-SERVER.md",
         "kind": "document",
-        "locator": "https://github.com/Ndyspleasure/vanillate-website/blob/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/docs/DASHBOARD-SERVER.md",
-        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/docs/DASHBOARD-SERVER.md",
+        "locator": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/docs/DASHBOARD-SERVER.md",
+        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/docs/DASHBOARD-SERVER.md",
         "summary": "Rujukan Dashboard server pada revisi yang dipetakan.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -668,8 +1144,8 @@
         "id": "tests-dashboard-model.test.ts",
         "name": "dashboard-model.test.ts",
         "kind": "test",
-        "locator": "https://github.com/Ndyspleasure/vanillate-website/blob/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/tests/dashboard-model.test.ts",
-        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/tests/dashboard-model.test.ts",
+        "locator": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/tests/dashboard-model.test.ts",
+        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/tests/dashboard-model.test.ts",
         "summary": "Rujukan Dashboard server pada revisi yang dipetakan.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -677,8 +1153,8 @@
         "id": "src-lib-cms-read",
         "name": "CMS baca bot",
         "kind": "component",
-        "locator": "https://github.com/Ndyspleasure/vanillate-website/tree/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/src/lib/cms-read",
-        "source": "https://github.com/Ndyspleasure/vanillate-website/tree/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/src/lib/cms-read",
+        "locator": "https://github.com/Ndyspleasure/vanillate-website/tree/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/src/lib/cms-read",
+        "source": "https://github.com/Ndyspleasure/vanillate-website/tree/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/src/lib/cms-read",
         "summary": "Pembacaan ringkasan bot sesuai permintaan halaman CMS.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -686,8 +1162,8 @@
         "id": "docs-CMS-BACA-DATABASE-BOT.md",
         "name": "CMS-BACA-DATABASE-BOT.md",
         "kind": "document",
-        "locator": "https://github.com/Ndyspleasure/vanillate-website/blob/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/docs/CMS-BACA-DATABASE-BOT.md",
-        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/docs/CMS-BACA-DATABASE-BOT.md",
+        "locator": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/docs/CMS-BACA-DATABASE-BOT.md",
+        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/docs/CMS-BACA-DATABASE-BOT.md",
         "summary": "Rujukan CMS baca bot pada revisi yang dipetakan.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -695,8 +1171,8 @@
         "id": "tests-cms-read.test.ts",
         "name": "cms-read.test.ts",
         "kind": "test",
-        "locator": "https://github.com/Ndyspleasure/vanillate-website/blob/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/tests/cms-read.test.ts",
-        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/tests/cms-read.test.ts",
+        "locator": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/tests/cms-read.test.ts",
+        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/tests/cms-read.test.ts",
         "summary": "Rujukan CMS baca bot pada revisi yang dipetakan.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -704,8 +1180,8 @@
         "id": "src-lib-dev-panel",
         "name": "Panel developer",
         "kind": "component",
-        "locator": "https://github.com/Ndyspleasure/vanillate-website/tree/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/src/lib/dev-panel",
-        "source": "https://github.com/Ndyspleasure/vanillate-website/tree/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/src/lib/dev-panel",
+        "locator": "https://github.com/Ndyspleasure/vanillate-website/tree/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/src/lib/dev-panel",
+        "source": "https://github.com/Ndyspleasure/vanillate-website/tree/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/src/lib/dev-panel",
         "summary": "Model panel developer dan pengelolaan fitur bot.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -713,8 +1189,8 @@
         "id": "docs-DEVELOPER-PANEL.md",
         "name": "DEVELOPER-PANEL.md",
         "kind": "document",
-        "locator": "https://github.com/Ndyspleasure/vanillate-website/blob/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/docs/DEVELOPER-PANEL.md",
-        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/docs/DEVELOPER-PANEL.md",
+        "locator": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/docs/DEVELOPER-PANEL.md",
+        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/docs/DEVELOPER-PANEL.md",
         "summary": "Rujukan Panel developer pada revisi yang dipetakan.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -722,8 +1198,8 @@
         "id": "tests-dev-panel-model.test.ts",
         "name": "dev-panel-model.test.ts",
         "kind": "test",
-        "locator": "https://github.com/Ndyspleasure/vanillate-website/blob/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/tests/dev-panel-model.test.ts",
-        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/tests/dev-panel-model.test.ts",
+        "locator": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/tests/dev-panel-model.test.ts",
+        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/tests/dev-panel-model.test.ts",
         "summary": "Rujukan Panel developer pada revisi yang dipetakan.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -731,8 +1207,8 @@
         "id": "src-lib-blog",
         "name": "Blog & editorial",
         "kind": "component",
-        "locator": "https://github.com/Ndyspleasure/vanillate-website/tree/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/src/lib/blog",
-        "source": "https://github.com/Ndyspleasure/vanillate-website/tree/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/src/lib/blog",
+        "locator": "https://github.com/Ndyspleasure/vanillate-website/tree/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/src/lib/blog",
+        "source": "https://github.com/Ndyspleasure/vanillate-website/tree/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/src/lib/blog",
         "summary": "Model, editor, halaman penulis dan pengujian admin blog.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -740,8 +1216,8 @@
         "id": "docs-BLOG.md",
         "name": "BLOG.md",
         "kind": "document",
-        "locator": "https://github.com/Ndyspleasure/vanillate-website/blob/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/docs/BLOG.md",
-        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/docs/BLOG.md",
+        "locator": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/docs/BLOG.md",
+        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/docs/BLOG.md",
         "summary": "Rujukan Blog & editorial pada revisi yang dipetakan.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -749,8 +1225,8 @@
         "id": "tests-blog-admin.test.ts",
         "name": "blog-admin.test.ts",
         "kind": "test",
-        "locator": "https://github.com/Ndyspleasure/vanillate-website/blob/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/tests/blog-admin.test.ts",
-        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/tests/blog-admin.test.ts",
+        "locator": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/tests/blog-admin.test.ts",
+        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/tests/blog-admin.test.ts",
         "summary": "Rujukan Blog & editorial pada revisi yang dipetakan.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -758,8 +1234,8 @@
         "id": "src-lib-partner",
         "name": "Portal partner",
         "kind": "component",
-        "locator": "https://github.com/Ndyspleasure/vanillate-website/tree/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/src/lib/partner",
-        "source": "https://github.com/Ndyspleasure/vanillate-website/tree/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/src/lib/partner",
+        "locator": "https://github.com/Ndyspleasure/vanillate-website/tree/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/src/lib/partner",
+        "source": "https://github.com/Ndyspleasure/vanillate-website/tree/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/src/lib/partner",
         "summary": "Model dan halaman portal partner.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -767,8 +1243,8 @@
         "id": "docs-PARTNER-PORTAL.md",
         "name": "PARTNER-PORTAL.md",
         "kind": "document",
-        "locator": "https://github.com/Ndyspleasure/vanillate-website/blob/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/docs/PARTNER-PORTAL.md",
-        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/docs/PARTNER-PORTAL.md",
+        "locator": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/docs/PARTNER-PORTAL.md",
+        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/docs/PARTNER-PORTAL.md",
         "summary": "Rujukan Portal partner pada revisi yang dipetakan.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -776,8 +1252,8 @@
         "id": "tests-partner-model.test.ts",
         "name": "partner-model.test.ts",
         "kind": "test",
-        "locator": "https://github.com/Ndyspleasure/vanillate-website/blob/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/tests/partner-model.test.ts",
-        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/tests/partner-model.test.ts",
+        "locator": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/tests/partner-model.test.ts",
+        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/tests/partner-model.test.ts",
         "summary": "Rujukan Portal partner pada revisi yang dipetakan.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -785,8 +1261,8 @@
         "id": "supabase",
         "name": "Skema CMS",
         "kind": "component",
-        "locator": "https://github.com/Ndyspleasure/vanillate-website/tree/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/supabase",
-        "source": "https://github.com/Ndyspleasure/vanillate-website/tree/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/supabase",
+        "locator": "https://github.com/Ndyspleasure/vanillate-website/tree/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/supabase",
+        "source": "https://github.com/Ndyspleasure/vanillate-website/tree/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/supabase",
         "summary": "Definisi SQL dan pengujian otorisasi admin.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -794,8 +1270,8 @@
         "id": "docs-ADMIN-CMS.md",
         "name": "ADMIN-CMS.md",
         "kind": "document",
-        "locator": "https://github.com/Ndyspleasure/vanillate-website/blob/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/docs/ADMIN-CMS.md",
-        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/docs/ADMIN-CMS.md",
+        "locator": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/docs/ADMIN-CMS.md",
+        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/docs/ADMIN-CMS.md",
         "summary": "Rujukan Skema CMS pada revisi yang dipetakan.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -803,8 +1279,8 @@
         "id": "scripts-test-admin-auth-sql.sh",
         "name": "test-admin-auth-sql.sh",
         "kind": "test",
-        "locator": "https://github.com/Ndyspleasure/vanillate-website/blob/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/scripts/test-admin-auth-sql.sh",
-        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/scripts/test-admin-auth-sql.sh",
+        "locator": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/scripts/test-admin-auth-sql.sh",
+        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/scripts/test-admin-auth-sql.sh",
         "summary": "Rujukan Skema CMS pada revisi yang dipetakan.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -812,8 +1288,8 @@
         "id": "github-workflows-deploy.yml",
         "name": "Publikasi website",
         "kind": "component",
-        "locator": "https://github.com/Ndyspleasure/vanillate-website/blob/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/.github/workflows/deploy.yml",
-        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/.github/workflows/deploy.yml",
+        "locator": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/.github/workflows/deploy.yml",
+        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/.github/workflows/deploy.yml",
         "summary": "Pipeline GitHub Actions untuk build, sinkronisasi dan publikasi.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -821,8 +1297,8 @@
         "id": "docs-PIPELINE-TERBIT.md",
         "name": "PIPELINE-TERBIT.md",
         "kind": "document",
-        "locator": "https://github.com/Ndyspleasure/vanillate-website/blob/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/docs/PIPELINE-TERBIT.md",
-        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/docs/PIPELINE-TERBIT.md",
+        "locator": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/docs/PIPELINE-TERBIT.md",
+        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/docs/PIPELINE-TERBIT.md",
         "summary": "Rujukan Publikasi website pada revisi yang dipetakan.",
         "authority": "TECHNICAL_OBSERVATION"
       },
@@ -830,10 +1306,46 @@
         "id": "github-workflows-sync-data.yml",
         "name": "sync-data.yml",
         "kind": "file",
-        "locator": "https://github.com/Ndyspleasure/vanillate-website/blob/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/.github/workflows/sync-data.yml",
-        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/eea87987cf4ae5f2901ee4ffb65fbd7dc23c59ce/.github/workflows/sync-data.yml",
+        "locator": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/.github/workflows/sync-data.yml",
+        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/.github/workflows/sync-data.yml",
         "summary": "Rujukan Publikasi website pada revisi yang dipetakan.",
         "authority": "TECHNICAL_OBSERVATION"
+      },
+      {
+        "id": "src-lib-admin-menu.ts",
+        "name": "Menu & Peta Panel Admin CMS",
+        "kind": "component",
+        "locator": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/src/lib/admin-menu.ts",
+        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/src/lib/admin-menu.ts",
+        "summary": "Struktur lengkap 66 halaman CMS Admin di vanillate.id/admin termasuk Bot, Konten, Top Up, Wallet, dan Partnership.",
+        "authority": "TECHNICAL_OBSERVATION"
+      },
+      {
+        "id": "src-data-moved.ts",
+        "name": "Peta Alamat Kanonis Website",
+        "kind": "component",
+        "locator": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/src/data/moved.ts",
+        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/src/data/moved.ts",
+        "summary": "Pemetaan rute lama ke rute baru (/discord/dashboard, /studio/kerja-sama/masuk, /studio/produk) dan filter noindex.",
+        "authority": "APPROVED_SPECIFICATION"
+      },
+      {
+        "id": "docs-BLOG-PENULIS.md",
+        "name": "BLOG-PENULIS.md",
+        "kind": "document",
+        "locator": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/docs/BLOG-PENULIS.md",
+        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/docs/BLOG-PENULIS.md",
+        "summary": "Spesifikasi Portal Penulis Blog di vanillate.id/blog/masuk dan antrean peninjauan CMS.",
+        "authority": "APPROVED_SPECIFICATION"
+      },
+      {
+        "id": "docs-TOPUP.md",
+        "name": "TOPUP.md",
+        "kind": "document",
+        "locator": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/docs/TOPUP.md",
+        "source": "https://github.com/Ndyspleasure/vanillate-website/blob/bc2179dd4bc1a9fab268e15acc72d4cd366e65cb/docs/TOPUP.md",
+        "summary": "Spesifikasi toko Vanillate Store, riwayat transaksi topup/riwayat, dan CMS /admin/topup.",
+        "authority": "APPROVED_SPECIFICATION"
       }
     ],
     "links": [
@@ -998,6 +1510,36 @@
         "target": "github-workflows-sync-data.yml",
         "kind": "related_source",
         "evidence": "github-workflows-sync-data.yml"
+      },
+      {
+        "origin": "src-lib-admin-menu.ts",
+        "target": "web",
+        "kind": "implemented_in",
+        "evidence": "docs-ADMIN-CMS.md"
+      },
+      {
+        "origin": "src-lib-admin-menu.ts",
+        "target": "docs-ADMIN-CMS.md",
+        "kind": "documented_by",
+        "evidence": "docs-ADMIN-CMS.md"
+      },
+      {
+        "origin": "src-data-moved.ts",
+        "target": "src-pages",
+        "kind": "canonicalizes",
+        "evidence": "src-data-moved.ts"
+      },
+      {
+        "origin": "src-lib-blog",
+        "target": "docs-BLOG-PENULIS.md",
+        "kind": "documented_by",
+        "evidence": "docs-BLOG-PENULIS.md"
+      },
+      {
+        "origin": "src-pages",
+        "target": "docs-TOPUP.md",
+        "kind": "documented_by",
+        "evidence": "docs-TOPUP.md"
       }
     ]
   }

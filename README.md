@@ -49,14 +49,13 @@ Tests use isolated temporary databases, including a real loopback HTTP service a
 - [API, MCP, Claude hook and Ollama interfaces](docs/INTERFACES.md)
 - [Security, deployment and recovery](docs/OPERATIONS.md)
 
-## Atlas proyek
+## Main Hub Admin & Atlas proyek
 
-Open http://127.0.0.1:8000/dashboard/ after starting Uvicorn. The Indonesian dashboard opens with clearly marked example data. Choose **Hubungkan Hub**, enter a project-scoped Reader token, and select a project to see its actual resource graph. Founder tokens also have read access. The browser receives a read-only session cookie and can remember a private device for 30 days.
+- **Produksi (`https://dashboard.vanillate.id`):** Menyediakan **Pusat Admin & Link Login** (direktori terpusat 33 layanan meliputi CMS utama 66 halaman, Vanillate Forms, Vanillate Mail, seluruh halaman login web, produk web, dan konsol infrastruktur) serta **Atlas & Peta Arsitektur**. Masuk menggunakan akun pengurus terdaftar di Supabase **CMS | VANILLATE** (peran `owner` atau `admin`, mendukung kata sandi maupun kode OTP email). Sesi dijaga cookie `HttpOnly` bertanda tangan HMAC di sisi server Vercel, dan direktori tetap aktif 24/7 meskipun PC Hub lokal sedang mati.
+- **Lokal (`http://127.0.0.1:8000/dashboard/`):** Setelah menjalankan Uvicorn, buka dashboard lokal lalu pilih **Hubungkan Hub** dengan token Reader atau Founder. Sesi baca membuka baik **Pusat Admin & Link Login** (`GET /portals`) maupun graf proyek langsung (`GET /projects/{id}/map` + SSE stream).
 
-Select a node to inspect its locator, source, authority label and relationships. Select a related resource to move the graph focus. **Daftar** provides access to all resources when the graph neighborhood exceeds seven nodes. The protected `GET /projects/{id}/map` endpoint reads nodes and directed edges in one transaction. The dashboard is read-only. The header links to the official Vanillate domain, https://vanillate.id.
-
-The [Vanillate ecosystem map](docs/VANILLATE_MAP.md) indexes the primary Discord bot and website, their module-level sources, the media repository and the separate Match bot. It includes instructions for importing the pinned catalog using a Founder identity.
+Lihat [peta ekosistem & Main Hub Admin](docs/VANILLATE_MAP.md) untuk daftar lengkap proyek (`vanillate-admin`, `vanillate-ecosystem`, `vanillate-bot`, `vanillate-web`) dan petunjuk impor katalog (`python -m hub.seed`).
 
 ## Status komputer dan konteks Git
 
-Dashboard memeriksa keterjangkauan backend setiap 30 detik selama tab terlihat. Di dashboard lokal, hubungkan identitas Reader/Founder untuk mengaktifkan probe. Agen di perangkat lain dapat menggunakan [prosedur pemeriksaan Git](AGENTS.md) saat MCP atau backend tidak tersedia.
+Dashboard memeriksa keterjangkauan backend lokal setiap 30 detik selama tab terlihat dan pengguna sudah masuk. Agen di perangkat lain dapat menggunakan [prosedur pemeriksaan Git](AGENTS.md) saat MCP atau backend lokal tidak tersedia.

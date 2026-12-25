@@ -1,14 +1,218 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101b28"><title>Atlas proyek · Vanillate Agent Hub</title><link rel="stylesheet" href="./style.css"><script defer src="./app.js"></script></head>
-<body data-live="false"><header><div class="bar"><div class="brand"><span class="brandmark" aria-hidden="true">V</span> Vanillate <b>Agent Hub</b></div><a href="https://vanillate.id" rel="noreferrer">vanillate.id ↗</a></div></header>
-<main><div class="crumb">Workspace <span>/</span> Atlas proyek</div>
-<section class="heading"><div><h1>Atlas proyek<span>.</span></h1><p>Jelajahi sumber daya, hubungan teknis, dan bukti dalam satu peta.</p></div><div class="actions"><span id="mode" class="pill">Data contoh</span><button id="connect" hidden>Hubungkan Hub</button></div></section>
-<div class="projectbar"><span id="pcState" role="status">Komputer Hub · Belum diketahui</span><a id="gitGuide" href="https://github.com/Ndyspleasure/vanillate-agent-hub/blob/main/AGENTS.md">Periksa peta lewat Git</a></div>
-<div class="projectbar"><label for="projects">Proyek aktif</label><select id="projects"></select></div>
-<section class="stats" aria-label="Ringkasan proyek"><div><i data-icon="layers"></i><section><strong id="ncount">0</strong><span>Sumber daya</span></section></div><div><i data-icon="link"></i><section><strong id="lcount">0</strong><span>Relasi tercatat</span></section></div><div><i data-icon="doc"></i><section><strong id="dcount">0</strong><span>Dokumen</span></section></div></section>
-<div class="workspace"><section class="mapcard"><div class="cardhead"><div><small>ATLAS</small><h2>Peta relasi</h2></div><div class="switch"><button id="mapTab" aria-pressed="true">Graf</button><button id="listTab" aria-pressed="false">Daftar</button></div></div>
-<div class="plot" id="plot"><svg id="graph" role="group" aria-label="Graf relasi proyek"></svg></div><label id="filterWrap" hidden>Cari dalam peta<input id="filter" type="search" placeholder="Nama, modul, atau path"></label><div id="list" hidden></div>
-<div class="legend"><span class="mint">Komponen</span><span class="blue">Repositori</span><span class="amber">Dokumen</span><span class="purple">Lainnya</span></div></section>
-<aside><small>INSPEKTOR</small><h2>Detail sumber daya</h2><div id="detail" aria-live="polite"></div></aside></div>
-<section id="recent" hidden><h2>Perubahan terbaru</h2><ul id="eventList"></ul></section><p id="status" role="status"></p></main>
-<dialog id="login"><form id="form"><h2>Hubungkan Hub</h2><p>Gunakan token Reader atau Founder. Browser memakai sesi baca setelah login.</p><label for="token">Token akses</label><input type="password" id="token" autocomplete="off" required><label><input type="checkbox" id="remember"> Ingat perangkat ini selama 30 hari</label><p id="error" role="alert"></p><div class="dialogActions"><button type="button" id="cancel">Batal</button><button>Hubungkan</button></div></form></dialog></body></html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#0b1420">
+  <title>Main Hub Admin · Vanillate Agent Hub</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./app.js"></script>
+</head>
+<body data-live="false">
+  <a href="#main-content" class="visually-hidden skip-link">Lewati ke konten utama</a>
+
+  <header>
+    <div class="bar">
+      <div class="brand">
+        <span class="brandmark" aria-hidden="true">V</span>
+        <span>Vanillate <b>Main Hub Admin</b></span>
+      </div>
+      <div class="bar-right">
+        <span id="adminBadge" class="user-pill" hidden></span>
+        <button type="button" id="connect" hidden>Hubungkan Hub</button>
+        <button type="button" id="hostedLogout" class="ghost-btn" hidden>Keluar</button>
+        <a href="https://vanillate.id" target="_blank" rel="noopener noreferrer">vanillate.id ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section id="authGate" class="auth-gate" hidden aria-labelledby="gateTitle">
+      <div class="auth-card">
+        <small>VANILLATE STUDIO · AREA INTERNAL</small>
+        <h1 id="gateTitle" tabindex="-1">Main Hub Admin<span>.</span></h1>
+        <p class="auth-lead">Satu pintu khusus pengurus untuk mengakses seluruh CMS, Vanillate Forms, Webmail, semua link login, dan Atlas arsitektur.</p>
+
+        <p id="authError" class="alert-box error-box" role="alert" hidden></p>
+        <p id="authInfo" class="alert-box info-box" role="status" aria-live="polite" hidden></p>
+
+        <form id="adminLoginForm" class="auth-form">
+          <div class="field">
+            <label for="adminIdentifier">Email atau username admin CMS</label>
+            <input id="adminIdentifier" name="identifier" type="text" autocomplete="username" required placeholder="nama@vanillate.id">
+          </div>
+          <div class="field">
+            <label for="adminPassword">Kata sandi</label>
+            <input id="adminPassword" name="password" type="password" autocomplete="current-password" required>
+          </div>
+          <label class="checkrow" for="adminRemember">
+            <input type="checkbox" id="adminRemember">
+            <span>Ingat perangkat pribadi ini selama 7 hari</span>
+          </label>
+          <button type="submit" id="adminLoginBtn" class="primary-btn">Masuk ke Main Hub</button>
+          <div class="auth-links">
+            <button type="button" id="switchToOtp" class="text-btn">Kirimi saya kode sekali pakai lewat email</button>
+          </div>
+        </form>
+
+        <div id="adminOtpWrap" class="auth-form" hidden>
+          <form id="otpRequestForm" class="auth-subform">
+            <div class="field">
+              <label for="otpEmail">Email akun admin CMS</label>
+              <input id="otpEmail" name="email" type="email" autocomplete="email" required placeholder="nama@vanillate.id">
+            </div>
+            <button type="submit" id="otpSendBtn" class="primary-btn">Kirim Kode Sekali Pakai</button>
+          </form>
+
+          <form id="otpVerifyForm" class="auth-subform" hidden>
+            <div class="field">
+              <label for="otpCode">Kode verifikasi dari email</label>
+              <span id="otpHint" class="field-hint">Masukkan 6 sampai 10 digit angka yang dikirim ke email admin.</span>
+              <input id="otpCode" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" aria-describedby="otpHint" required placeholder="123456">
+            </div>
+            <label class="checkrow" for="otpRemember">
+              <input type="checkbox" id="otpRemember">
+              <span>Ingat perangkat pribadi ini selama 7 hari</span>
+            </label>
+            <button type="submit" id="otpVerifyBtn" class="primary-btn">Verifikasi &amp; Masuk</button>
+          </form>
+
+          <div class="auth-links">
+            <button type="button" id="switchToPassword" class="text-btn">Kembali masuk dengan kata sandi</button>
+          </div>
+        </div>
+
+        <p class="auth-footnote">Diverifikasi langsung terhadap proyek Supabase <strong>CMS | VANILLATE</strong> (hanya peran <code>owner</code> dan <code>admin</code>). Kredensial tidak pernah disimpan di browser.</p>
+      </div>
+    </section>
+
+    <div id="hubApp" hidden>
+      <div class="crumb">Vanillate Studio <span>/</span> <strong id="crumbCurrent">Pusat Admin &amp; Link Login</strong></div>
+
+      <section class="heading" aria-labelledby="pageHeading">
+        <div>
+          <h1 id="pageHeading" tabindex="-1">Main Hub Admin<span>.</span></h1>
+          <p>Direktori terpusat seluruh CMS, Form, Webmail, link login ekosistem, dan peta arsitektur proyek Vanillate.</p>
+        </div>
+        <div class="actions">
+          <span id="mode" class="pill">Memuat…</span>
+        </div>
+      </section>
+
+      <div class="status-strip">
+        <span id="pcState" role="status">Komputer Hub · Belum diketahui</span>
+        <a id="gitGuide" href="https://github.com/Ndyspleasure/vanillate-agent-hub/blob/main/AGENTS.md" target="_blank" rel="noopener noreferrer">Prosedur konteks Git ↗</a>
+      </div>
+
+      <div class="view-tabs" role="tablist" aria-label="Area Main Hub">
+        <button type="button" role="tab" id="tab-portals" aria-selected="true" tabindex="0">Pusat Admin &amp; Link Login</button>
+        <button type="button" role="tab" id="tab-atlas" aria-selected="false" tabindex="-1">Atlas &amp; Peta Arsitektur</button>
+      </div>
+
+      <div id="panel-portals" role="tabpanel" aria-labelledby="tab-portals">
+        <div class="panel-body">
+          <div id="localPortalLock" class="lock-card" hidden>
+            <h2>Hubungkan token lokal untuk membuka Direktori Admin</h2>
+            <p>Mode server lokal terdeteksi. Tekan <strong>Hubungkan Hub</strong> di kanan atas menggunakan token Reader atau Founder untuk menampilkan seluruh alamat CMS, Form, Webmail, dan link login internal.</p>
+          </div>
+
+          <div id="portalContent">
+            <section class="stats stats-four" aria-label="Ringkasan portal ekosistem">
+              <div><i data-icon="grid"></i><section><strong id="pTotalCount">0</strong><span>Total portal &amp; layanan</span></section></div>
+              <div><i data-icon="shield"></i><section><strong id="pCmsCount">0</strong><span>Panel CMS &amp; Admin</span></section></div>
+              <div><i data-icon="key"></i><section><strong id="pLoginCount">0</strong><span>Link web login</span></section></div>
+              <div><i data-icon="form"></i><section><strong id="pFormCount">0</strong><span>Platform form &amp; bantuan</span></section></div>
+            </section>
+
+            <section class="portal-toolbar" aria-label="Pencarian dan kategori layanan">
+              <div class="search-field">
+                <label for="portalSearch">Cari CMS, form, domain, atau link login <kbd>/</kbd></label>
+                <input id="portalSearch" type="search" autocomplete="off" placeholder="Ketik kata kunci: admin, topup, form, inbox, partner, blog, discord, wallet…">
+              </div>
+              <div id="categoryFilters" class="cat-bar" role="toolbar" aria-label="Filter kategori portal"></div>
+            </section>
+
+            <div id="portalSections" class="portal-sections"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="panel-atlas" role="tabpanel" aria-labelledby="tab-atlas" hidden="until-found">
+        <div class="panel-body">
+          <div class="projectbar">
+            <label for="projects">Proyek aktif</label>
+            <select id="projects"></select>
+          </div>
+
+          <section class="stats" aria-label="Ringkasan proyek Atlas">
+            <div><i data-icon="layers"></i><section><strong id="ncount">0</strong><span>Sumber daya</span></section></div>
+            <div><i data-icon="link"></i><section><strong id="lcount">0</strong><span>Relasi tercatat</span></section></div>
+            <div><i data-icon="doc"></i><section><strong id="dcount">0</strong><span>Dokumen</span></section></div>
+          </section>
+
+          <div class="workspace">
+            <section class="mapcard" aria-labelledby="atlasCardTitle">
+              <div class="cardhead">
+                <div>
+                  <small>ATLAS</small>
+                  <h2 id="atlasCardTitle">Peta relasi</h2>
+                </div>
+                <div class="switch">
+                  <button type="button" id="mapTab" aria-pressed="true">Graf</button>
+                  <button type="button" id="listTab" aria-pressed="false">Daftar</button>
+                </div>
+              </div>
+              <div class="plot" id="plot">
+                <svg id="graph" role="group" aria-label="Graf relasi proyek"></svg>
+              </div>
+              <label id="filterWrap" for="filter" hidden>Cari dalam peta
+                <input id="filter" type="search" placeholder="Nama, modul, URL, atau path">
+              </label>
+              <div id="list" hidden></div>
+              <div class="legend">
+                <span class="mint">Komponen &amp; Layanan</span>
+                <span class="blue">Repositori</span>
+                <span class="amber">Dokumen &amp; Form</span>
+                <span class="purple">Portal, CMS &amp; Login</span>
+              </div>
+            </section>
+
+            <aside aria-labelledby="inspectorTitle">
+              <small>INSPEKTOR</small>
+              <h2 id="inspectorTitle">Detail sumber daya</h2>
+              <div id="detail" aria-live="polite"></div>
+            </aside>
+          </div>
+
+          <section id="recent" class="recent-card" hidden aria-labelledby="recentTitle">
+            <h2 id="recentTitle">Perubahan terbaru</h2>
+            <ul id="eventList"></ul>
+          </section>
+          <p id="status" role="status"></p>
+        </div>
+      </div>
+    </div>
+
+    <p id="liveNotice" class="visually-hidden" role="status" aria-live="polite"></p>
+  </main>
+
+  <dialog id="login" aria-labelledby="localLoginTitle">
+    <form id="form">
+      <h1 id="localLoginTitle">Hubungkan Hub Lokal</h1>
+      <p>Gunakan token Reader atau Founder dari komputer ini. Browser memakai sesi baca HttpOnly setelah login.</p>
+      <label for="token">Token akses</label>
+      <input type="password" id="token" autocomplete="off" required>
+      <label class="checkrow" for="remember">
+        <input type="checkbox" id="remember">
+        <span>Ingat perangkat ini selama 30 hari</span>
+      </label>
+      <p id="error" class="error-inline" role="alert"></p>
+      <div class="dialogActions">
+        <button type="button" id="cancel">Batal</button>
+        <button type="submit" class="primary-btn">Hubungkan</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

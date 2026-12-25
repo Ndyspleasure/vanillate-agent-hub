@@ -21,7 +21,12 @@ class AtlasImportTest(unittest.TestCase):
             token = issue("studio", "founder", "*")
             self.assertGreater(import_catalog(token), 0)
             self.assertEqual(import_catalog(token), 0)
-            for key in ("vanillate-bot", "vanillate-web", "vanillate-ecosystem"):
+            for key in (
+                "vanillate-admin",
+                "vanillate-bot",
+                "vanillate-web",
+                "vanillate-ecosystem",
+            ):
                 data = snapshot(key)
                 ids = {n["id"] for n in data["nodes"]}
                 for edge in data["links"]:
@@ -37,3 +42,7 @@ class AtlasImportTest(unittest.TestCase):
                 import_catalog(token)
             self.assertEqual(snapshot("vanillate-ecosystem")["links"], [])
             self.assertEqual(snapshot("vanillate-web")["name"], "Founder edit")
+            self.assertGreater(import_catalog(token, sync=True), 0)
+            self.assertEqual(
+                snapshot("vanillate-web")["name"], "Website · vanillate.id"
+            )

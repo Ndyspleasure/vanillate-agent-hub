@@ -127,6 +127,14 @@ def computer_status(actor=read):
     )
 
 
+@app.get("/portals")
+def admin_portals(actor=read):
+    return JSONResponse(
+        dashboard.portals(),
+        headers={"Cache-Control": "private, no-store"},
+    )
+
+
 @app.post("/projects", status_code=201)
 def project(data: Project, request: Request, actor=founder):
     if request.state.actor["scope"] not in ("*", data.id):

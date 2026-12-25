@@ -30,6 +30,11 @@ export const projects = Object.freeze({
     credential: "HUB_ECOSYSTEM_READER",
     optional: true,
   }),
+  "vanillate-admin": Object.freeze({
+    name: "Main Hub Admin · CMS, Form & Login",
+    credential: "HUB_ADMIN_READER",
+    optional: true,
+  }),
 });
 
 export function visibleProjects(env = {}) {

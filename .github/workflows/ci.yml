@@ -39,3 +39,21 @@ jobs:
         run: ruff format --check hub tests customer_service
       - name: Unit test (Agent Hub dan Customer Service)
         run: python -m unittest -v
+
+  node:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Build Main Hub Admin shell & run admin API tests
+        run: |
+          node scripts/build-web.mjs
+          node --test tests/web-admin.test.mjs
+      - name: Test Remote MCP
+        working-directory: remote-mcp
+        run: |
+          npm ci
+          npm test

@@ -1,0 +1,686 @@
+{
+  "updated_at": "2026-12-25",
+  "categories": [
+    {
+      "id": "cms",
+      "label": "CMS & Panel Admin",
+      "description": "Pusat pengelolaan konten, bot, form internal, email, dan operasional Vanillate Studio.",
+      "items": [
+        {
+          "id": "vanillate-cms",
+          "name": "CMS Utama Vanillate Studio",
+          "badge": "Utama · 66 Halaman",
+          "tone": "mint",
+          "status": "live",
+          "url": "https://vanillate.id/admin/",
+          "login_url": "https://vanillate.id/admin/",
+          "auth": "Supabase CMS (Email + Sandi / Kode OTP · owner, admin, viewer)",
+          "repo": "Ndyspleasure/vanillate-website",
+          "summary": "Panel utama pengelola bot Vanillate.ID, halaman website, blog, FAQ, toko top up, dompet pemain, After Dark 18+, dan partnership.",
+          "shortcuts": [
+            {
+              "label": "Dashboard",
+              "url": "https://vanillate.id/admin/dashboard"
+            },
+            {
+              "label": "Developer Bot",
+              "url": "https://vanillate.id/admin/developer"
+            },
+            {
+              "label": "Kontrol Server",
+              "url": "https://vanillate.id/admin/developer/kontrol-server"
+            },
+            {
+              "label": "Monitor Game",
+              "url": "https://vanillate.id/admin/games"
+            },
+            {
+              "label": "Monitor Sosial",
+              "url": "https://vanillate.id/admin/developer/sosial"
+            },
+            {
+              "label": "Top Up Store",
+              "url": "https://vanillate.id/admin/topup"
+            },
+            {
+              "label": "Wallet & Pencairan",
+              "url": "https://vanillate.id/admin/wallet"
+            },
+            {
+              "label": "Partnership",
+              "url": "https://vanillate.id/admin/partnership"
+            },
+            {
+              "label": "Review Blog",
+              "url": "https://vanillate.id/admin/blog/peninjauan"
+            },
+            {
+              "label": "FAQ & Panduan",
+              "url": "https://vanillate.id/admin/faq"
+            },
+            {
+              "label": "Halaman Publik",
+              "url": "https://vanillate.id/admin/halaman/home"
+            },
+            {
+              "label": "After Dark 18+",
+              "url": "https://vanillate.id/admin/after-dark"
+            },
+            {
+              "label": "Operasi & Log",
+              "url": "https://vanillate.id/admin/operasi"
+            }
+          ]
+        },
+        {
+          "id": "vanillate-forms-admin",
+          "name": "Vanillate Forms · Dashboard Admin",
+          "badge": "Forms & Survei",
+          "tone": "amber",
+          "status": "live",
+          "url": "https://form.vanillate.id/admin",
+          "login_url": "https://form.vanillate.id/login",
+          "auth": "Better Auth (Email + Sandi internal · Neon Postgres)",
+          "repo": "Ndyspleasure/form",
+          "summary": "Pembuat formulir, kuesioner, dan rekap respons internal lintas produk Vanillate (Store, ID, Studio).",
+          "shortcuts": [
+            {
+              "label": "Masuk Forms",
+              "url": "https://form.vanillate.id/login"
+            },
+            {
+              "label": "Panel Admin",
+              "url": "https://form.vanillate.id/admin"
+            },
+            {
+              "label": "Kelola Platform",
+              "url": "https://form.vanillate.id/admin/platform"
+            },
+            {
+              "label": "Pengaturan Akun",
+              "url": "https://form.vanillate.id/admin/akun"
+            },
+            {
+              "label": "Reset Sandi Tim",
+              "url": "https://form.vanillate.id/lupa-sandi"
+            }
+          ]
+        },
+        {
+          "id": "vanillate-mail-admin",
+          "name": "Vanillate Mail · Inbox & Admin",
+          "badge": "Webmail & API",
+          "tone": "blue",
+          "status": "live",
+          "url": "https://inbox.vanillate.id",
+          "login_url": "https://inbox.vanillate.id",
+          "auth": "Cloudflare Access Zero Trust (shiny-dust-7e53.cloudflareaccess.com)",
+          "repo": "Ndyspleasure/vanillate-mail",
+          "summary": "Kotak masuk webmail Stalwart serta panel pemantauan kuota harian Resend/SMTP2GO, aplikasi pengirim, API key, template, dan audit email.",
+          "shortcuts": [
+            {
+              "label": "Buka Inbox & Admin",
+              "url": "https://inbox.vanillate.id"
+            },
+            {
+              "label": "Portal Cloudflare Access",
+              "url": "https://shiny-dust-7e53.cloudflareaccess.com"
+            },
+            {
+              "label": "Cek Health API",
+              "url": "https://api.vanillate.id/v1/health"
+            }
+          ]
+        },
+        {
+          "id": "pcs-admin-cms",
+          "name": "Personal Connection Screening · Admin CMS",
+          "badge": "DB Dijeda",
+          "tone": "purple",
+          "status": "paused",
+          "url": "https://pcs-admin-amber.vercel.app/dashboard",
+          "login_url": "https://pcs-admin-amber.vercel.app/login",
+          "auth": "Supabase Auth + MFA (allowlist admin_actor)",
+          "repo": "Ndyspleasure/personal-connection-screening",
+          "summary": "CMS pengelola profil publik, kuesioner berversi, simulasi skor, kebijakan, dan kode akses kandidat. Proyek Supabase saat ini berstatus INACTIVE.",
+          "shortcuts": [
+            {
+              "label": "Login Admin",
+              "url": "https://pcs-admin-amber.vercel.app/login"
+            },
+            {
+              "label": "Kuesioner",
+              "url": "https://pcs-admin-amber.vercel.app/questionnaires"
+            },
+            {
+              "label": "Kode Akses",
+              "url": "https://pcs-admin-amber.vercel.app/access-codes"
+            },
+            {
+              "label": "Operasi",
+              "url": "https://pcs-admin-amber.vercel.app/operations"
+            }
+          ]
+        },
+        {
+          "id": "local-cs-admin",
+          "name": "AI Customer Service · Admin Lokal",
+          "badge": "Loopback PC",
+          "tone": "purple",
+          "status": "local",
+          "url": "http://127.0.0.1:8090/health/ready",
+          "login_url": "http://127.0.0.1:8090/health/ready",
+          "auth": "Bearer CS_ADMIN_TOKEN / CLI lokal di PC Founder (tidak diekspos ke internet)",
+          "repo": "Ndyspleasure/vanillate-agent-hub",
+          "summary": "Antrean percakapan WhatsApp yang membutuhkan perhatian admin (/admin/attention), jeda/lanjut AI, dan reindex knowledge base.",
+          "shortcuts": [
+            {
+              "label": "Health Lokal (8090)",
+              "url": "http://127.0.0.1:8090/health/ready"
+            },
+            {
+              "label": "Hub Lokal (8000)",
+              "url": "http://127.0.0.1:8000/dashboard/"
+            }
+          ]
+        },
+        {
+          "id": "member-network-admin",
+          "name": "Vanillate Member Network · Panel Admin",
+          "badge": "Siap Deploy",
+          "tone": "purple",
+          "status": "staged",
+          "url": "https://github.com/Ndyspleasure/Vanillate-Member-Network",
+          "login_url": "https://github.com/Ndyspleasure/Vanillate-Member-Network",
+          "auth": "Supabase Auth CMS + allowlist UUID ADMIN_USER_IDS (target host Wispbyte /admin)",
+          "repo": "Ndyspleasure/Vanillate-Member-Network",
+          "summary": "Panel moderasi komunitas, persetujuan member OAuth2 guilds.join, dan kampanye Member Network. Kode siap deploy ke Wispbyte.",
+          "shortcuts": [
+            {
+              "label": " Panduan Wispbyte",
+              "url": "https://github.com/Ndyspleasure/Vanillate-Member-Network/blob/main/docs/wispbyte.md"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "logins",
+      "label": "Semua Link Login",
+      "description": "Daftar lengkap halaman masuk web di seluruh ekosistem Vanillate (Admin, Server Discord, Partner, Penulis, & Pelanggan).",
+      "items": [
+        {
+          "id": "login-cms-main",
+          "name": "Login Panel Admin & CMS Utama",
+          "badge": "Admin Tim",
+          "tone": "mint",
+          "status": "live",
+          "url": "https://vanillate.id/admin/",
+          "login_url": "https://vanillate.id/admin/",
+          "auth": "Email + Password atau Kode Sekali Pakai (Supabase CMS)",
+          "repo": "Ndyspleasure/vanillate-website",
+          "summary": "Pintu masuk utama pengurus Vanillate Studio (peran owner, admin, viewer).",
+          "shortcuts": []
+        },
+        {
+          "id": "login-forms",
+          "name": "Login Vanillate Forms",
+          "badge": "Admin Tim",
+          "tone": "amber",
+          "status": "live",
+          "url": "https://form.vanillate.id/login",
+          "login_url": "https://form.vanillate.id/login",
+          "auth": "Email + Password internal (Better Auth)",
+          "repo": "Ndyspleasure/form",
+          "summary": "Halaman masuk pembuat formulir dan survei internal Vanillate. Reset sandi menggunakan kode tim di /lupa-sandi.",
+          "shortcuts": [
+            {
+              "label": "Lupa Sandi",
+              "url": "https://form.vanillate.id/lupa-sandi"
+            }
+          ]
+        },
+        {
+          "id": "login-webmail",
+          "name": "Login Vanillate Mail (Webmail & Admin)",
+          "badge": "Admin Tim",
+          "tone": "blue",
+          "status": "live",
+          "url": "https://inbox.vanillate.id",
+          "login_url": "https://inbox.vanillate.id",
+          "auth": "Cloudflare Access Zero Trust OTP / Identity",
+          "repo": "Ndyspleasure/vanillate-mail",
+          "summary": "Akses kotak masuk email resmi @vanillate.id dan panel pengelola pengiriman email.",
+          "shortcuts": []
+        },
+        {
+          "id": "login-discord-server",
+          "name": "Login Vanillate Dashboard (Pengaturan Server Discord)",
+          "badge": "Admin Server Discord",
+          "tone": "blue",
+          "status": "live",
+          "url": "https://vanillate.id/discord/dashboard/",
+          "login_url": "https://vanillate.id/discord/dashboard/",
+          "auth": "Discord OAuth2 (identify + guilds · Supabase Database Player)",
+          "repo": "Ndyspleasure/vanillate-website",
+          "summary": "Halaman masuk pemilik/admin server Discord untuk mengatur bot Vanillate.ID di server mereka. Alamat lama /dashboard/ otomatis dialihkan ke sini.",
+          "shortcuts": [
+            {
+              "label": "Alamat Lama (/dashboard/)",
+              "url": "https://vanillate.id/dashboard/"
+            }
+          ]
+        },
+        {
+          "id": "login-partner",
+          "name": "Login Portal Partner (Kerja Sama)",
+          "badge": "Partner",
+          "tone": "amber",
+          "status": "live",
+          "url": "https://vanillate.id/studio/kerja-sama/masuk/",
+          "login_url": "https://vanillate.id/studio/kerja-sama/masuk/",
+          "auth": "Username + Password khusus Partner (dibuat Owner di /admin/partnership/partners)",
+          "repo": "Ndyspleasure/vanillate-website",
+          "summary": "Pintu masuk mitra Campaign & Jasa menuju /studio/kerja-sama/dashboard/. Alamat lama /partnership/masuk/ tetap aktif mengalihkan.",
+          "shortcuts": [
+            {
+              "label": "Dashboard Partner",
+              "url": "https://vanillate.id/studio/kerja-sama/dashboard/"
+            },
+            {
+              "label": "Kelola Akun Partner (CMS)",
+              "url": "https://vanillate.id/admin/partnership/partners"
+            }
+          ]
+        },
+        {
+          "id": "login-blog-author",
+          "name": "Login Portal Penulis Blog",
+          "badge": "Penulis & Tim",
+          "tone": "mint",
+          "status": "live",
+          "url": "https://vanillate.id/blog/masuk/",
+          "login_url": "https://vanillate.id/blog/masuk/",
+          "auth": "Google OAuth + penautan akun Discord wajib sebelum kirim tulisan",
+          "repo": "Ndyspleasure/vanillate-website",
+          "summary": "Portal menulis dan merevisi artikel blog menuju /blog/dashboard/. Akun tim di admin_users dapat menerbitkan langsung tanpa antrean.",
+          "shortcuts": [
+            {
+              "label": "Dashboard Penulis",
+              "url": "https://vanillate.id/blog/dashboard/"
+            },
+            {
+              "label": "Antrean Tinjauan (CMS)",
+              "url": "https://vanillate.id/admin/blog/peninjauan"
+            }
+          ]
+        },
+        {
+          "id": "login-mcp-oauth",
+          "name": "Persetujuan OAuth Konektor Claude (Remote MCP)",
+          "badge": "Khusus Owner",
+          "tone": "purple",
+          "status": "live",
+          "url": "https://vanillate.id/izin/mcpagent/",
+          "login_url": "https://vanillate.id/izin/mcpagent/",
+          "auth": "Sesi aktif akun Owner di Supabase CMS",
+          "repo": "Ndyspleasure/vanillate-website",
+          "summary": "Halaman consent OAuth2 saat menghubungkan Claude Pro ke https://mcp.vanillate.id/mcp (menggantikan /oauth/consent/).",
+          "shortcuts": []
+        },
+        {
+          "id": "login-customer-chat",
+          "name": "Login Live Chat Support",
+          "badge": "Pelanggan",
+          "tone": "blue",
+          "status": "live",
+          "url": "https://vanillate.id/chat/",
+          "login_url": "https://vanillate.id/chat/",
+          "auth": "Google OAuth (Supabase CMS)",
+          "repo": "Ndyspleasure/vanillate-website",
+          "summary": "Halaman masuk pengguna untuk memulai tiket percakapan langsung dengan pengurus Vanillate.",
+          "shortcuts": []
+        },
+        {
+          "id": "login-customer-topup",
+          "name": "Login Riwayat Pembelian Top Up",
+          "badge": "Pelanggan Store",
+          "tone": "amber",
+          "status": "live",
+          "url": "https://vanillate.id/topup/riwayat/",
+          "login_url": "https://vanillate.id/topup/riwayat/",
+          "auth": "Google OAuth atau Lacak Nomor Invoice + Kontak",
+          "repo": "Ndyspleasure/vanillate-website",
+          "summary": "Halaman pelanggan Vanillate Store untuk melihat riwayat transaksi dan saldo akun.",
+          "shortcuts": []
+        }
+      ]
+    },
+    {
+      "id": "forms",
+      "label": "Form & Layanan Bantuan",
+      "description": "Alamat formulir survei internal, wizard laporan bantuan pengguna, pencatatan order partner, dan kuesioner.",
+      "items": [
+        {
+          "id": "form-platform",
+          "name": "Vanillate Forms (Platform Formulir Internal)",
+          "badge": "form.vanillate.id",
+          "tone": "amber",
+          "status": "live",
+          "url": "https://form.vanillate.id/admin",
+          "login_url": "https://form.vanillate.id/login",
+          "auth": "Responden publik tanpa login di /f/{publicId} · Admin via Better Auth",
+          "repo": "Ndyspleasure/form",
+          "summary": "Semua survei dan form resmi Vanillate dibuat di sini (tidak memakai Google Forms/Tally eksternal). Tautan responden memakai pola https://form.vanillate.id/f/<publicId>.",
+          "shortcuts": [
+            {
+              "label": "Buat / Kelola Form",
+              "url": "https://form.vanillate.id/admin"
+            },
+            {
+              "label": "Health Check",
+              "url": "https://form.vanillate.id/api/health"
+            }
+          ]
+        },
+        {
+          "id": "form-support-store",
+          "name": "Form Bantuan · Vanillate Store",
+          "badge": "Publik",
+          "tone": "mint",
+          "status": "live",
+          "url": "https://vanillate.id/support/",
+          "login_url": "https://vanillate.id/support/",
+          "auth": "Publik (opsional login Google untuk pilih pesanan)",
+          "repo": "Ndyspleasure/vanillate-website",
+          "summary": "Formulir pelaporan kendala pesanan top up dan bantuan pelanggan Vanillate Store.",
+          "shortcuts": []
+        },
+        {
+          "id": "form-support-discord",
+          "name": "Form Bantuan · Bot & Komunitas Discord",
+          "badge": "Publik",
+          "tone": "blue",
+          "status": "live",
+          "url": "https://vanillate.id/discord/bantuan/",
+          "login_url": "https://vanillate.id/discord/bantuan/",
+          "auth": "Publik (SupportWizard scope discord → WhatsApp / Email / Discord)",
+          "repo": "Ndyspleasure/vanillate-website",
+          "summary": "Wizard penyusun laporan kendala bot Vanillate.ID, Dashboard Server, dan komunitas Discord.",
+          "shortcuts": []
+        },
+        {
+          "id": "form-support-studio",
+          "name": "Form Bantuan · Vanillate Studio & Web Apps",
+          "badge": "Publik",
+          "tone": "mint",
+          "status": "live",
+          "url": "https://vanillate.id/studio/bantuan/",
+          "login_url": "https://vanillate.id/studio/bantuan/",
+          "auth": "Publik (SupportWizard scope studio)",
+          "repo": "Ndyspleasure/vanillate-website",
+          "summary": "Wizard laporan bantuan untuk aplikasi web Vanillate (Science, Convert, Hand Sign, Play) dan pertanyaan umum studio.",
+          "shortcuts": []
+        },
+        {
+          "id": "form-partner-order",
+          "name": "Form Catatan Pesanan Partner",
+          "badge": "Khusus Partner",
+          "tone": "amber",
+          "status": "live",
+          "url": "https://vanillate.id/studio/kerja-sama/dashboard/",
+          "login_url": "https://vanillate.id/studio/kerja-sama/masuk/",
+          "auth": "Login Akun Partner",
+          "repo": "Ndyspleasure/vanillate-website",
+          "summary": "Formulir markdown Discord dengan pratinjau live untuk mencatat materi iklan Campaign DM/Lobby oleh partner.",
+          "shortcuts": []
+        },
+        {
+          "id": "form-pcs-public",
+          "name": "Kuesioner Personal Connection Screening",
+          "badge": "DB Dijeda",
+          "tone": "purple",
+          "status": "paused",
+          "url": "https://pcs-public.vercel.app",
+          "login_url": "https://pcs-public.vercel.app/start",
+          "auth": "Kode akses kandidat (opaque cookie session)",
+          "repo": "Ndyspleasure/personal-connection-screening",
+          "summary": "Alur pengisian kuesioner kandidat dan verifikasi hasil PASS/FAIL.",
+          "shortcuts": []
+        }
+      ]
+    },
+    {
+      "id": "products",
+      "label": "Situs & Aplikasi Web",
+      "description": "Seluruh website publik dan aplikasi web interaktif milik Vanillate Studio.",
+      "items": [
+        {
+          "id": "site-main",
+          "name": "Website Utama Vanillate (Store · Discord · Studio)",
+          "badge": "vanillate.id",
+          "tone": "mint",
+          "status": "live",
+          "url": "https://vanillate.id",
+          "login_url": "https://vanillate.id",
+          "auth": "Publik",
+          "repo": "Ndyspleasure/vanillate-website",
+          "summary": "Tiga bagian utama situs resmi: Store (/), Discord (/discord/), Studio (/studio/), serta Blog (/blog/).",
+          "shortcuts": [
+            {
+              "label": "Store",
+              "url": "https://vanillate.id/"
+            },
+            {
+              "label": "Discord",
+              "url": "https://vanillate.id/discord/"
+            },
+            {
+              "label": "Studio",
+              "url": "https://vanillate.id/studio/"
+            },
+            {
+              "label": "Blog",
+              "url": "https://vanillate.id/blog/"
+            }
+          ]
+        },
+        {
+          "id": "site-founder",
+          "name": "Personal Website Founder (Andi Kurniawan)",
+          "badge": "Vercel",
+          "tone": "amber",
+          "status": "live",
+          "url": "https://personal.andikurniawan.vanillate.id",
+          "login_url": "https://personal.andikurniawan.vanillate.id",
+          "auth": "Publik",
+          "repo": "Ndyspleasure/vanillate-website",
+          "summary": "Situs portofolio pribadi Founder dalam Bahasa Indonesia dan Inggris (folder personal-site/).",
+          "shortcuts": []
+        },
+        {
+          "id": "app-science",
+          "name": "Vanillate Science",
+          "badge": "science.vanillate.id",
+          "tone": "blue",
+          "status": "live",
+          "url": "https://science.vanillate.id",
+          "login_url": "https://science.vanillate.id",
+          "auth": "Publik (tanpa akun)",
+          "repo": "Ndyspleasure/Vanillate-Science",
+          "summary": "Kalkulator matematika dan sains deterministik dengan langkah penyelesaian serta verifikasi independen.",
+          "shortcuts": []
+        },
+        {
+          "id": "app-convert",
+          "name": "Vanillate Convert",
+          "badge": "convert.vanillate.id",
+          "tone": "amber",
+          "status": "live",
+          "url": "https://convert.vanillate.id",
+          "login_url": "https://convert.vanillate.id",
+          "auth": "Publik (tanpa akun)",
+          "repo": "Ndyspleasure/Vanillate-Convert",
+          "summary": "Konverter 200+ format gambar, data, subtitle, dan arsip langsung di browser.",
+          "shortcuts": []
+        },
+        {
+          "id": "app-handsign",
+          "name": "Vanillate Hand Sign Camera",
+          "badge": "handsign.vanillate.id",
+          "tone": "mint",
+          "status": "live",
+          "url": "https://handsign.vanillate.id",
+          "login_url": "https://handsign.vanillate.id",
+          "auth": "Publik (tanpa akun)",
+          "repo": "Ndyspleasure/hand-sign-camera-web",
+          "summary": "Aplikasi kamera pendeteksi 16 gestur tangan dengan efek visual real-time di Netlify.",
+          "shortcuts": []
+        },
+        {
+          "id": "app-play",
+          "name": "Vanillate Play (Motion Games)",
+          "badge": "Vercel",
+          "tone": "purple",
+          "status": "live",
+          "url": "https://vanillate-play.vercel.app",
+          "login_url": "https://vanillate-play.vercel.app",
+          "auth": "Publik (tanpa akun)",
+          "repo": "Ndyspleasure/vanillate-play",
+          "summary": "Platform 36 game gerak tubuh via kamera untuk solo, couple, dan party.",
+          "shortcuts": []
+        },
+        {
+          "id": "app-after-dark",
+          "name": "After Dark (Game Pasangan 18+)",
+          "badge": "Vercel",
+          "tone": "purple",
+          "status": "live",
+          "url": "https://18-ruby-five.vercel.app",
+          "login_url": "https://vanillate.id/admin/after-dark",
+          "auth": "Pemain tanpa login · Tantangan dikelola di vanillate.id/admin/after-dark",
+          "repo": "Ndyspleasure/18",
+          "summary": "Permainan papan pasangan 18+ yang tersambung ke tabel tantangan di Supabase CMS.",
+          "shortcuts": [
+            {
+              "label": "Edit Tantangan (CMS)",
+              "url": "https://vanillate.id/admin/after-dark"
+            }
+          ]
+        },
+        {
+          "id": "app-music-html2mp4",
+          "name": "Gestura Music & HTML-to-MP4 Converter",
+          "badge": "Vercel",
+          "tone": "blue",
+          "status": "live",
+          "url": "https://music-rouge-five.vercel.app",
+          "login_url": "https://htmltomp4-3.vercel.app",
+          "auth": "Publik (tanpa akun)",
+          "repo": "Ndyspleasure/music",
+          "summary": "Instrumen musik gestur tangan (Gestura) dan alat konversi animasi HTML ke MP4/MP3 di browser.",
+          "shortcuts": [
+            {
+              "label": "Gestura Music",
+              "url": "https://music-rouge-five.vercel.app"
+            },
+            {
+              "label": "HTML ke MP4/MP3",
+              "url": "https://htmltomp4-3.vercel.app"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "infra",
+      "label": "Database, API & Infrastruktur",
+      "description": "Konsol cloud, endpoint health gateway, tunnel VPS, dan bot Discord tanpa web CMS.",
+      "items": [
+        {
+          "id": "infra-supabase-cms",
+          "name": "Supabase Console · CMS | VANILLATE",
+          "badge": "ACTIVE_HEALTHY",
+          "tone": "mint",
+          "status": "live",
+          "url": "https://supabase.com/dashboard/project/lvfwopnvvqncopvathop",
+          "login_url": "https://supabase.com/dashboard/project/lvfwopnvvqncopvathop",
+          "auth": "Akun Supabase Organisasi",
+          "repo": "Ndyspleasure/vanillate-website",
+          "summary": "Database & Auth utama untuk CMS Website, Main Hub Admin, Top Up, Partner Portal, Blog Writer, Live Chat, After Dark, dan OAuth MCP.",
+          "shortcuts": [
+            {
+              "label": "Auth Users",
+              "url": "https://supabase.com/dashboard/project/lvfwopnvvqncopvathop/auth/users"
+            },
+            {
+              "label": "Edge Functions",
+              "url": "https://supabase.com/dashboard/project/lvfwopnvvqncopvathop/functions"
+            }
+          ]
+        },
+        {
+          "id": "infra-supabase-bot",
+          "name": "Supabase Console · Database Player | Vanillate.ID",
+          "badge": "ACTIVE_HEALTHY",
+          "tone": "blue",
+          "status": "live",
+          "url": "https://supabase.com/dashboard/project/ggsshrnpgnfqvlhzxnoq",
+          "login_url": "https://supabase.com/dashboard/project/ggsshrnpgnfqvlhzxnoq",
+          "auth": "Akun Supabase Organisasi",
+          "repo": "Ndyspleasure/Vanillate.ID",
+          "summary": "Database pemain, sinkronisasi konfigurasi guild Discord Dashboard, serta webhook vote Top.gg.",
+          "shortcuts": []
+        },
+        {
+          "id": "infra-tunnels",
+          "name": "VPS Gateways · Activity, Top Up Relay & Mail",
+          "badge": "Cloudflare Tunnel",
+          "tone": "amber",
+          "status": "live",
+          "url": "https://activity.vanillate.id/api/health",
+          "login_url": "https://topup-relay.vanillate.id/health",
+          "auth": "Tunnel & HMAC internal",
+          "repo": "Ndyspleasure/Vanillate.ID",
+          "summary": "Endpoint kesehatan layanan VPS: Discord Activity (activity.vanillate.id), Relay Top Up Sancay/iPaymu (topup-relay.vanillate.id), dan Remote MCP (mcp.vanillate.id).",
+          "shortcuts": [
+            {
+              "label": "Activity Health",
+              "url": "https://activity.vanillate.id/api/health"
+            },
+            {
+              "label": "Top Up Relay Health",
+              "url": "https://topup-relay.vanillate.id/health"
+            },
+            {
+              "label": "Remote MCP Health",
+              "url": "https://mcp.vanillate.id/health"
+            },
+            {
+              "label": "Mail API Health",
+              "url": "https://api.vanillate.id/v1/health"
+            }
+          ]
+        },
+        {
+          "id": "infra-discord-only-bots",
+          "name": "Bot Tanpa Web Login (Dikelola via Discord)",
+          "badge": "Discord Slash Command",
+          "tone": "purple",
+          "status": "live",
+          "url": "https://vanillate.id/admin/bots",
+          "login_url": "https://vanillate.id/admin/bots",
+          "auth": "Izin Discord Server / Owner Bot",
+          "repo": "Ndyspleasure/Vanillate-Workspace",
+          "summary": "Vanillate Workspace dikelola langsung lewat /developer & /dashboard di Discord (tanpa CMS web). Vanillate Match & Bot Finance juga beroperasi murni di Discord.",
+          "shortcuts": [
+            {
+              "label": "Registry Bot di CMS",
+              "url": "https://vanillate.id/admin/bots"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
